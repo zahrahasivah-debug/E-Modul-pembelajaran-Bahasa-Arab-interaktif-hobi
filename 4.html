@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 4: التَّعْبِيرُ عَنِ الْهِوَايَاتِ | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2.2; font-family: 'Amiri', serif; }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .expression-card { transition: all 0.3s ease; }
+        .expression-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .dialog-speaker-a { background-color: #f0f9ff; border-right: 4px solid #D4AF37; }
+        .dialog-speaker-b { background-color: #fef3c7; border-right: 4px solid #0f172a; }
+        .monolog-box { background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%); }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition">
+                <span class="text-2xl font-arabic text-gold">هـ</span>
+                <span class="font-semibold tracking-wide hidden sm:inline">KEMBALI KE BERANDA</span>
+            </a>
+            <a href="uji-formatif-4.html" class="bg-gold text-navy-900 px-4 py-2 rounded-lg font-bold text-sm hover:bg-white transition shadow-md">
+                LATIHAN SOAL ➔
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header Bab -->
+    <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <span class="bg-gold/20 text-gold px-4 py-1 rounded-full text-sm font-semibold tracking-wider uppercase border border-gold/30">Bab 4</span>
+            <h1 class="text-3xl md:text-5xl font-arabic font-bold mt-6 mb-4 text-gold arabic-text">التَّعْبِيرُ عَنِ الْهِوَايَاتِ بِاللُّغَةِ الْعَرَبِيَّةِ</h1>
+            <h2 class="text-2xl md:text-3xl font-bold mb-6">Mengungkapkan Hobi dalam Bahasa Arab</h2>
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-slate-300 mt-8">
+                <span>✍️ Zahra Hasivah</span>
+                <span>•</span>
+                <span>S1 Pendidikan Bahasa Arab, IAIN Curup</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- 1. Pengantar -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">1</span>
+                Pengantar Pembelajaran
+            </h3>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                Pada Bab 1–3, Anda telah mempelajari <strong>pengertian hobi, jenis-jenis hobi, kosakata, serta struktur kalimat</strong> bahasa Arab tentang hobi. Kini, pada Bab 4, saatnya Anda mempraktikkan semua itu untuk <strong>mengungkapkan hobi secara lisan dan tertulis</strong> dengan percaya diri.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+                Bab ini akan membimbing Anda menggunakan ungkapan-ungkapan praktis untuk memperkenalkan hobi, menanyakan hobi orang lain, menjelaskan waktu dan tempat, serta menyampaikan alasan mengapa Anda menyukai hobi tertentu.
+            </p>
+        </section>
+
+        <!-- 2. Tujuan Pembelajaran -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">2</span>
+                Tujuan dan Kompetensi Pembelajaran
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-softblue-50 p-6 rounded-xl border-l-4 border-gold">
+                    <h4 class="font-bold text-navy-900 mb-3">🎯 Tujuan Pembelajaran</h4>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-slate-600">
+                        <li>Menggunakan ungkapan dasar untuk menyatakan dan menanyakan hobi.</li>
+                        <li>Menyampaikan hobi favorit dengan ungkapan yang tepat.</li>
+                        <li>Menjelaskan waktu, tempat, dan frekuensi melakukan hobi.</li>
+                        <li>Menyampaikan alasan dan membandingkan hobi.</li>
+                    </ul>
+                </div>
+                <div class="bg-softblue-50 p-6 rounded-xl border-l-4 border-navy-900">
+                    <h4 class="font-bold text-navy-900 mb-3">🏆 Kompetensi yang Diharapkan</h4>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-slate-600">
+                        <li>Siswa mampu memperkenalkan hobinya secara lisan dalam 2 menit.</li>
+                        <li>Siswa mampu menulis paragraf pendek tentang hobi pribadi.</li>
+                        <li>Siswa mampu melakukan percakapan sederhana tentang hobi.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Ungkapan Menyatakan Hobi -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">3</span>
+                Ungkapan Dasar Menyatakan Hobi (التَّعْبِيرُ عَنِ الْهِوَايَةِ)
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="expression-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="arabic-text text-2xl font-bold text-navy-900 mb-3">هِوَايَتِي الْقِرَاءَةُ.</p>
+                    <p class="text-sm text-slate-600"><strong>Artinya:</strong> Hobiku adalah membaca.</p>
+                    <p class="text-xs text-slate-500 mt-2 italic">💡 Pola: هِوَايَتِي + nama hobi</p>
+                </div>
+                <div class="expression-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="arabic-text text-2xl font-bold text-navy-900 mb-3">أُحِبُّ الرَّسْمَ.</p>
+                    <p class="text-sm text-slate-600"><strong>Artinya:</strong> Saya menyukai menggambar.</p>
+                    <p class="text-xs text-slate-500 mt-2 italic">💡 Pola: أُحِبُّ + mashdar (kata kerja)</p>
+                </div>
+                <div class="expression-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="arabic-text text-2xl font-bold text-navy-900 mb-3">أُمَارِسُ الرِّيَاضَةَ.</p>
+                    <p class="text-sm text-slate-600"><strong>Artinya:</strong> Saya melakukan olahraga.</p>
+                    <p class="text-xs text-slate-500 mt-2 italic">💡 Pola: أُمَارِسُ + kegiatan</p>
+                </div>
+                <div class="expression-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="arabic-text text-2xl font-bold text-navy-900 mb-3">لِي هِوَايَةٌ جَمِيلَةٌ.</p>
+                    <p class="text-sm text-slate-600"><strong>Artinya:</strong> Saya memiliki hobi yang indah.</p>
+                    <p class="text-xs text-slate-500 mt-2 italic">💡 Pola: لِي + hobi</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Ungkapan Menanyakan Hobi -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">4</span>
+                Ungkapan Menanyakan Hobi (السُّؤَالُ عَنِ الْهِوَايَةِ)
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="expression-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-gold mb-2">👦 Untuk Laki-laki</p>
+                    <p class="arabic-text text-2xl font-bold text-navy-900 mb-3">مَا هِوَايَتُكَ؟</p>
+                    <p class="text-sm text-slate-600"><strong>Artinya:</strong> Apa hobimu? (laki-laki)</p>
+                </div>
+                <div class="expression-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-gold mb-2">👧 Untuk Perempuan</p>
+                    <p class="arabic-text text-2xl font-bold text-navy-900 mb-3">مَا هِوَايَتُكِ؟</p>
+                    <p class="text-sm text-slate-600"><strong>Artinya:</strong> Apa hobimu? (perempuan)</p>
+                </div>
+                <div class="expression-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-gold mb-2">👥 Untuk Jamak</p>
+                    <p class="arabic-text text-2xl font-bold text-navy-900 mb-3">مَا هِوَايَتُكُمْ؟</p>
+                    <p class="text-sm text-slate-600"><strong>Artinya:</strong> Apa hobi kalian?</p>
+                </div>
+                <div class="expression-card bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-gold mb-2">💬 Pertanyaan Lain</p>
+                    <p class="arabic-text text-2xl font-bold text-navy-900 mb-3">هَلْ لَكَ هِوَايَةٌ مُعَيَّنَةٌ؟</p>
+                    <p class="text-sm text-slate-600"><strong>Artinya:</strong> Apakah kamu punya hobi tertentu?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Hobi Favorit -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">5</span>
+                Mengungkapkan Hobi Favorit (الْهِوَايَةُ الْمُفَضَّلَةُ)
+            </h3>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold">
+                        <p class="arabic-text text-xl font-bold text-navy-900 mb-2">هِوَايَتِي الْمُفَضَّلَةُ هِيَ السِّبَاحَةُ.</p>
+                        <p class="text-sm text-slate-600">Hobiku yang favorit adalah berenang.</p>
+                    </div>
+                    <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-navy-900">
+                        <p class="arabic-text text-xl font-bold text-navy-900 mb-2">أُحِبُّ هِوَايَتِي جِدًّا.</p>
+                        <p class="text-sm text-slate-600">Saya sangat menyukai hobiku.</p>
+                    </div>
+                </div>
+                <div class="bg-navy-900 text-white p-5 rounded-xl">
+                    <p class="text-sm text-slate-300 mb-2">💡 <strong class="text-gold">Catatan:</strong></p>
+                    <p class="text-xs text-slate-300">Kata <strong class="text-gold">الْمُفَضَّلَةُ</strong> (yang favorit/diutamakan) digunakan untuk menekankan hobi yang paling disukai di antara beberapa hobi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Waktu, Tempat, Frekuensi -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">6</span>
+                Waktu, Tempat, dan Frekuensi (الْوَقْتُ وَالْمَكَانُ وَالتَّكْرَارُ)
+            </h3>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-t-4 border-gold">
+                    <p class="text-xs font-semibold text-gold mb-2">⏰ WAKTU</p>
+                    <p class="arabic-text text-lg font-bold text-navy-900 mb-2">أُمَارِسُ هِوَايَتِي فِي وَقْتِ الْفَرَاغِ.</p>
+                    <p class="text-xs text-slate-500">Saya melakukan hobi di waktu luang.</p>
+                    <hr class="my-3 border-slate-200">
+                    <p class="arabic-text text-lg font-bold text-navy-900 mb-2">أُمَارِسُهَا كُلَّ يَوْمٍ.</p>
+                    <p class="text-xs text-slate-500">Saya melakukannya setiap hari.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-t-4 border-navy-900">
+                    <p class="text-xs font-semibold text-gold mb-2">📍 TEMPAT</p>
+                    <p class="arabic-text text-lg font-bold text-navy-900 mb-2">أُمَارِسُهَا فِي الْمَلْعَبِ.</p>
+                    <p class="text-xs text-slate-500">Saya melakukannya di lapangan.</p>
+                    <hr class="my-3 border-slate-200">
+                    <p class="arabic-text text-lg font-bold text-navy-900 mb-2">أَقْرَأُ فِي الْمَكْتَبَةِ.</p>
+                    <p class="text-xs text-slate-500">Saya membaca di perpustakaan.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-t-4 border-gold">
+                    <p class="text-xs font-semibold text-gold mb-2">🔄 FREKUENSI</p>
+                    <p class="arabic-text text-lg font-bold text-navy-900 mb-2">أُمَارِسُهَا ثَلَاثَ مَرَّاتٍ فِي الْأُسْبُوعِ.</p>
+                    <p class="text-xs text-slate-500">Saya melakukannya tiga kali seminggu.</p>
+                    <hr class="my-3 border-slate-200">
+                    <p class="arabic-text text-lg font-bold text-navy-900 mb-2">أُمَارِسُهَا مُنْذُ سَنَتَيْنِ.</p>
+                    <p class="text-xs text-slate-500">Saya melakukannya sejak dua tahun.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Alasan -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">7</span>
+                Mengungkapkan Alasan (التَّعْبِيرُ عَنِ السَّبَبِ)
+            </h3>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="divide-y divide-slate-100">
+                    <div class="p-5 flex flex-col md:flex-row md:items-center gap-4 hover:bg-softblue-50 transition">
+                        <div class="md:w-1/2">
+                            <p class="arabic-text text-xl text-navy-900 font-bold">أُحِبُّ الْقِرَاءَةَ <span class="text-gold">لِأَنَّهَا</span> تَزِيدُ مَعْرِفَتِي.</p>
+                        </div>
+                        <p class="text-slate-600 text-sm md:w-1/2">Saya suka membaca <strong class="text-gold">karena</strong> menambah pengetahuanku.</p>
+                    </div>
+                    <div class="p-5 flex flex-col md:flex-row md:items-center gap-4 hover:bg-softblue-50 transition">
+                        <div class="md:w-1/2">
+                            <p class="arabic-text text-xl text-navy-900 font-bold">أُحِبُّ الرَّسْمَ <span class="text-gold">لِأَنَّهُ</span> يُنَمِّي الْإِبْدَاعَ.</p>
+                        </div>
+                        <p class="text-slate-600 text-sm md:w-1/2">Saya suka menggambar <strong class="text-gold">karena</strong> mengembangkan kreativitas.</p>
+                    </div>
+                    <div class="p-5 flex flex-col md:flex-row md:items-center gap-4 hover:bg-softblue-50 transition">
+                        <div class="md:w-1/2">
+                            <p class="arabic-text text-xl text-navy-900 font-bold">أُمَارِسُ الرِّيَاضَةَ <span class="text-gold">لِكَيْ</span> أُحَافِظَ عَلَى صِحَّتِي.</p>
+                        </div>
+                        <p class="text-slate-600 text-sm md:w-1/2">Saya berolahraga <strong class="text-gold">agar</strong> menjaga kesehatanku.</p>
+                    </div>
+                    <div class="p-5 flex flex-col md:flex-row md:items-center gap-4 hover:bg-softblue-50 transition">
+                        <div class="md:w-1/2">
+                            <p class="arabic-text text-xl text-navy-900 font-bold">أَتَعَلَّمُ الطَّبْخَ <span class="text-gold">لِ</span>أُسَاعِدَ أُمِّي.</p>
+                        </div>
+                        <p class="text-slate-600 text-sm md:w-1/2">Saya belajar memasak <strong class="text-gold">untuk</strong> membantu ibuku.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Kesukaan dan Perbandingan -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">8</span>
+                Menyatakan Kesukaan dan Membandingkan Hobi
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-gold">
+                    <h4 class="font-bold text-navy-900 mb-3">💖 Menyatakan Kesukaan</h4>
+                    <div class="space-y-3">
+                        <div class="bg-softblue-50 p-3 rounded">
+                            <p class="arabic-text text-lg font-bold text-navy-900">أُحِبُّ الْقِرَاءَةَ جِدًّا.</p>
+                            <p class="text-xs text-slate-500">Saya sangat suka membaca.</p>
+                        </div>
+                        <div class="bg-softblue-50 p-3 rounded">
+                            <p class="arabic-text text-lg font-bold text-navy-900">أَسْتَمْتِعُ بِالرَّسْمِ.</p>
+                            <p class="text-xs text-slate-500">Saya menikmati menggambar.</p>
+                        </div>
+                        <div class="bg-softblue-50 p-3 rounded">
+                            <p class="arabic-text text-lg font-bold text-navy-900">أَعْشَقُ الْمُوسِيقَى الْهَادِئَةَ.</p>
+                            <p class="text-xs text-slate-500">Saya menggemari musik yang tenang.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-navy-900">
+                    <h4 class="font-bold text-navy-900 mb-3">⚖️ Membandingkan Hobi</h4>
+                    <div class="space-y-3">
+                        <div class="bg-softblue-50 p-3 rounded">
+                            <p class="arabic-text text-lg font-bold text-navy-900">أُفَضِّلُ السِّبَاحَةَ <span class="text-gold">عَلَى</span> الْجَرْيِ.</p>
+                            <p class="text-xs text-slate-500">Saya lebih suka berenang <strong>daripada</strong> berlari.</p>
+                        </div>
+                        <div class="bg-softblue-50 p-3 rounded">
+                            <p class="arabic-text text-lg font-bold text-navy-900">الْقِرَاءَةُ أَحْسَنُ مِنَ اللَّعِبِ.</p>
+                            <p class="text-xs text-slate-500">Membaca lebih baik daripada bermain.</p>
+                        </div>
+                        <div class="bg-softblue-50 p-3 rounded">
+                            <p class="arabic-text text-lg font-bold text-navy-900">لَا أُحِبُّ الطَّبْخَ كَمَا أُحِبُّ الرَّسْمَ.</p>
+                            <p class="text-xs text-slate-500">Saya tidak suka memasak seperti saya suka menggambar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Contoh Kalimat dalam Konteks -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">9</span>
+                Contoh Kalimat dalam Berbagai Konteks
+            </h3>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="divide-y divide-slate-100">
+                    <div class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-softblue-50 transition">
+                        <p class="arabic-text text-xl text-navy-900 flex-1">١. هِوَايَتِي الْقِرَاءَةُ، وَأُمَارِسُهَا كُلَّ يَوْمٍ فِي الْمَكْتَبَةِ.</p>
+                        <p class="text-slate-600 text-sm md:w-1/2">1. Hobiku membaca, dan saya melakukannya setiap hari di perpustakaan.</p>
+                    </div>
+                    <div class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-softblue-50 transition">
+                        <p class="arabic-text text-xl text-navy-900 flex-1">٢. أُحِبُّ الرَّسْمَ لِأَنَّهُ يُعَبِّرُ عَنْ مَشَاعِرِي.</p>
+                        <p class="text-slate-600 text-sm md:w-1/2">2. Saya suka menggambar karena mengekspresikan perasaanku.</p>
+                    </div>
+                    <div class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-softblue-50 transition">
+                        <p class="arabic-text text-xl text-navy-900 flex-1">٣. أُفَضِّلُ لِعْبَ كُرَةِ الْقَدَمِ عَلَى كُرَةِ السَّلَّةِ.</p>
+                        <p class="text-slate-600 text-sm md:w-1/2">3. Saya lebih suka bermain sepak bola daripada bola basket.</p>
+                    </div>
+                    <div class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-softblue-50 transition">
+                        <p class="arabic-text text-xl text-navy-900 flex-1">٤. أُمَارِسُ الْبَسْتَنَةَ مُنْذُ ثَلَاثِ سَنَوَاتٍ فِي حَدِيقَةِ الْبَيْتِ.</p>
+                        <p class="text-slate-600 text-sm md:w-1/2">4. Saya berkebun sejak tiga tahun di taman rumah.</p>
+                    </div>
+                    <div class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-softblue-50 transition">
+                        <p class="arabic-text text-xl text-navy-900 flex-1">٥. هِوَايَتِي الْمُفَضَّلَةُ هِيَ التَّصْوِيرُ، أُحِبُّهَا لِأَنَّهَا تُنَمِّي الْإِبْدَاعَ.</p>
+                        <p class="text-slate-600 text-sm md:w-1/2">5. Hobiku yang favorit adalah fotografi, saya menyukainya karena mengembangkan kreativitas.</p>
+                    </div>
+                    <div class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-softblue-50 transition">
+                        <p class="arabic-text text-xl text-navy-900 flex-1">٦. أَسْتَمْتِعُ بِالْقِرَاءَةِ مَعَ أَصْدِقَائِي فِي نَادِي الْكِتَابِ.</p>
+                        <p class="text-slate-600 text-sm md:w-1/2">6. Saya menikmati membaca bersama teman-temanku di klub buku.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Monolog Singkat -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">10</span>
+                Contoh Monolog Singkat tentang Hobi Pribadi
+            </h3>
+            <div class="monolog-box p-8 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center text-navy-900 font-bold text-xl">🎤</div>
+                    <div>
+                        <h4 class="font-bold text-navy-900">Monolog: هِوَايَتِي</h4>
+                        <p class="text-xs text-slate-500">Contoh perkenalan hobi pribadi</p>
+                    </div>
+                </div>
+                <div class="arabic-text text-xl text-navy-900 leading-loose mb-6 bg-white p-5 rounded-xl border border-slate-200">
+                    السَّلَامُ عَلَيْكُمْ، اسْمِي سَعِيدٌ وَأَنَا طَالِبٌ فِي الْمَدْرَسَةِ الثَّانَوِيَّةِ الْإِسْلَامِيَّةِ. هِوَايَتِي الْمُفَضَّلَةُ هِيَ الْقِرَاءَةُ، أُحِبُّهَا جِدًّا لِأَنَّهَا تَزِيدُ مَعْرِفَتِي وَتُطَوِّرُ لُغَتِي الْعَرَبِيَّةَ. أُمَارِسُ هِذِهِ الْهِوَايَةَ كُلَّ يَوْمٍ لِمُدَّةِ سَاعَةٍ فِي الْمَكْتَبَةِ الْمَدْرَسِيَّةِ. قَدْ مَارَسْتُهَا مُنْذُ سَنَتَيْنِ، وَهِيَ تُسَاعِدُنِي عَلَى الِاسْتِرْخَاءِ بَعْدَ الدِّرَاسَةِ. أُفَضِّلُ قِرَاءَةَ الْقِصَصِ الْوَاقِعِيَّةِ عَلَى الرِّوَايَاتِ الْخَيَالِيَّةِ. أَحْلُمُ أَنْ أَكُونَ قَارِئًا نَهِمًا وَأَنْ أَزُورَ الْمَكْتَبَاتِ الْكَبِيرَةَ فِي الْمُسْتَقْبَلِ.
+                </div>
+                <div class="border-t-2 border-gold/30 pt-4">
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong>Terjemahan:</strong> Assalamu'alaikum, nama saya Sa'id dan saya siswa di Madrasah Aliyah. Hobiku yang favorit adalah membaca, saya sangat menyukainya karena menambah pengetahuanku dan mengembangkan bahasa Arabku. Saya melakukan hobi ini setiap hari selama satu jam di perpustakaan sekolah. Saya telah melakukannya sejak dua tahun, dan hobi ini membantuku bersantai setelah belajar. Saya lebih suka membaca cerita nyata daripada novel fiksi. Saya bermimpi menjadi pembaca yang antusias dan mengunjungi perpustakaan-perpustakaan besar di masa depan.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Percakapan Sederhana -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">11</span>
+                Contoh Percakapan Sederhana tentang Hobi
+            </h3>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-navy-900 mb-6 flex items-center gap-2">
+                    <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">💬</span>
+                    Percakapan antara Ahmad dan Fatimah
+                </h4>
+                <div class="space-y-3">
+                    <div class="dialog-speaker-a p-4 rounded-lg">
+                        <p class="text-xs font-bold text-gold mb-1">أَحْمَدُ:</p>
+                        <p class="arabic-text text-lg text-navy-900">السَّلَامُ عَلَيْكُمْ يَا فَاطِمَةُ، مَا هِوَايَتُكِ؟</p>
+                        <p class="text-xs text-slate-500 italic mt-1">Assalamu'alaikum Fatimah, apa hobimu?</p>
+                    </div>
+                    <div class="dialog-speaker-b p-4 rounded-lg">
+                        <p class="text-xs font-bold text-navy-900 mb-1">فَاطِمَةُ:</p>
+                        <p class="arabic-text text-lg text-navy-900">وَعَلَيْكُمُ السَّلَامُ يَا أَحْمَدُ، هِوَايَتِي الرَّسْمُ، أُحِبُّهُ جِدًّا.</p>
+                        <p class="text-xs text-slate-500 italic mt-1">Wa'alaikumussalam Ahmad, hobiku menggambar, saya sangat menyukainya.</p>
+                    </div>
+                    <div class="dialog-speaker-a p-4 rounded-lg">
+                        <p class="text-xs font-bold text-gold mb-1">أَحْمَدُ:</p>
+                        <p class="arabic-text text-lg text-navy-900">مَتَى تُمَارِسِينَ الرَّسْمَ؟</p>
+                        <p class="text-xs text-slate-500 italic mt-1">Kapan kamu melakukan menggambar?</p>
+                    </div>
+                    <div class="dialog-speaker-b p-4 rounded-lg">
+                        <p class="text-xs font-bold text-navy-900 mb-1">فَاطِمَةُ:</p>
+                        <p class="arabic-text text-lg text-navy-900">أُمَارِسُهُ فِي نِهَايَةِ الْأُسْبُوعِ، يَوْمَ السَّبْتِ.</p>
+                        <p class="text-xs text-slate-500 italic mt-1">Saya melakukannya di akhir pekan, hari Sabtu.</p>
+                    </div>
+                    <div class="dialog-speaker-a p-4 rounded-lg">
+                        <p class="text-xs font-bold text-gold mb-1">أَحْمَدُ:</p>
+                        <p class="arabic-text text-lg text-navy-900">لِمَاذَا تُحِبِّينَ الرَّسْمَ؟</p>
+                        <p class="text-xs text-slate-500 italic mt-1">Mengapa kamu suka menggambar?</p>
+                    </div>
+                    <div class="dialog-speaker-b p-4 rounded-lg">
+                        <p class="text-xs font-bold text-navy-900 mb-1">فَاطِمَةُ:</p>
+                        <p class="arabic-text text-lg text-navy-900">لِأَنَّهُ يُنَمِّي الْإِبْدَاعَ وَيُطْمِئُنُّنِي.</p>
+                        <p class="text-xs text-slate-500 italic mt-1">Karena menggambar mengembangkan kreativitas dan menenangkan saya.</p>
+                    </div>
+                    <div class="dialog-speaker-a p-4 rounded-lg">
+                        <p class="text-xs font-bold text-gold mb-1">أَحْمَدُ:</p>
+                        <p class="arabic-text text-lg text-navy-900">رَائِعٌ! أَمَّا أَنَا فَأُحِبُّ الْقِرَاءَةَ، وَهِوَايَتِي الْمُفَضَّلَةُ هِيَ قِرَاءَةُ الْقِصَصِ.</p>
+                        <p class="text-xs text-slate-500 italic mt-1">Bagus! Adapun saya, saya suka membaca, dan hobi favorit saya adalah membaca cerita.</p>
+                    </div>
+                    <div class="dialog-speaker-b p-4 rounded-lg">
+                        <p class="text-xs font-bold text-navy-900 mb-1">فَاطِمَةُ:</p>
+                        <p class="arabic-text text-lg text-navy-900">مُمْتَازٌ! لِنَتَعَاوَنْ فِي نِهَايَةِ الْأُسْبُوعِ.</p>
+                        <p class="text-xs text-slate-500 italic mt-1">Hebat! Mari kita berkumpul di akhir pekan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. Latihan Lisan dan Tertulis -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">12</span>
+                Latihan Mengungkapkan Hobi secara Lisan dan Tertulis
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-gold">
+                    <h4 class="font-bold text-navy-900 mb-3 flex items-center gap-2">
+                        <span class="text-xl">🗣️</span> Latihan Lisan
+                    </h4>
+                    <p class="text-sm text-slate-600 mb-3">Perkenalkan hobimu di depan kelas selama 1-2 menit dengan mencakup:</p>
+                    <ul class="text-xs text-slate-500 space-y-1 list-disc list-inside">
+                        <li>Nama hobi</li>
+                        <li>Sejak kapan melakukan hobi</li>
+                        <li>Tempat dan waktu melakukan hobi</li>
+                        <li>Alasan menyukai hobi</li>
+                        <li>Manfaat yang dirasakan</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-navy-900">
+                    <h4 class="font-bold text-navy-900 mb-3 flex items-center gap-2">
+                        <span class="text-xl">✍️</span> Latihan Tertulis
+                    </h4>
+                    <p class="text-sm text-slate-600 mb-3">Tulislah paragraf pendek (5-7 kalimat) tentang hobimu dengan menggunakan minimal:</p>
+                    <ul class="text-xs text-slate-500 space-y-1 list-disc list-inside">
+                        <li>1 ungkapan هِوَايَتِي...</li>
+                        <li>1 ungkapan أُحِبُّ...</li>
+                        <li>1 ungkapan alasan (لِأَنَّ...)</li>
+                        <li>1 keterangan waktu atau tempat</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. Aktivitas Pembelajaran -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">13</span>
+                Aktivitas Pembelajaran Interaktif
+            </h3>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-gold">
+                    <h4 class="font-bold text-navy-900 mb-2 flex items-center gap-2"><span class="text-xl">🎭</span> Role Play</h4>
+                    <p class="text-xs text-slate-600">Berpasangan, lakukan percakapan tentang hobi masing-masing menggunakan ungkapan yang telah dipelajari.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-navy-900">
+                    <h4 class="font-bold text-navy-900 mb-2 flex items-center gap-2"><span class="text-xl">📋</span> Wawancara Mini</h4>
+                    <p class="text-xs text-slate-600">Wawancarai 3 teman tentang hobi mereka, catat informasi, dan laporkan di depan kelas.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-gold">
+                    <h4 class="font-bold text-navy-900 mb-2 flex items-center gap-2"><span class="text-xl">🎨</span> Poster Hobi</h4>
+                    <p class="text-xs text-slate-600">Buat poster tentang hobimu dengan 5 kalimat bahasa Arab berharakat.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. Rangkuman -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">14</span>
+                Rangkuman (الْخُلَاصَةُ)
+            </h3>
+            <div class="bg-navy-900 text-white p-8 rounded-2xl shadow-lg">
+                <div class="arabic-text text-xl mb-6 text-gold border-b border-white/20 pb-4">
+                    تَعَلَّمْنَا فِي هَذَا الْبَابِ كَيْفِيَّةَ التَّعْبِيرِ عَنِ الْهِوَايَاتِ بِاللُّغَةِ الْعَرَبِيَّةِ. اسْتَخْدَمْنَا التَّعَابِيرِ الْأَسَاسِيَّةَ مِثْلَ "هِوَايَتِي..." وَ "أُحِبُّ..." وَ "أُمَارِسُ..."، وَعَرَفْنَا كَيْفَ نَسْأَلُ عَنْ هِوَايَةِ الْآخَرِينَ بِقَوْلِ "مَا هِوَايَتُكَ/كِ؟"، وَكَذَلِك كَيْفَ نُعَبِّرُ عَنِ الْوَقْتِ وَالْمَكَانِ وَالسَّبَبِ وَالْمُقَارَنَةِ بَيْنَ الْهِوَايَاتِ.
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    <strong class="text-white">Rangkuman:</strong> Pada bab ini kita mempelajari cara mengungkapkan hobi dalam bahasa Arab. Kita menggunakan ungkapan dasar seperti "Hobiku adalah...", "Saya suka...", dan "Saya melakukan...". Kita juga belajar menanyakan hobi orang lain dengan "Apa hobimu?", serta mengungkapkan waktu, tempat, alasan, dan perbandingan antar hobi.
+                </p>
+            </div>
+        </section>
+
+        <!-- 15. Refleksi -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">15</span>
+                Refleksi Pembelajaran
+            </h3>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-gold">
+                <p class="text-lg text-slate-700 italic mb-4">"Renungkan kemampuanmu:"</p>
+                <ol class="space-y-3 text-slate-600 text-sm">
+                    <li class="flex gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-gold text-navy-900 rounded-full flex items-center justify-center font-bold text-xs">1</span>
+                        <span>Ungkapan mana yang paling mudah kamu gunakan untuk memperkenalkan hobimu?</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-gold text-navy-900 rounded-full flex items-center justify-center font-bold text-xs">2</span>
+                        <span>Apa tantangan terbesar saat mengungkapkan alasan dalam bahasa Arab?</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-gold text-navy-900 rounded-full flex items-center justify-center font-bold text-xs">3</span>
+                        <span>Bagaimana kamu akan menerapkan ungkapan ini dalam percakapan sehari-hari?</span>
+                    </li>
+                </ol>
+                <textarea class="w-full mt-4 p-4 border border-slate-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent outline-none text-sm" rows="3" placeholder="Tuliskan refleksimu di sini..."></textarea>
+            </div>
+        </section>
+
+        <!-- 16. Tombol Evaluasi -->
+        <section class="fade-in">
+            <div class="bg-gradient-to-br from-navy-900 to-navy-800 p-8 rounded-2xl text-center text-white">
+                <h3 class="text-2xl font-bold mb-3">🎯 Siap Menguji Pemahamanmu?</h3>
+                <p class="text-slate-300 mb-6">Kerjakan evaluasi formatif untuk mengukur kemampuanmu mengungkapkan hobi dalam bahasa Arab.</p>
+                <a href="uji-formatif-4.html" class="inline-block bg-gold text-navy-900 px-10 py-4 rounded-xl font-bold text-lg hover:bg-white transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                    MULAI EVALUASI FORMATIF ➔
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navigasi Bawah -->
+    <footer class="bg-navy-900 text-white py-12 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+                <a href="index.html" class="px-6 py-3 rounded-lg border border-white/30 hover:bg-white hover:text-navy-900 transition font-semibold text-sm">
+                    ← Beranda
+                </a>
+                <a href="3.html" class="px-6 py-3 rounded-lg border border-white/30 hover:bg-white hover:text-navy-900 transition font-semibold text-sm">
+                    ← Bab 3
+                </a>
+                <a href="uji-formatif-4.html" class="px-6 py-3 rounded-lg bg-gold text-navy-900 font-bold hover:bg-white transition shadow-lg transform hover:-translate-y-1 text-sm">
+                    Evaluasi Formatif Bab 4 →
+                </a>
+                <a href="5.html" class="px-6 py-3 rounded-lg border border-white/30 hover:bg-white hover:text-navy-900 transition font-semibold text-sm">
+                    UTS (Bab 5) →
+                </a>
+            </div>
+            <div class="text-slate-400 text-sm space-y-1">
+                <p>© 2026 Zahra Hasivah | S1 Pendidikan Bahasa Arab, IAIN Curup</p>
+                <p>zahrahasivah@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Formatif Bab 9 | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2.2; font-family: 'Amiri', serif; }
+        .option-label { transition: all 0.2s; cursor: pointer; }
+        .option-label:hover { background-color: #f0f9ff; }
+        input[type="radio"]:checked + .option-label { background-color: #e0f2fe; border-color: #D4AF37; color: #0f172a; font-weight: 600; }
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .q-indicator { transition: all 0.2s; }
+        .q-indicator.answered { background-color: #D4AF37; color: #0f172a; }
+        .essay-textarea { direction: rtl; text-align: right; font-family: 'Amiri', serif; font-size: 1.15rem; line-height: 2.2; min-height: 400px; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition text-sm md:text-base">
+                <span>← BERANDA</span>
+            </a>
+            <div class="text-gold font-arabic text-xl font-bold">الِاخْتِبَارُ التَّكْوِينِيُّ</div>
+            <a href="9.html" class="text-sm md:text-base hover:text-gold transition">MATERI BAB 9 →</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        
+        <!-- Header Evaluasi -->
+        <div class="text-center mb-10 fade-in">
+            <h1 class="text-3xl md:text-4xl font-arabic font-bold text-navy-900 mb-2">الِاخْتِبَارُ التَّكْوِينِيُّ لِلْبَابِ التَّاسِعِ</h1>
+            <h2 class="text-xl font-semibold text-slate-600">Evaluasi Formatif Bab 9: Menulis Karangan tentang Hobi Favorit</h2>
+            <p class="text-sm text-slate-500 mt-2">Evaluasi terdiri dari 2 bagian: Pilihan Ganda (otomatis) + Praktik Menulis (dinilai guru)</p>
+            
+            <!-- Petunjuk -->
+            <div class="mt-6 max-w-2xl mx-auto bg-white p-5 rounded-xl shadow-sm border border-slate-100 text-left">
+                <h4 class="font-bold text-navy-900 mb-3 text-sm">📋 Petunjuk Pengerjaan:</h4>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                    <li>✓ <strong>Bagian I:</strong> 10 soal pilihan ganda (nilai otomatis, maksimal 100, KKM 70).</li>
+                    <li>✓ <strong>Bagian II:</strong> Praktik menulis karangan (dinilai manual oleh guru dengan rubrik).</li>
+                    <li>✓ Tulisan Anda akan tersimpan otomatis di browser.</li>
+                    <li>✓ Gunakan tombol cetak untuk menyimpan hasil tulisan sebagai PDF.</li>
+                </ul>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="mt-6 max-w-md mx-auto bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <div class="flex justify-between text-sm font-semibold mb-2">
+                    <span class="text-navy-900">Progres Pilihan Ganda</span>
+                    <span id="progress-text" class="text-gold">0/10 Terjawab</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-gold h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN I: PILIHAN GANDA -->
+        <div class="bg-navy-900 text-white p-5 rounded-2xl mb-6">
+            <h3 class="text-xl font-bold text-gold">📝 BAGIAN I: PILIHAN GANDA (10 Soal)</h3>
+            <p class="text-sm text-slate-300 mt-1">Setiap jawaban benar bernilai 10 poin. Skor maksimal: 100.</p>
+        </div>
+
+        <!-- Quiz Container -->
+        <form id="quiz-form" class="space-y-6 fade-in">
+            <div id="questions-container"></div>
+
+            <!-- Indikator Soal -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-navy-900 mb-3 text-sm">🔢 Indikator Soal</h4>
+                <div id="q-indicators" class="grid grid-cols-10 gap-2"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-8 text-center">
+                <button type="button" onclick="submitQuiz()" id="submit-btn" class="bg-navy-900 text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-gold hover:text-navy-900 transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                    📤 KUMPULKAN JAWABAN PG & LANJUT KE ESAI
+                </button>
+            </div>
+        </form>
+
+        <!-- BAGIAN II: PRAKTIK MENULIS -->
+        <div id="essay-section" class="hidden mt-10 fade-in">
+            <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white p-6 rounded-2xl mb-6">
+                <h3 class="text-xl font-bold text-gold mb-2">✍️ BAGIAN II: PRAKTIK MENULIS (Dinilai Guru)</h3>
+                <p class="text-sm text-slate-300 mt-1">Tulislah karangan tentang hobi favoritmu dalam 10-12 kalimat berharakat.</p>
+            </div>
+
+            <!-- Instruksi -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <h4 class="font-bold text-navy-900 mb-3">📋 Instruksi:</h4>
+                <p class="arabic-text text-xl text-navy-900 mb-3 bg-softblue-50 p-4 rounded-lg">اُكْتُبْ مَوْضُوعًا عَنْ هِوَايَتِكَ الْمُفَضَّلَةِ فِي عَشْرِ جُمَلٍ إِلَى اثْنَتَيْ عَشْرَةَ جُمْلَةً، مَعَ مُرَاعَاةِ صِحَّةِ اللُّغَةِ وَتَرَابُطِ الْأَفْكَارِ.</p>
+                <p class="text-sm text-slate-600 italic">Tulislah karangan tentang hobi favoritmu dalam 10-12 kalimat dengan memperhatikan ketepatan bahasa dan keterpaduan gagasan.</p>
+                
+                <div class="mt-4 bg-softblue-50 p-4 rounded-lg">
+                    <p class="text-xs font-bold text-navy-900 mb-2">📝 Ketentuan Karangan:</p>
+                    <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                        <li>Memiliki judul karangan</li>
+                        <li>Memiliki 3 bagian: pembukaan, isi, penutup</li>
+                        <li>Menjelaskan: jenis hobi, waktu, tempat, alasan, manfaat, harapan</li>
+                        <li>Menggunakan kosakata dan struktur kalimat yang telah dipelajari</li>
+                        <li>Menggunakan minimal 5 kata penghubung</li>
+                        <li>Menggunakan tulisan Arab berharakat yang benar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Editor -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <label class="text-sm font-bold text-navy-900 block mb-2">📌 Judul Karangan (العنوان):</label>
+                <input type="text" id="exam-essay-title" class="w-full p-3 border-2 border-slate-200 rounded-lg arabic-text text-lg focus:ring-2 focus:ring-gold focus:border-transparent outline-none mb-4" placeholder="اكتب عنوان موضوعك هنا..." dir="rtl" oninput="autoSaveExamEssay()">
+                
+                <label class="text-sm font-bold text-navy-900 block mb-2">✍️ Tuliskan Karanganmu:</label>
+                <textarea id="exam-essay-content" class="essay-textarea w-full p-4 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent outline-none" placeholder="اكتب موضوعك هنا... (Tulis karanganmu di sini...)" oninput="autoSaveExamEssay()"></textarea>
+                
+                <div class="flex flex-wrap gap-2 mt-3">
+                    <button onclick="saveExamEssay()" class="px-4 py-2 bg-gold text-navy-900 rounded-lg text-sm font-bold hover:bg-navy-900 hover:text-white transition">💾 Simpan</button>
+                    <button onclick="loadExamEssay()" class="px-4 py-2 bg-navy-900 text-white rounded-lg text-sm font-bold hover:bg-gold hover:text-navy-900 transition">📂 Muat</button>
+                    <button onclick="copyExamEssay()" class="px-4 py-2 bg-softblue-100 text-navy-900 rounded-lg text-sm font-bold hover:bg-navy-900 hover:text-white transition">📋 Salin</button>
+                    <button onclick="printExamEssay()" class="px-4 py-2 bg-softblue-100 text-navy-900 rounded-lg text-sm font-bold hover:bg-navy-900 hover:text-white transition">🖨️ Cetak/Simpan PDF</button>
+                    <button onclick="deleteExamEssay()" class="px-4 py-2 bg-red-100 text-red-700 rounded-lg text-sm font-bold hover:bg-red-600 hover:text-white transition">🗑️ Hapus</button>
+                </div>
+                <p id="exam-save-status" class="text-xs text-slate-500 mt-2 italic"></p>
+            </div>
+
+            <!-- Daftar Periksa Mandiri -->
+            <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold mb-6">
+                <h4 class="font-bold text-navy-900 mb-3">✅ Daftar Periksa Mandiri (Sebelum Mengumpulkan):</h4>
+                <div class="grid md:grid-cols-2 gap-2">
+                    <label class="flex items-start gap-2 p-2 bg-white rounded cursor-pointer hover:bg-softblue-100 transition">
+                        <input type="checkbox" class="mt-1">
+                        <span class="text-xs text-slate-700">Judul sudah sesuai</span>
+                    </label>
+                    <label class="flex items-start gap-2 p-2 bg-white rounded cursor-pointer hover:bg-softblue-100 transition">
+                        <input type="checkbox" class="mt-1">
+                        <span class="text-xs text-slate-700">Ada 3 bagian (pembukaan, isi, penutup)</span>
+                    </label>
+                    <label class="flex items-start gap-2 p-2 bg-white rounded cursor-pointer hover:bg-softblue-100 transition">
+                        <input type="checkbox" class="mt-1">
+                        <span class="text-xs text-slate-700">Jumlah kalimat 10-12</span>
+                    </label>
+                    <label class="flex items-start gap-2 p-2 bg-white rounded cursor-pointer hover:bg-softblue-100 transition">
+                        <input type="checkbox" class="mt-1">
+                        <span class="text-xs text-slate-700">Harakat lengkap</span>
+                    </label>
+                    <label class="flex items-start gap-2 p-2 bg-white rounded cursor-pointer hover:bg-softblue-100 transition">
+                        <input type="checkbox" class="mt-1">
+                        <span class="text-xs text-slate-700">Minimal 5 kata penghubung</span>
+                    </label>
+                    <label class="flex items-start gap-2 p-2 bg-white rounded cursor-pointer hover:bg-softblue-100 transition">
+                        <input type="checkbox" class="mt-1">
+                        <span class="text-xs text-slate-700">Kalimat saling padu</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Rubrik Penilaian -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <h4 class="font-bold text-navy-900 mb-4">📊 Rubrik Penilaian Praktik Menulis (untuk Guru)</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border border-slate-200">
+                        <thead>
+                            <tr class="bg-navy-900 text-white">
+                                <th class="p-3 text-left">Aspek Penilaian</th>
+                                <th class="p-3 text-center">Skor Maks</th>
+                                <th class="p-3 text-left">Kriteria</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-200">
+                                <td class="p-3 font-bold">Kesesuaian isi dengan tema</td>
+                                <td class="p-3 text-center font-bold">25</td>
+                                <td class="p-3 text-xs">Isi relevan dengan hobi favorit, mencakup semua aspek yang diminta</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 bg-softblue-50">
+                                <td class="p-3 font-bold">Ketepatan kosakata</td>
+                                <td class="p-3 text-center font-bold">20</td>
+                                <td class="p-3 text-xs">Menggunakan kosakata yang tepat dan bervariasi sesuai topik</td>
+                            </tr>
+                            <tr class="border-b border-slate-200">
+                                <td class="p-3 font-bold">Ketepatan nahwu & sharaf</td>
+                                <td class="p-3 text-center font-bold">25</td>
+                                <td class="p-3 text-xs">Struktur kalimat, harakat, dan perubahan kata sesuai kaidah</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 bg-softblue-50">
+                                <td class="p-3 font-bold">Organisasi & keterpaduan</td>
+                                <td class="p-3 text-center font-bold">20</td>
+                                <td class="p-3 text-xs">Struktur karangan runtut, menggunakan kata penghubung dengan tepat</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold">Ejaan & tanda baca</td>
+                                <td class="p-3 text-center font-bold">10</td>
+                                <td class="p-3 text-xs">Penulisan harakat, tanda baca, dan ejaan benar</td>
+                            </tr>
+                            <tr class="bg-gold/20">
+                                <td class="p-3 font-bold text-navy-900">TOTAL</td>
+                                <td class="p-3 text-center font-bold text-navy-900">100</td>
+                                <td class="p-3 text-xs italic">Dinilai manual oleh guru</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tombol Selesai -->
+            <div class="text-center">
+                <button onclick="submitAll()" class="bg-gold text-navy-900 px-10 py-4 rounded-xl font-bold text-lg hover:bg-navy-900 hover:text-white transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                    ✅ SELESAI & LIHAT HASIL
+                </button>
+            </div>
+        </div>
+
+        <!-- HASIL -->
+        <div id="result-container" class="hidden mt-10 fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gold text-center max-w-2xl mx-auto">
+                <div id="result-icon" class="text-6xl mb-4">🏆</div>
+                <h3 class="text-2xl font-bold text-navy-900 mb-2">Hasil Evaluasi Pilihan Ganda</h3>
+                
+                <div class="my-6">
+                    <div class="text-5xl font-bold text-gold mb-2" id="final-score">0</div>
+                    <div class="text-sm text-slate-500 uppercase tracking-widest">Nilai PG (Maksimal 100)</div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Benar</div>
+                        <div id="correct-count" class="text-xl font-bold text-green-600">0</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Salah</div>
+                        <div id="wrong-count" class="text-xl font-bold text-red-600">0</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Status PG</div>
+                        <div id="status-tuntas" class="text-lg font-bold text-navy-900">-</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Kategori</div>
+                        <div id="kategori-nilai" class="text-lg font-bold text-navy-900">-</div>
+                    </div>
+                </div>
+
+                <div class="bg-softblue-50 p-4 rounded-xl mb-6">
+                    <div class="text-sm text-slate-600">Persentase Keberhasilan PG</div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 mt-2">
+                        <div id="success-bar" class="bg-gold h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div id="success-text" class="text-sm font-bold text-navy-900 mt-2">0%</div>
+                </div>
+
+                <!-- Catatan Praktik Menulis -->
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg mb-6 text-left">
+                    <p class="text-sm text-yellow-800">
+                        <strong>📝 Catatan Penting:</strong> Nilai di atas hanya untuk soal pilihan ganda. Nilai praktik menulis akan diberikan oleh guru secara terpisah berdasarkan rubrik yang telah ditentukan. Tulisan Anda telah tersimpan dan dapat dicetak melalui tombol "Cetak/Simpan PDF".
+                    </p>
+                </div>
+
+                <p id="result-message" class="text-slate-600 mb-8 italic"></p>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="retryQuiz()" class="px-6 py-3 rounded-lg border-2 border-navy-900 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition">
+                        🔄 Ulangi PG
+                    </button>
+                    <a href="9.html" class="px-6 py-3 rounded-lg bg-softblue-100 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition text-center">
+                        📖 Kembali ke Materi
+                    </a>
+                    <a href="10.html" class="px-6 py-3 rounded-lg bg-gold text-navy-900 font-bold hover:bg-navy-800 hover:text-white transition text-center">
+                        ➔ Lanjut UAS
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-navy-900 text-white py-8 mt-16 text-center text-sm text-slate-400">
+        <p>© 2026 Zahra Hasivah | S1 Pendidikan Bahasa Arab, IAIN Curup</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ===== DATA SOAL PG =====
+        const questions = [
+            // 2 soal pemahaman kosakata (1-2)
+            {
+                q: "Kata 'الْمُسَوَّدَةُ' dalam konteks menulis karangan berarti ...",
+                options: ["Karangan akhir", "Draf tulisan", "Judul karangan", "Penutup karangan"],
+                correct: 1,
+                explanation: "الْمُسَوَّدَةُ artinya 'draf tulisan' atau 'konsep awal' yang belum final. Ini adalah istilah penting dalam proses menulis: pertama menulis musawwadah (draf), kemudian dirajakan menjadi naskah final."
+            },
+            {
+                q: "Kata yang tepat untuk 'keterpaduan antarkalimat' dalam bahasa Arab adalah ...",
+                options: ["التَّرْتِيبُ", "التَّخْطِيطُ", "التَّرَابُطُ", "التَّصْحِيحُ"],
+                correct: 2,
+                explanation: "التَّرَابُطُ artinya 'keterpaduan' atau 'konektivitas'. التَّرْتِيبُ = penyusunan, التَّخْطِيطُ = perencanaan, التَّصْحِيحُ = perbaikan. Keterpaduan antarkalimat adalah ciri karangan yang baik."
+            },
+            // 2 soal struktur karangan (3-4)
+            {
+                q: "Struktur karangan yang benar dalam bahasa Arab adalah ...",
+                options: [
+                    "Isi - Pembukaan - Penutup",
+                    "Pembukaan - Isi - Penutup",
+                    "Penutup - Isi - Pembukaan",
+                    "Isi - Penutup - Pembukaan"
+                ],
+                correct: 1,
+                explanation: "Struktur karangan yang benar adalah: الْمُقَدِّمَةُ (pembukaan) → الْمُحْتَوَى (isi) → الْخَاتِمَةُ (penutup).

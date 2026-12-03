@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Formatif Bab 7 | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2; font-family: 'Amiri', serif; }
+        .option-label { transition: all 0.2s; cursor: pointer; }
+        .option-label:hover { background-color: #f0f9ff; }
+        input[type="radio"]:checked + .option-label { background-color: #e0f2fe; border-color: #D4AF37; color: #0f172a; font-weight: 600; }
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .q-indicator { transition: all 0.2s; }
+        .q-indicator.answered { background-color: #D4AF37; color: #0f172a; }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition text-sm md:text-base">
+                <span>← BERANDA</span>
+            </a>
+            <div class="text-gold font-arabic text-xl font-bold">الِاخْتِبَارُ التَّكْوِينِيُّ</div>
+            <a href="7.html" class="text-sm md:text-base hover:text-gold transition">MATERI BAB 7 →</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        
+        <!-- Header Evaluasi -->
+        <div class="text-center mb-10 fade-in">
+            <h1 class="text-3xl md:text-4xl font-arabic font-bold text-navy-900 mb-2">الِاخْتِبَارُ التَّكْوِينِيُّ لِلْبَابِ السَّابِعِ</h1>
+            <h2 class="text-xl font-semibold text-slate-600">Evaluasi Formatif Bab 7: Hobi dalam Kehidupan Remaja</h2>
+            <p class="text-sm text-slate-500 mt-2">Jawablah 10 soal pilihan ganda berikut dengan teliti. KKM: 70</p>
+            
+            <!-- Petunjuk -->
+            <div class="mt-6 max-w-2xl mx-auto bg-white p-5 rounded-xl shadow-sm border border-slate-100 text-left">
+                <h4 class="font-bold text-navy-900 mb-3 text-sm">📋 Petunjuk Pengerjaan:</h4>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                    <li>✓ Setiap soal memiliki 4 pilihan jawaban (A, B, C, D).</li>
+                    <li>✓ Setiap jawaban benar bernilai <strong>10 poin</strong>, skor maksimal <strong>100</strong>.</li>
+                    <li>✓ Anda dapat mengubah jawaban sebelum mengumpulkan.</li>
+                    <li>✓ Setelah dikumpulkan, jawaban tidak dapat diubah.</li>
+                    <li>✓ KKM: 70. Kategori: Mumtaz (90-100), Jayyid (70-89), Maqbul (&lt;70).</li>
+                </ul>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="mt-6 max-w-md mx-auto bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <div class="flex justify-between text-sm font-semibold mb-2">
+                    <span class="text-navy-900">Progres Pengerjaan</span>
+                    <span id="progress-text" class="text-gold">0/10 Terjawab</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-gold h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <form id="quiz-form" class="space-y-6 fade-in">
+            <div id="questions-container"></div>
+
+            <!-- Indikator Soal -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-navy-900 mb-3 text-sm">🔢 Indikator Soal</h4>
+                <div id="q-indicators" class="grid grid-cols-10 gap-2"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-8 text-center">
+                <button type="button" onclick="submitQuiz()" id="submit-btn" class="bg-navy-900 text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-gold hover:text-navy-900 transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                    📤 KUMPULKAN JAWABAN
+                </button>
+            </div>
+        </form>
+
+        <!-- Result Container -->
+        <div id="result-container" class="hidden mt-10 fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gold text-center max-w-2xl mx-auto">
+                <div id="result-icon" class="text-6xl mb-4">🏆</div>
+                <h3 class="text-2xl font-bold text-navy-900 mb-2">Hasil Evaluasi Anda</h3>
+                
+                <div class="my-6">
+                    <div class="text-5xl font-bold text-gold mb-2" id="final-score">0</div>
+                    <div class="text-sm text-slate-500 uppercase tracking-widest">Nilai Akhir (Maksimal 100)</div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Benar</div>
+                        <div id="correct-count" class="text-xl font-bold text-green-600">0</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Salah</div>
+                        <div id="wrong-count" class="text-xl font-bold text-red-600">0</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Status</div>
+                        <div id="status-tuntas" class="text-lg font-bold text-navy-900">-</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Kategori</div>
+                        <div id="kategori-nilai" class="text-lg font-bold text-navy-900">-</div>
+                    </div>
+                </div>
+
+                <div class="bg-softblue-50 p-4 rounded-xl mb-6">
+                    <div class="text-sm text-slate-600">Persentase Keberhasilan</div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 mt-2">
+                        <div id="success-bar" class="bg-gold h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div id="success-text" class="text-sm font-bold text-navy-900 mt-2">0%</div>
+                </div>
+
+                <p id="result-message" class="text-slate-600 mb-8 italic"></p>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="retryQuiz()" class="px-6 py-3 rounded-lg border-2 border-navy-900 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition">
+                        🔄 Ulangi Evaluasi
+                    </button>
+                    <a href="7.html" class="px-6 py-3 rounded-lg bg-softblue-100 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition text-center">
+                        📖 Kembali ke Materi
+                    </a>
+                    <a href="8.html" class="px-6 py-3 rounded-lg bg-gold text-navy-900 font-bold hover:bg-navy-800 hover:text-white transition text-center">
+                        ➔ Lanjut Bab 8
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-navy-900 text-white py-8 mt-16 text-center text-sm text-slate-400">
+        <p>© 2026 Zahra Hasivah | S1 Pendidikan Bahasa Arab, IAIN Curup</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const questions = [
+            // 2 soal pemahaman kosakata (1-2)
+            {
+                q: "Kata 'الْمَوْهِبَةُ' dalam bahasa Indonesia berarti ...",
+                options: ["Kreativitas", "Bakat", "Keberhasilan", "Cita-cita"],
+                correct: 1,
+                explanation: "الْمَوْهِبَةُ artinya 'bakat' atau 'anugerah kemampuan alami'. Kreativitas = الْإِبْدَاعُ, keberhasilan = النَّجَاحُ, cita-cita = الطُّمُوحُ."
+            },
+            {
+                q: "Kata yang tepat untuk melengkapi kalimat 'التَّوَازُنُ بَيْنَ الدِّرَاسَةِ وَالْهِوَايَةِ سِرُّ ...' adalah ...",
+                options: ["الْمَلَلِ (kebosanan)", "الْكَسَلِ (kemalasan)", "النَّجَاحِ (keberhasilan)", "الْفَشَلِ (kegagalan)"],
+                correct: 2,
+                explanation: "Kalimat lengkapnya: 'Keseimbangan antara belajar dan hobi adalah KUNCI KEBERHASILAN'. Kata النَّجَاحِ (keberhasilan) paling tepat karena keseimbangan adalah hal positif yang membawa kesuksesan."
+            },
+            // 2 soal peran hobi dalam pengembangan diri (3-4)
+            {
+                q: "Perhatikan pernyataan berikut:\n• Hobi membantu remaja menemukan bakat tersembunyi.\n• Hobi melatih keterampilan melalui praktik rutin.\n• Hobi memberikan rasa pencapaian saat berhasil.\n\nKesimpulan paling tepat dari pernyataan tersebut adalah ...",
+                options: [
+                    "Hobi hanya bermanfaat bagi remaja yang berbakat seni",
+                    "Hobi mengganggu kegiatan belajar remaja",
+                    "Hobi berperan penting dalam pengembangan bakat, keterampilan, dan kepercayaan diri remaja",
+                    "Hobi hanya penting untuk mengisi waktu libur"
+                ],
+                correct: 2,
+                explanation: "Ketiga pernyataan menunjukkan peran hobi yang multidimensi: menemukan bakat, melatih keterampilan, dan membangun kepercayaan diri melalui rasa pencapaian. Ini sesuai dengan materi Bab 7 tentang peran hobi dalam pengembangan diri."
+            },
+            {
+                q: "Salah satu manfaat hobi dalam kehidupan sosial remaja adalah ...",
+                options: [
+                    "Membuat remaja menjadi individualis",
+                    "Memperkuat hubungan sosial dan membangun persahabatan melalui komunitas hobi",
+                    "Mengurangi kemampuan berkomunikasi dengan orang lain",
+                    "Membuat remaja mengabaikan tanggung jawab keluarga"
+                ],
+                correct: 1,
+                explanation: "Dalam Bab 7 dijelaskan bahwa hobi yang dilakukan bersama orang lain (seperti klub olahraga, klub seni) memperkuat hubungan sosial dan membangun persahabatan. Hobi juga memberikan rasa memiliki (الِانْتِمَاءُ) dalam komunitas."
+            },
+            // 2 soal pengaturan waktu (5-6)
+            {
+                q: "Prinsip utama dalam mengatur waktu antara belajar dan hobi adalah ...",
+                options: [
+                    "Mengorbankan waktu belajar sepenuhnya untuk hobi",
+                    "Meninggalkan hobi demi fokus belajar",
+                    "Menetapkan prioritas: belajar dulu, baru hobi di waktu yang telah ditentukan",
+                    "Melakukan hobi dan belajar secara bersamaan tanpa jadwal"
+                ],
+                correct: 2,
+                explanation: "Sesuai materi Bab 7, prinsip utama pengaturan waktu adalah menetapkan prioritas (الْأَوْلَوِيَّاتُ): belajar adalah tanggung jawab utama, dan hobi dilakukan setelah kewajiban belajar selesai, dengan alokasi waktu yang jelas."
+            },
+            {
+                q: "Ahmad adalah siswa yang ingin menjadi programmer. Ia menyukai coding tetapi sering menunda tugas sekolah untuk bermain game. Solusi terbaik untuk Ahmad adalah ...",
+                options: [
+                    "Berhenti total dari dunia teknologi",
+                    "Mengatur jadwal: selesaikan tugas sekolah terlebih dahulu, lalu belajar coding 1-2 jam sebagai hobi produktif",
+                    "Terus bermain game karena itu juga bagian dari teknologi",
+                    "Mengabaikan tugas sekolah karena cita-citanya sudah jelas"
+                ],
+                correct: 1,
+                explanation: "Solusi terbaik adalah menyeimbangkan: menyelesaikan tugas sekolah sebagai prioritas utama, kemudian mengalokasikan waktu khusus untuk hobi coding yang produktif (bukan bermain game). Ini menerapkan prinsip التَّوَازُنُ (keseimbangan) yang diajarkan di Bab 7."
+            },
+            // 1 soal pemanfaatan teknologi (7)
+            {
+                q: "Pemanfaatan teknologi yang POSITIF untuk mengembangkan hobi adalah ...",
+                options: [
+                    "Bermain media sosial sepanjang hari tanpa tujuan",
+                    "Mengikuti kursus online untuk belajar keterampilan baru sesuai minat",
+                    "Menonton konten negatif yang tidak bermanfaat",
+                    "Menggunakan gawai hingga larut malam sehingga mengganggu tidur"
+                ],
+                correct: 1,
+                explanation: "Pemanfaatan positif teknologi termasuk mengikuti kursus online, belajar dari tutorial, atau berbagi karya di platform kreatif. Pilihan lain adalah contoh penyalahgunaan teknologi yang merugikan."
+            },
+            // 1 soal hubungan hobi, bakat, cita-cita (8)
+            {
+                q: "Hubungan antara hobi, bakat, dan cita-cita dapat digambarkan sebagai ...",
+                options: [
+                    "Ketiga hal tersebut tidak saling berhubungan",
+                    "Hobi yang dipupuk dari bakat dapat menjadi jalan menuju cita-cita",
+                    "Cita-cita tidak memerlukan hobi untuk dicapai",
+                    "Bakat hanya penting untuk hobi, bukan untuk masa depan"
+                ],
+                correct: 1,
+                explanation: "Dalam Bab 7 dijelaskan hubungan segitiga emas: bakat (الْمَوْهِبَةُ) yang dipupuk melalui hobi (الْهِوَايَةُ) yang konsisten akan membantu mencapai cita-cita (الطُّمُوحُ). Contoh: bakat menggambar + hobi melukis = cita-cita menjadi seniman profesional."
+            },
+            // 1 soal pemahaman teks bacaan (9)
+            {
+                q: "Berdasarkan teks 'دَوْرُ الْهِوَايَاتِ فِي حَيَاةِ الشَّبَابِ', manfaat hobi membaca bagi pemuda adalah ...",
+                options: [
+                    "Membangun kesehatan fisik",
+                    "Menambah pengetahuan dan mengembangkan bahasa",
+                    "Mempelajari keterampilan teknologi",
+                    "Meningkatkan kemampuan memasak"
+                ],
+                correct: 1,
+                explanation: "Dalam teks disebutkan: 'الشَّابُّ الَّذِي يَهْتَمُّ بِالْقِرَاءَةِ يَزِيدُ مَعْرِفَتَهُ وَيُطَوِّرُ لُغَتَهُ' (pemuda yang peduli pada membaca akan menambah pengetahuannya dan mengembangkan bahasanya). Ini adalah manfaat langsung hobi membaca."
+            },
+            // 1 soal penerapan studi kasus (10)
+            {
+                q: "Seorang remaja ingin mencoba beberapa hobi untuk menemukan yang paling cocok. Langkah yang PALING TEPAT adalah ...",
+                options: [
+                    "Langsung memilih satu hobi dan tidak pernah mencoba yang lain",
+                    "Mengikuti saran teman tanpa mempertimbangkan minat pribadi",
+                    "Mencoba beberapa hobi secara bertahap sambil mengenali minat dan bakat diri",
+                    "Menunggu sampai dewasa baru memilih hobi"
+                ],
+                correct: 2,
+                explanation: "Sesuai materi Bab 7 tentang cara memilih hobi, langkah yang tepat adalah mencoba beberapa hobi (محاولة عدة هوايات) secara bertahap sambil mengenali minat dan bakat diri. Ini membantu remaja menemukan hobi yang paling cocok sebelum berkomitmen jangka panjang."
+            }
+        ];
+
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const qNum = index + 1;
+                let optionsHtml = '';
+                
+                q.options.forEach((opt, optIndex) => {
+                    const isChecked = userAnswers[qNum] === optIndex ? 'checked' : '';
+                    const isDisabled = isSubmitted ? 'disabled' : '';
+                    
+                    let labelClass = "option-label block p-4 rounded-lg border-2 border-slate-200 mb-3 flex items-start gap-3";
+                    if (isSubmitted) {
+                        if (optIndex === q.correct) labelClass += " correct-answer";
+                        else if (userAnswers[qNum] === optIndex) labelClass += " wrong-answer";
+                    }
+
+                    optionsHtml += `
+                        <div class="relative">
+                            <input type="radio" name="q${qNum}" id="q${qNum}_opt${optIndex}" value="${optIndex}" class="hidden" ${isChecked} ${isDisabled} onchange="updateProgress()">
+                            <label for="q${qNum}_opt${optIndex}" class="${labelClass}">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold ${isChecked && !isSubmitted ? 'bg-gold border-gold text-navy-900' : 'text-slate-400'}">
+                                    ${String.fromCharCode(65 + optIndex)}
+                                </span>
+                                <span class="arabic-text text-lg flex-1 pt-0.5 whitespace-pre-line">${opt}</span>
+                            </label>
+                        </div>
+                    `;
+                });
+
+                const explanationHtml = isSubmitted ? `
+                    <div class="mt-3 p-4 bg-softblue-50 rounded-lg border-l-4 border-gold text-sm text-slate-700">
+                        <strong class="text-navy-900">Pembahasan:</strong> ${q.explanation}
+                    </div>
+                ` : '';
+
+                container.innerHTML += `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100" id="q-${qNum}">
+                        <div class="flex items-start gap-4 mb-4">
+                            <span class="flex-shrink-0 w-9 h-9 bg-navy-900 text-white rounded-full flex items-center justify-center font-bold text-sm">${qNum}</span>
+                            <h4 class="arabic-text text-xl font-bold text-navy-900 flex-1 leading-loose whitespace-pre-line">${q.q}</h4>
+                        </div>
+                        <div class="ml-13">
+                            ${optionsHtml}
+                            ${explanationHtml}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderIndicators() {
+            const container = document.getElementById('q-indicators');
+            container.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                container.innerHTML += `
+                    <button onclick="scrollToQuestion(${i})" class="q-indicator w-full aspect-square rounded-lg bg-slate-100 text-slate-600 font-bold text-sm hover:bg-softblue-100 transition" id="ind-${i}">
+                        ${i}
+                    </button>
+                `;
+            }
+        }
+
+        function scrollToQuestion(qNum) {
+            const el = document.getElementById(`q-${qNum}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.add('ring-2', 'ring-gold');
+                setTimeout(() => el.classList.remove('ring-2', 'ring-gold'), 2000);
+            }
+        }
+
+        function updateProgress() {
+            if (isSubmitted) return;
+            
+            let answered = 0;
+            for (let i = 1; i <= questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    userAnswers[i] = parseInt(selected.value);
+                    answered++;
+                    const indicator = document.getElementById(`ind-${i}`);
+                    if (indicator) indicator.classList.add('answered');
+                } else {
+                    const indicator = document.getElementById(`ind-${i}`);
+                    if (indicator) indicator.classList.remove('answered');
+                }
+            }
+            
+            const progressText = document.getElementById('progress-text');
+            const progressBar = document.getElementById('progress-bar');
+            
+            progressText.textContent = `${answered}/${questions.length} Terjawab`;
+            progressBar.style.width = `${(answered / questions.length) * 100}%`;
+        }
+
+        function submitQuiz() {
+            let answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < questions.length) {
+                const confirmSubmit = confirm(`Anda baru menjawab ${answeredCount} dari ${questions.length} soal. Yakin ingin mengumpulkan?`);
+                if (!confirmSubmit) return;
+            } else {
+                const confirmSubmit = confirm('Anda telah menjawab semua soal. Kumpulkan jawaban?');
+                if (!confirmSubmit) return;
+            }
+
+            isSubmitted = true;
+            document.getElementById('submit-btn').classList.add('hidden');
+            
+            let correctCount = 0;
+            questions.forEach((q, index) => {
+                if (userAnswers[index + 1] === q.correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = (correctCount / questions.length) * 100;
+            const wrongCount = questions.length - correctCount;
+            const percentage = score;
+            
+            let status = score >= 70 ? "TUNTAS" : "BELUM TUNTAS";
+            let statusColor = score >= 70 ? "text-green-600" : "text-red-600";
+            
+            let category = "Maqbul";
+            let icon = "📚";
+            let message = "Nilai Anda di bawah KKM. Silakan pelajari kembali materi tentang hobi dalam kehidupan remaja pada Bab 7, lalu coba lagi.";
+            
+            if (score >= 90) {
+                category = "Mumtaz";
+                icon = "🏆";
+                message = "Mumtaz! Pemahaman Anda tentang peran hobi dalam kehidupan remaja sangat luar biasa. Pertahankan!";
+            } else if (score >= 70) {
+                category = "Jayyid";
+                icon = "🌟";
+                message = "Jayyid! Anda telah memenuhi KKM. Terus tingkatkan pemahaman tentang hubungan hobi, bakat, dan cita-cita.";
+            }
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('wrong-count').textContent = wrongCount;
+            document.getElementById('success-bar').style.width = `${percentage}%`;
+            document.getElementById('success-text').textContent = `${percentage}%`;
+            
+            const statusEl = document.getElementById('status-tuntas');
+            statusEl.textContent = status;
+            statusEl.className = `text-lg font-bold ${statusColor}`;
+            
+            document.getElementById('kategori-nilai').textContent = category;
+            document.getElementById('result-icon').textContent = icon;
+            document.getElementById('result-message').textContent = message;
+
+            renderQuestions();
+            
+            document.getElementById('result-container').classList.remove('hidden');
+            document.getElementById('result-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function retryQuiz() {
+            userAnswers = {};
+            isSubmitted = false;
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('submit-btn').classList.remove('hidden');
+            document.getElementById('progress-text').textContent = "0/10 Terjawab";
+            document.getElementById('progress-bar').style.width = "0%";
+            renderQuestions();
+            renderIndicators();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial render
+        renderQuestions();
+        renderIndicators();
+    </script>
+</body>
+</html>

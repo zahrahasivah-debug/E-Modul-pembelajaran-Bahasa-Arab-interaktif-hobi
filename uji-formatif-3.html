@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Formatif Bab 3 | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2; font-family: 'Amiri', serif; }
+        .option-label { transition: all 0.2s; cursor: pointer; }
+        .option-label:hover { background-color: #f0f9ff; }
+        input[type="radio"]:checked + .option-label { background-color: #e0f2fe; border-color: #D4AF37; color: #0f172a; font-weight: 600; }
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .q-indicator { transition: all 0.2s; }
+        .q-indicator.answered { background-color: #D4AF37; color: #0f172a; }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition text-sm md:text-base">
+                <span>← BERANDA</span>
+            </a>
+            <div class="text-gold font-arabic text-xl font-bold">الِاخْتِبَارُ التَّكْوِينِيُّ</div>
+            <a href="3.html" class="text-sm md:text-base hover:text-gold transition">MATERI BAB 3 →</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        
+        <!-- Header Evaluasi -->
+        <div class="text-center mb-10 fade-in">
+            <h1 class="text-3xl md:text-4xl font-arabic font-bold text-navy-900 mb-2">الِاخْتِبَارُ التَّكْوِينِيُّ لِلْبَابِ الثَّالِثِ</h1>
+            <h2 class="text-xl font-semibold text-slate-600">Evaluasi Formatif Bab 3: Kosakata dan Struktur Kalimat tentang Hobi</h2>
+            <p class="text-sm text-slate-500 mt-2">Jawablah 10 soal pilihan ganda berikut dengan teliti. KKM: 70</p>
+            
+            <!-- Petunjuk -->
+            <div class="mt-6 max-w-2xl mx-auto bg-white p-5 rounded-xl shadow-sm border border-slate-100 text-left">
+                <h4 class="font-bold text-navy-900 mb-3 text-sm">📋 Petunjuk Pengerjaan:</h4>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                    <li>✓ Setiap soal memiliki 4 pilihan jawaban (A, B, C, D).</li>
+                    <li>✓ Setiap jawaban benar bernilai <strong>10 poin</strong>, skor maksimal <strong>100</strong>.</li>
+                    <li>✓ Anda dapat mengubah jawaban sebelum mengumpulkan.</li>
+                    <li>✓ Setelah dikumpulkan, jawaban tidak dapat diubah.</li>
+                    <li>✓ KKM: 70. Kategori: Mumtaz (90-100), Jayyid (70-89), Maqbul (&lt;70).</li>
+                </ul>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="mt-6 max-w-md mx-auto bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <div class="flex justify-between text-sm font-semibold mb-2">
+                    <span class="text-navy-900">Progres Pengerjaan</span>
+                    <span id="progress-text" class="text-gold">0/10 Terjawab</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-gold h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <form id="quiz-form" class="space-y-6 fade-in">
+            <div id="questions-container"></div>
+
+            <!-- Indikator Soal -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-navy-900 mb-3 text-sm">🔢 Indikator Soal</h4>
+                <div id="q-indicators" class="grid grid-cols-10 gap-2"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-8 text-center">
+                <button type="button" onclick="submitQuiz()" id="submit-btn" class="bg-navy-900 text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-gold hover:text-navy-900 transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                    📤 KUMPULKAN JAWABAN
+                </button>
+            </div>
+        </form>
+
+        <!-- Result Container (Hidden by default) -->
+        <div id="result-container" class="hidden mt-10 fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gold text-center max-w-2xl mx-auto">
+                <div id="result-icon" class="text-6xl mb-4">🏆</div>
+                <h3 class="text-2xl font-bold text-navy-900 mb-2">Hasil Evaluasi Anda</h3>
+                
+                <div class="my-6">
+                    <div class="text-5xl font-bold text-gold mb-2" id="final-score">0</div>
+                    <div class="text-sm text-slate-500 uppercase tracking-widest">Nilai Akhir (Maksimal 100)</div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Benar</div>
+                        <div id="correct-count" class="text-xl font-bold text-green-600">0</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Salah</div>
+                        <div id="wrong-count" class="text-xl font-bold text-red-600">0</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Status</div>
+                        <div id="status-tuntas" class="text-lg font-bold text-navy-900">-</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Kategori</div>
+                        <div id="kategori-nilai" class="text-lg font-bold text-navy-900">-</div>
+                    </div>
+                </div>
+
+                <div class="bg-softblue-50 p-4 rounded-xl mb-6">
+                    <div class="text-sm text-slate-600">Persentase Keberhasilan</div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 mt-2">
+                        <div id="success-bar" class="bg-gold h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div id="success-text" class="text-sm font-bold text-navy-900 mt-2">0%</div>
+                </div>
+
+                <p id="result-message" class="text-slate-600 mb-8 italic"></p>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="retryQuiz()" class="px-6 py-3 rounded-lg border-2 border-navy-900 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition">
+                        🔄 Ulangi Evaluasi
+                    </button>
+                    <a href="3.html" class="px-6 py-3 rounded-lg bg-softblue-100 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition text-center">
+                        📖 Kembali ke Materi
+                    </a>
+                    <a href="4.html" class="px-6 py-3 rounded-lg bg-gold text-navy-900 font-bold hover:bg-navy-800 hover:text-white transition text-center">
+                        ➔ Lanjut Bab 4
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-navy-900 text-white py-8 mt-16 text-center text-sm text-slate-400">
+        <p>© 2026 Zahra Hasivah | S1 Pendidikan Bahasa Arab, IAIN Curup</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const questions = [
+            // 3 soal kosakata (1-3)
+            {
+                q: "مَا مَعْنَى الْكَلِمَةِ الْعَرَبِيَّةِ 'مُصَوِّرٌ'؟",
+                options: ["Penulis", "Pembaca", "Fotografer", "Pelukis"],
+                correct: 2,
+                explanation: "مُصَوِّرٌ (Mushawwir) adalah isim fa'il yang berarti 'Fotografer' atau orang yang memotret. Kata ini berasal dari akar kata صَوَّرَ (memotret)."
+            },
+            {
+                q: "أَيُّ الْأَدَوَاتِ التَّالِيَةِ تُسْتَخْدَمُ فِي هِوَايَةِ الرَّسْمِ؟",
+                options: ["الْكُرَةُ", "الْمِجْرَفَةُ", "الْفُرْشَاةُ", "الْكَامِيرَا"],
+                correct: 2,
+                explanation: "الْفُرْشَاةُ (Fursyāh) artinya 'Kuas', yaitu alat yang digunakan untuk melukis atau menggambar. Sedangkan الكرة (bola) untuk olahraga, المجرفة (sekop) untuk berkebun, والكاميرا (kamera) untuk fotografi."
+            },
+            {
+                q: "الْكَلِمَةُ الْعَرَبِيَّةُ لِـ 'PERPUSTAKAAN' هِيَ...",
+                options: ["مَلْعَبٌ", "مَطْبَخٌ", "حَدِيقَةٌ", "مَكْتَبَةٌ"],
+                correct: 3,
+                explanation: "مَكْتَبَةٌ (Maktabah) artinya 'Perpustakaan'. Kata ini berasal dari akar kata كَتَبَ (menulis), sehingga berkaitan dengan tempat membaca dan menulis."
+            },
+            // 2 soal jumlah ismiyah (4-5)
+            {
+                q: "فِي جُمْلَةِ 'الرِّيَاضَةُ مُفِيدَةٌ لِلْجِسْمِ'، الْخَبَرُ هُوَ...",
+                options: ["الرِّيَاضَةُ", "مُفِيدَةٌ", "لِلْجِسْمِ", "لَا يُوجَدُ خَبَر"],
+                correct: 1,
+                explanation: "Dalam kalimat tersebut: الرِّيَاضَةُ adalah مُبْتَدَأ (mubtada'/subyek), sedangkan مُفِيدَةٌ adalah خَبَر (khabar/predikat) yang menjelaskan keadaan mubtada'. لِلْجِسْمِ adalah keterangan tambahan."
+            },
+            {
+                q: "أَكْمِلِ الْجُمْلَةَ الِاسْمِيَّةَ: 'الْكِتَابُ _______'.",
+                options: ["يَقْرَأُهُ الطَّالِبُ", "مُفِيدٌ جِدًّا", "كَتَبَهُ الْمُؤَلِّفُ", "ذَهَبَ إِلَى الْمَكْتَبَةِ"],
+                correct: 1,
+                explanation: "الْكِتَابُ adalah mubtada' (kata benda), sehingga khabarnya juga harus berupa kata benda atau frasa nominal. 'مُفِيدٌ جِدًّا' (sangat bermanfaat) adalah khabar yang tepat. Pilihan lain menggunakan kata kerja yang tidak cocok sebagai khabar langsung."
+            },
+            // 2 soal jumlah fi'liyah (6-7)
+            {
+                q: "فِي جُمْلَةِ 'تَرْسُمُ فَاطِمَةُ لَوْحَةً جَمِيلَةً'، الْمَفْعُولُ بِهِ هُوَ...",
+                options: ["تَرْسُمُ", "فَاطِمَةُ", "لَوْحَةً", "جَمِيلَةً"],
+                correct: 2,
+                explanation: "Dalam kalimat fi'liyah ini: تَرْسُمُ (fi'il/kata kerja), فَاطِمَةُ (fa'il/pelaku), لَوْحَةً (maf'ul bih/objek), جَمِيلَةً (sifat untuk objek). Jadi maf'ul bih-nya adalah لَوْحَةً (lukisan)."
+            },
+            {
+                q: "أَيُّ الْجُمَلِ التَّالِيَةِ جُمْلَةٌ فِعْلِيَّةٌ؟",
+                options: ["الْكِتَابُ مُفِيدٌ", "هِوَايَتِي الْقِرَاءَةُ", "يَلْعَبُ الْأَوْلَادُ كُرَةَ السَّلَّةِ", "الرِّيَاضَةُ مُمْتِعَةٌ"],
+                correct: 2,
+                explanation: "يَلْعَبُ الْأَوْلَادُ كُرَةَ السَّلَّةِ adalah jumlah fi'liyah karena diawali dengan kata kerja يَلْعَبُ (bermain). Pilihan lainnya adalah jumlah ismiyah karena diawali dengan kata benda."
+            },
+            // 1 soal kata tanya (8)
+            {
+                q: "أَيُّ كَلِمَةٍ تُسْتَخْدَمُ لِلسَّيْلِ عَنِ الْمَكَانِ؟",
+                options: ["مَتَى", "كَيْفَ", "أَيْنَ", "لِمَاذَا"],
+                correct: 2,
+                explanation: "أَيْنَ (Ayna) artinya 'Di mana', digunakan untuk menanyakan tempat. مَتَى (kapan) untuk waktu, كَيْفَ (bagaimana) untuk cara, لِمَاذَا (mengapa) untuk alasan."
+            },
+            // 1 soal kata kerja (9)
+            {
+                q: "الْفِعْلُ الْمُنَاسِبُ لِكَلِمَةِ 'Menanam' بِاللُّغَةِ الْعَرَبِيَّةِ هُوَ...",
+                options: ["يَكْتُبُ", "يَزْرَعُ", "يَرْسُمُ", "يَطْبَخُ"],
+                correct: 1,
+                explanation: "يَزْرَعُ (Yazra'u) adalah kata kerja yang berarti 'Menanam'. Kata ini berasal dari akar kata زَرَعَ. Sedangkan يكتب (menulis), يرسم (menggambar), ويطبخ (memasak)."
+            },
+            // 1 soal sebab-alasan (10)
+            {
+                q: "أَكْمِلِ الْجُمْلَةَ: أُحِبُّ الْقِرَاءَةَ _________ تُزِيدُ الْمَعْرِفَةَ.",
+                options: ["لِكَيْ", "لِأَنَّهَا", "لِ", "مَتَى"],
+                correct: 1,
+                explanation: "لِأَنَّهَا (karena dia) digunakan untuk memberikan alasan. Kata 'هَا' merujuk pada الْقِرَاءَة (membaca). Kalimat lengkapnya: 'Saya suka membaca karena ia menambah pengetahuan.' لِكَيْ (agar) diikuti fi'il mudhari', sedangkan متى (kapan) adalah kata tanya."
+            }
+        ];
+
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const qNum = index + 1;
+                let optionsHtml = '';
+                
+                q.options.forEach((opt, optIndex) => {
+                    const isChecked = userAnswers[qNum] === optIndex ? 'checked' : '';
+                    const isDisabled = isSubmitted ? 'disabled' : '';
+                    
+                    let labelClass = "option-label block p-4 rounded-lg border-2 border-slate-200 mb-3 flex items-start gap-3";
+                    if (isSubmitted) {
+                        if (optIndex === q.correct) labelClass += " correct-answer";
+                        else if (userAnswers[qNum] === optIndex) labelClass += " wrong-answer";
+                    }
+
+                    optionsHtml += `
+                        <div class="relative">
+                            <input type="radio" name="q${qNum}" id="q${qNum}_opt${optIndex}" value="${optIndex}" class="hidden" ${isChecked} ${isDisabled} onchange="updateProgress()">
+                            <label for="q${qNum}_opt${optIndex}" class="${labelClass}">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold ${isChecked && !isSubmitted ? 'bg-gold border-gold text-navy-900' : 'text-slate-400'}">
+                                    ${String.fromCharCode(65 + optIndex)}
+                                </span>
+                                <span class="arabic-text text-lg flex-1 pt-0.5">${opt}</span>
+                            </label>
+                        </div>
+                    `;
+                });
+
+                const explanationHtml = isSubmitted ? `
+                    <div class="mt-3 p-4 bg-softblue-50 rounded-lg border-l-4 border-gold text-sm text-slate-700">
+                        <strong class="text-navy-900">Pembahasan:</strong> ${q.explanation}
+                    </div>
+                ` : '';
+
+                container.innerHTML += `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100" id="q-${qNum}">
+                        <div class="flex items-start gap-4 mb-4">
+                            <span class="flex-shrink-0 w-9 h-9 bg-navy-900 text-white rounded-full flex items-center justify-center font-bold text-sm">${qNum}</span>
+                            <h4 class="arabic-text text-xl font-bold text-navy-900 flex-1 leading-loose">${q.q}</h4>
+                        </div>
+                        <div class="ml-13">
+                            ${optionsHtml}
+                            ${explanationHtml}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderIndicators() {
+            const container = document.getElementById('q-indicators');
+            container.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                container.innerHTML += `
+                    <button onclick="scrollToQuestion(${i})" class="q-indicator w-full aspect-square rounded-lg bg-slate-100 text-slate-600 font-bold text-sm hover:bg-softblue-100 transition" id="ind-${i}">
+                        ${i}
+                    </button>
+                `;
+            }
+        }
+
+        function scrollToQuestion(qNum) {
+            const el = document.getElementById(`q-${qNum}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.add('ring-2', 'ring-gold');
+                setTimeout(() => el.classList.remove('ring-2', 'ring-gold'), 2000);
+            }
+        }
+
+        function updateProgress() {
+            if (isSubmitted) return;
+            
+            let answered = 0;
+            for (let i = 1; i <= questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    userAnswers[i] = parseInt(selected.value);
+                    answered++;
+                    const indicator = document.getElementById(`ind-${i}`);
+                    if (indicator) indicator.classList.add('answered');
+                } else {
+                    const indicator = document.getElementById(`ind-${i}`);
+                    if (indicator) indicator.classList.remove('answered');
+                }
+            }
+            
+            const progressText = document.getElementById('progress-text');
+            const progressBar = document.getElementById('progress-bar');
+            
+            progressText.textContent = `${answered}/${questions.length} Terjawab`;
+            progressBar.style.width = `${(answered / questions.length) * 100}%`;
+        }
+
+        function submitQuiz() {
+            let answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < questions.length) {
+                const confirmSubmit = confirm(`Anda baru menjawab ${answeredCount} dari ${questions.length} soal. Yakin ingin mengumpulkan?`);
+                if (!confirmSubmit) return;
+            } else {
+                const confirmSubmit = confirm('Anda telah menjawab semua soal. Kumpulkan jawaban?');
+                if (!confirmSubmit) return;
+            }
+
+            isSubmitted = true;
+            document.getElementById('submit-btn').classList.add('hidden');
+            
+            let correctCount = 0;
+            questions.forEach((q, index) => {
+                if (userAnswers[index + 1] === q.correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = (correctCount / questions.length) * 100;
+            const wrongCount = questions.length - correctCount;
+            const percentage = score;
+            
+            let status = score >= 70 ? "TUNTAS" : "BELUM TUNTAS";
+            let statusColor = score >= 70 ? "text-green-600" : "text-red-600";
+            
+            let category = "Maqbul";
+            let icon = "📚";
+            let message = "Nilai Anda di bawah KKM. Silakan pelajari kembali kosakata dan struktur kalimat pada Bab 3, lalu coba lagi.";
+            
+            if (score >= 90) {
+                category = "Mumtaz";
+                icon = "🏆";
+                message = "Mumtaz! Penguasaan kosakata dan struktur kalimat bahasa Arab Anda sangat luar biasa. Pertahankan!";
+            } else if (score >= 70) {
+                category = "Jayyid";
+                icon = "🌟";
+                message = "Jayyid! Anda telah memenuhi KKM. Terus tingkatkan hafalan kosakata dan pemahaman pola kalimat Anda.";
+            }
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('wrong-count').textContent = wrongCount;
+            document.getElementById('success-bar').style.width = `${percentage}%`;
+            document.getElementById('success-text').textContent = `${percentage}%`;
+            
+            const statusEl = document.getElementById('status-tuntas');
+            statusEl.textContent = status;
+            statusEl.className = `text-lg font-bold ${statusColor}`;
+            
+            document.getElementById('kategori-nilai').textContent = category;
+            document.getElementById('result-icon').textContent = icon;
+            document.getElementById('result-message').textContent = message;
+
+            renderQuestions();
+            
+            document.getElementById('result-container').classList.remove('hidden');
+            document.getElementById('result-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function retryQuiz() {
+            userAnswers = {};
+            isSubmitted = false;
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('submit-btn').classList.remove('hidden');
+            document.getElementById('progress-text').textContent = "0/10 Terjawab";
+            document.getElementById('progress-bar').style.width = "0%";
+            renderQuestions();
+            renderIndicators();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial render
+        renderQuestions();
+        renderIndicators();
+    </script>
+</body>
+</html>

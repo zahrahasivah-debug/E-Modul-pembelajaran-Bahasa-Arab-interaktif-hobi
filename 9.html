@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 9: كِتَابَةُ مَوْضُوعٍ عَنِ الْهِوَايَةِ | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2.4; font-family: 'Amiri', serif; }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .vocab-table th, .vocab-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        .vocab-table th { background-color: #f0f9ff; color: #0f172a; font-weight: 600; }
+        .vocab-table tr:hover { background-color: #f8fafc; }
+        .content-card { transition: all 0.3s ease; }
+        .content-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .text-passage { background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%); }
+        .match-item { cursor: pointer; transition: all 0.2s; user-select: none; }
+        .match-item:hover { transform: translateY(-2px); }
+        .match-item.selected { background-color: #e0f2fe; border-color: #D4AF37; }
+        .match-item.correct { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .match-item.wrong { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+        .feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .highlight-mubtada { background-color: #fef3c7; padding: 2px 6px; border-radius: 4px; color: #92400e; font-weight: 600; }
+        .highlight-khabar { background-color: #dbeafe; padding: 2px 6px; border-radius: 4px; color: #1e40af; font-weight: 600; }
+        .highlight-fiil { background-color: #dcfce7; padding: 2px 6px; border-radius: 4px; color: #166534; font-weight: 600; }
+        .highlight-fail { background-color: #fef3c7; padding: 2px 6px; border-radius: 4px; color: #92400e; font-weight: 600; }
+        .highlight-mafkul { background-color: #fce7f3; padding: 2px 6px; border-radius: 4px; color: #9f1239; font-weight: 600; }
+        .highlight-connector { background-color: #fef3c7; padding: 2px 8px; border-radius: 4px; color: #92400e; font-weight: 700; }
+        .essay-textarea { direction: rtl; text-align: right; font-family: 'Amiri', serif; font-size: 1.15rem; line-height: 2.2; min-height: 300px; }
+        .sortable-item { cursor: grab; transition: all 0.2s; }
+        .sortable-item:active { cursor: grabbing; }
+        .paragraph-part { border-left: 4px solid; padding-left: 1rem; margin-bottom: 1rem; }
+        .part-muqaddimah { border-color: #D4AF37; background: linear-gradient(to right, #fef3c7, transparent); }
+        .part-muhtawa { border-color: #0f172a; background: linear-gradient(to right, #e0f2fe, transparent); }
+        .part-khatimah { border-color: #22c55e; background: linear-gradient(to right, #dcfce7, transparent); }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition">
+                <span class="text-2xl font-arabic text-gold">هـ</span>
+                <span class="font-semibold tracking-wide hidden sm:inline">KEMBALI KE BERANDA</span>
+            </a>
+            <a href="uji-formatif-9.html" class="bg-gold text-navy-900 px-4 py-2 rounded-lg font-bold text-sm hover:bg-white transition shadow-md">
+                LATIHAN SOAL ➔
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header Bab -->
+    <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <span class="bg-gold/20 text-gold px-4 py-1 rounded-full text-sm font-semibold tracking-wider uppercase border border-gold/30">Bab 9</span>
+            <h1 class="text-3xl md:text-5xl font-arabic font-bold mt-6 mb-4 text-gold arabic-text">كِتَابَةُ مَوْضُوعٍ عَنِ الْهِوَايَةِ الْمُفَضَّلَةِ</h1>
+            <h2 class="text-2xl md:text-3xl font-bold mb-6">Menulis Karangan tentang Hobi Favorit</h2>
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-slate-300 mt-8">
+                <span>✍️ Zahra Hasivah</span>
+                <span>•</span>
+                <span>S1 Pendidikan Bahasa Arab, IAIN Curup</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- 1. Pengantar -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">1</span>
+                Pengantar Pembelajaran
+            </h3>
+            <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold mb-4">
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    🖊️ <strong>Selamat datang di Bab 9!</strong> Setelah mempelajari pengertian hobi, kosakata, struktur kalimat, percakapan, dan analisis teks pada bab-bab sebelumnya, kini saatnya Anda menuangkan semua pengetahuan itu dalam bentuk <strong>karangan berbahasa Arab</strong>.
+                </p>
+            </div>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                Menulis adalah keterampilan produktif tertinggi dalam pembelajaran bahasa. Pada bab ini, Anda akan belajar <strong>menyusun karangan sederhana</strong> tentang hobi favorit secara sistematis: mulai dari menentukan topik, menyusun kerangka, mengembangkan kalimat, hingga merevisi hasil tulisan.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+                Semua bekal dari Bab 1–8—kosakata, struktur kalimat, ungkapan, dan contoh teks—akan Anda gunakan untuk menghasilkan karangan yang padu, berharakat, dan sesuai kaidah bahasa Arab.
+            </p>
+        </section>
+
+        <!-- 2. Tujuan Pembelajaran -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">2</span>
+                Tujuan dan Kompetensi Pembelajaran
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-softblue-50 p-6 rounded-xl border-l-4 border-gold">
+                    <h4 class="font-bold text-navy-900 mb-3">🎯 Tujuan Pembelajaran</h4>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-slate-600">
+                        <li>Memahami struktur karangan (pembukaan, isi, penutup).</li>
+                        <li>Menyusun kerangka karangan tentang hobi favorit.</li>
+                        <li>Mengembangkan kerangka menjadi paragraf yang padu.</li>
+                        <li>Menggunakan kata penghubung dengan tepat.</li>
+                        <li>Memeriksa dan merevisi hasil tulisan.</li>
+                    </ul>
+                </div>
+                <div class="bg-softblue-50 p-6 rounded-xl border-l-4 border-navy-900">
+                    <h4 class="font-bold text-navy-900 mb-3">🏆 Kompetensi yang Diharapkan</h4>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-slate-600">
+                        <li>Siswa mampu menulis karangan 10-12 kalimat berharakat tentang hobi favorit.</li>
+                        <li>Siswa mampu menyusun karangan dengan struktur yang benar (pembukaan, isi, penutup).</li>
+                        <li>Siswa mampu menggunakan kata penghubung untuk membangun keterpaduan.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Pengertian Keterampilan Menulis -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">3</span>
+                Pengertian Keterampilan Menulis (مَهَارَةُ الْكِتَابَةِ)
+            </h3>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold">
+                        <p class="arabic-text text-xl text-navy-900 mb-3 font-bold">مَهَارَةُ الْكِتَابَةِ</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Kemampuan menuangkan gagasan, pikiran, dan perasaan ke dalam bentuk tulisan dengan menggunakan kaidah bahasa yang benar sehingga dapat dipahami oleh pembaca.
+                        </p>
+                    </div>
+                    <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-navy-900">
+                        <p class="arabic-text text-xl text-navy-900 mb-3 font-bold">الْمَوْضُوعُ</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Karangan atau tulisan yang disusun secara sistematis tentang topik tertentu, memiliki struktur yang jelas (pembukaan, isi, penutup), dan menggunakan bahasa yang padu.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 bg-navy-900 text-white p-5 rounded-xl">
+                    <p class="text-sm leading-relaxed">
+                        <strong class="text-gold">💡 Pentingnya Menulis:</strong> Menulis membantu kita menata pikiran, memperdalam pemahaman, dan mengabadikan gagasan. Dalam pembelajaran bahasa Arab, menulis juga melatih penguasaan nahwu, sharaf, dan kosakata secara simultan.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Pengertian Karangan Sederhana -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">4</span>
+                Pengertian Karangan Sederhana dalam Bahasa Arab
+            </h3>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <p class="arabic-text text-xl text-navy-900 mb-4 bg-softblue-50 p-4 rounded-xl border-l-4 border-gold">
+                    الْمَوْضُوعُ الْبَسِيطُ هُوَ نَصٌّ مُكَوَّنٌ مِنْ عِدَّةِ فِقَرَاتٍ (ثَلَاثٍ أَوْ أَرْبَعٍ) تَتَنَاوَلُ مَوْضُوعًا وَاحِدًا، مَعَ مُرَاعَاةِ التَّرَابُطِ بَيْنَ الْجُمَلِ وَالْأَفْكَارِ.
+                </p>
+                <p class="text-slate-600 text-sm mb-6 italic">Karangan sederhana adalah teks yang terdiri dari beberapa paragraf (tiga atau empat) yang membahas satu topik, dengan memperhatikan keterpaduan antar kalimat dan gagasan.</p>
+                
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl border-t-4 border-gold">
+                        <p class="text-2xl mb-2">📝</p>
+                        <h5 class="font-bold text-navy-900 mb-2">الْمُقَدِّمَةُ</h5>
+                        <p class="text-xs text-slate-600">Pembukaan: memperkenalkan topik dan menarik perhatian pembaca.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border-t-4 border-navy-900">
+                        <p class="text-2xl mb-2">📖</p>
+                        <h5 class="font-bold text-navy-900 mb-2">الْمُحْتَوَى</h5>
+                        <p class="text-xs text-slate-600">Isi: mengembangkan gagasan utama dengan rincian, contoh, dan penjelasan.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border-t-4 border-green-500">
+                        <p class="text-2xl mb-2">🎯</p>
+                        <h5 class="font-bold text-navy-900 mb-2">الْخَاتِمَةُ</h5>
+                        <p class="text-xs text-slate-600">Penutup: menyimpulkan isi dan memberikan kesan akhir atau harapan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Kosakata Pendukung -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">5</span>
+                Kosakata Pendukung Penulisan Karangan
+            </h3>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full vocab-table text-sm">
+                        <thead>
+                            <tr>
+                                <th class="arabic-text text-right">الْكَلِمَةُ</th>
+                                <th>Transliterasi</th>
+                                <th>Arti</th>
+                                <th>Contoh Penggunaan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="arabic-text">
+                            <tr><td class="text-right font-bold text-navy-900">الْكِتَابَةُ</td><td>Al-Kitābah</td><td>Menulis</td><td class="text-left text-xs">الْكِتَابَةُ مَهَارَةٌ مُهِمَّةٌ.</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">الْمَوْضُوعُ</td><td>Al-Mawḍū'</td><td>Topik/Karangan</td><td class="text-left text-xs">اخْتَرْتُ مَوْضُوعًا عَنْ الْهِوَايَةِ.</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">الْعُنْوَانُ</td><td>Al-'Unwān</td><td>Judul</td><td class="text-left text-xs">الْعُنْوَانُ جَذَّابٌ وَمُنَاسِبٌ.</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">الْمُقَدِّمَةُ</td><td>Al-Muqaddimah</td><td>Pendahuluan</td><td class="text-left text-xs">الْمُقَدِّمَةُ تَجْذِبُ الْقَارِئَ.</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">الْمُحْتَوَى</td><td>Al-Muḥtawā</td><td>Isi</td><td class="text-left text-xs">الْمُحْتَوَى غَنِيٌّ بِالْأَفْكَارِ.</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">الْخَاتِمَةُ</td><td>Al-Khātimah</td><td>Penutup</td><td class="text-left text-xs">الْخَاتِمَةُ تَلَخِّصُ الْمَوْضُوعَ.</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">الْفِقْرَةُ</td><td>Al-Fiqrah</td><td>Paragraf</td><td class="text-left text-xs">الْفِقْرَةُ تَتَضَمَّنُ فِكْر

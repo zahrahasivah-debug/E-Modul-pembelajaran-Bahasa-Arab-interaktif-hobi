@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Formatif Bab 2 | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2; font-family: 'Amiri', serif; }
+        .option-label { transition: all 0.2s; cursor: pointer; }
+        .option-label:hover { background-color: #f0f9ff; }
+        input[type="radio"]:checked + .option-label { background-color: #e0f2fe; border-color: #D4AF37; color: #0f172a; font-weight: 600; }
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition text-sm md:text-base">
+                <span>← BERANDA</span>
+            </a>
+            <div class="text-gold font-arabic text-xl font-bold">الِاخْتِبَارُ التَّكْوِينِيُّ</div>
+            <a href="1.html" class="text-sm md:text-base hover:text-gold transition">MATERI BAB 1 →</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        
+        <!-- Header Evaluasi -->
+        <div class="text-center mb-10 fade-in">
+            <h1 class="text-3xl md:text-4xl font-arabic font-bold text-navy-900 mb-2">الِاخْتِبَارُ التَّكْوِينِيُّ لِلْبَابِ الثَّانِي</h1>
+            <h2 class="text-xl font-semibold text-slate-600">Evaluasi Formatif Bab 2: Jenis-Jenis Hobi dan Manfaatnya</h2>
+            <p class="text-sm text-slate-500 mt-2">Jawablah 10 soal pilihan ganda berikut dengan teliti. KKM: 70</p>
+            
+            <!-- Progress Tracker -->
+            <div class="mt-6 max-w-md mx-auto bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <div class="flex justify-between text-sm font-semibold mb-2">
+                    <span class="text-navy-900">Progres Pengerjaan</span>
+                    <span id="progress-text" class="text-gold">0/10 Terjawab</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-gold h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <form id="quiz-form" class="space-y-6 fade-in">
+            <div id="questions-container"></div>
+
+            <!-- Submit Button -->
+            <div class="pt-8 text-center">
+                <button type="button" onclick="submitQuiz()" id="submit-btn" class="bg-navy-900 text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-gold hover:text-navy-900 transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                    KUMPULKAN JAWABAN
+                </button>
+            </div>
+        </form>
+
+        <!-- Result Container (Hidden by default) -->
+        <div id="result-container" class="hidden mt-10 fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gold text-center max-w-2xl mx-auto">
+                <div id="result-icon" class="text-6xl mb-4">🏆</div>
+                <h3 class="text-2xl font-bold text-navy-900 mb-2">Hasil Evaluasi Anda</h3>
+                
+                <div class="my-6">
+                    <div class="text-5xl font-bold text-gold mb-2" id="final-score">0</div>
+                    <div class="text-sm text-slate-500 uppercase tracking-widest">Nilai Akhir</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-softblue-50 p-4 rounded-xl">
+                        <div class="text-sm text-slate-500">Status Kelulusan</div>
+                        <div id="status-tuntas" class="text-xl font-bold text-navy-900">-</div>
+                    </div>
+                    <div class="bg-softblue-50 p-4 rounded-xl">
+                        <div class="text-sm text-slate-500">Kategori Nilai</div>
+                        <div id="kategori-nilai" class="text-xl font-bold text-navy-900">-</div>
+                    </div>
+                </div>
+
+                <p id="result-message" class="text-slate-600 mb-8 italic"></p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="retryQuiz()" class="px-6 py-3 rounded-lg border-2 border-navy-900 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition">
+                        🔄 Ulangi Evaluasi
+                    </button>
+                    <a href="2.html" class="px-6 py-3 rounded-lg bg-gold text-navy-900 font-bold hover:bg-navy-800 hover:text-white transition text-center">
+                        📖 Pelajari Materi Lagi
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-navy-900 text-white py-8 mt-16 text-center text-sm text-slate-400">
+        <p>© 2026 Zahra Hasivah | S1 Pendidikan Bahasa Arab, IAIN Curup</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const questions = [
+            {
+                q: "مَا مَعْنَى 'هِوَايَاتٌ رِيَاضِيَّةٌ' بِاللُّغَةِ الْإِنْدُونِيسِيَّةِ؟",
+                options: ["Hobi Seni", "Hobi Olahraga", "Hobi Memasak", "Hobi Berkebun"],
+                correct: 1,
+                explanation: "هِوَايَاتٌ رِيَاضِيَّةٌ artinya adalah Hobi Olahraga."
+            },
+            {
+                q: "أَيُّ الْأَنْشِطَةِ التَّالِيَةِ تَدْخُلُ تَحْتَ 'هِوَايَاتٌ فَنِّيَّةٌ'؟",
+                options: ["لِعْبُ كُرَةِ السَّلَّةِ", "إِعْدَادُ الطَّعَامِ", "رِسْمُ اللَّوْحَاتِ", "الْبَرْمَجَةُ"],
+                correct: 2,
+                explanation: "رِسْمُ اللَّوْحَاتِ (Melukis) termasuk dalam kategori هِوَايَاتٌ فَنِّيَّةٌ (Hobi Seni)."
+            },
+            {
+                q: "الْكَلِمَةُ الْعَرَبِيَّةُ لِـ 'BERKEBUN' هِيَ...",
+                options: ["الطَّبْخُ", "الْبَسْتَنَةُ", "الْقِرَاءَةُ", "الْغِنَاءُ"],
+                correct: 1,
+                explanation: "الْبَسْتَنَةُ adalah kosakata bahasa Arab untuk Berkebun."
+            },
+            {
+                q: "مِنْ فَوَائِدِ الْهِوَايَةِ: الْحِفَاظُ عَلَى...",
+                options: ["صِحَّةِ الْجِسْمِ", "إِضَاعَةِ الْوَقْتِ", "الْكَسَلِ وَالنَّوْمِ", "الْعُزْلَةِ عَنِ النَّاسِ"],
+                correct: 0,
+                explanation: "Salah satu manfaat hobi adalah الْحِفَاظُ عَلَى صِحَّةِ الْجِسْمِ (Menjaga kesehatan tubuh)."
+            },
+            {
+                q: "مَا مَعْنَى 'تَنْمِيَةُ الْإِبْدَاعِ'؟",
+                options: ["Menambah pengetahuan", "Mengembangkan kreativitas", "Melatih kedisiplinan", "Mengisi waktu luang"],
+                correct: 1,
+                explanation: "تَنْمِيَةُ الْإِبْدَاعِ artinya adalah Mengembangkan kreativitas."
+            },
+            {
+                q: "بِنَاءً عَلَى النَّصِّ الْقِرَائِيِّ، مَا هِيَ الْهِوَايَةُ الَّتِي يُمارِسُهَا خَالِدٌ مَعَ شَبَابِ الْمَسْجِدِ؟",
+                options: ["لِعْبُ كُرَةِ الْقَدَمِ", "الْعَمَلُ التَّطَوُّعِيُّ", "تَصْمِيمُ الْجَرَافِيك", "طَبْخُ الْأَطْعِمَةِ"],
+                correct: 1,
+                explanation: "Dalam teks disebutkan bahwa Khalid tertarik pada الْعَمَلُ التَّطَوُّعِيُّ (Kerja sukarela) bersama pemuda masjid."
+            },
+            {
+                q: "تَرْجَمَةُ جُمْلَةِ: 'الْبَرْمَجَةُ هِوَايَةٌ تِكْنُولُوجِيَّةٌ' هِيَ...",
+                options: ["Memasak adalah hobi seni", "Pemrograman adalah hobi teknologi", "Berkebun adalah hobi sosial", "Membaca adalah hobi yang bermanfaat"],
+                correct: 1,
+                explanation: "الْبَرْمَجَةُ (Pemrograman) هِوَايَةٌ تِكْنُولُوجِيَّةٌ (adalah hobi teknologi)."
+            },
+            {
+                q: "أَيُّ هِوَايَةٍ تُعَلِّمُنَا الصَّبْرَ وَالدِّقَّةَ حَسَبَ الْجُمَلِ الْمِثَالِيَّةِ؟",
+                options: ["هِوَايَةُ الرَّسْمِ", "هِوَايَةُ الطَّبْخِ", "هِوَايَةُ الرِّيَاضَةِ", "هِوَايَةُ الْغِنَاءِ"],
+                correct: 1,
+                explanation: "Sesuai contoh kalimat: هِوَايَةُ الطَّبْخِ تُعَلِّمُنَا الصَّبْرَ وَالدِّقَّةَ (Hobi memasak mengajarkan kita kesabaran dan ketelitian)."
+            },
+            {
+                q: "الْعَمَلُ التَّطَوُّعِيُّ يُقَوِّي...",
+                options: ["الرَّوَابِطَ الِاجْتِمَاعِيَّةَ", "الْمَرَضَ الْجَسَدِيَّ", "الْوَحْدَةَ وَالْعُزْلَةَ", "إِهْمَالَ الْوَاجِبَاتِ"],
+                correct: 0,
+                explanation: "الْعَمَلُ التَّطَوُّعِيُّ يُقَوِّي الرَّوَابِطَ الِاجْتِمَاعِيَّةَ (Kerja sukarela memperkuat ikatan sosial)."
+            },
+            {
+                q: "مَا مَعْنَى 'مَسْؤُولِيَّة' بِاللُّغَةِ الْإِنْدُونِيسِيَّةِ؟",
+                options: ["Kedisiplinan", "Keterampilan", "Tanggung jawab", "Waktu luang"],
+                correct: 2,
+                explanation: "مَسْؤُولِيَّةٌ (Mas'ūliyyah) artinya adalah Tanggung jawab."
+            }
+        ];
+
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const qNum = index + 1;
+                let optionsHtml = '';
+                
+                q.options.forEach((opt, optIndex) => {
+                    const isChecked = userAnswers[qNum] === optIndex ? 'checked' : '';
+                    const isDisabled = isSubmitted ? 'disabled' : '';
+                    
+                    let labelClass = "option-label block p-4 rounded-lg border-2 border-slate-200 mb-3 flex items-start gap-3";
+                    if (isSubmitted) {
+                        if (optIndex === q.correct) labelClass += " correct-answer";
+                        else if (userAnswers[qNum] === optIndex) labelClass += " wrong-answer";
+                    }
+
+                    optionsHtml += `
+                        <div class="relative">
+                            <input type="radio" name="q${qNum}" id="q${qNum}_opt${optIndex}" value="${optIndex}" class="hidden" ${isChecked} ${isDisabled} onchange="updateProgress()">
+                            <label for="q${qNum}_opt${optIndex}" class="${labelClass}">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold ${isChecked && !isSubmitted ? 'bg-gold border-gold text-navy-900' : 'text-slate-400'}">
+                                    ${String.fromCharCode(65 + optIndex)}
+                                </span>
+                                <span class="arabic-text text-lg flex-1 pt-0.5">${opt}</span>
+                            </label>
+                        </div>
+                    `;
+                });
+
+                const explanationHtml = isSubmitted ? `
+                    <div class="mt-3 p-4 bg-softblue-50 rounded-lg border-l-4 border-gold text-sm text-slate-700">
+                        <strong class="text-navy-900">Pembahasan:</strong> ${q.explanation}
+                    </div>
+                ` : '';
+
+                container.innerHTML += `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex items-start gap-4 mb-4">
+                            <span class="flex-shrink-0 w-8 h-8 bg-navy-900 text-white rounded-full flex items-center justify-center font-bold text-sm">${qNum}</span>
+                            <h4 class="arabic-text text-xl font-bold text-navy-900 flex-1 leading-loose">${q.q}</h4>
+                        </div>
+                        <div class="ml-12">
+                            ${optionsHtml}
+                            ${explanationHtml}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function updateProgress() {
+            if (isSubmitted) return;
+            
+            let answered = 0;
+            for (let i = 1; i <= questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    userAnswers[i] = parseInt(selected.value);
+                    answered++;
+                }
+            }
+            
+            const progressText = document.getElementById('progress-text');
+            const progressBar = document.getElementById('progress-bar');
+            
+            progressText.textContent = `${answered}/${questions.length} Terjawab`;
+            progressBar.style.width = `${(answered / questions.length) * 100}%`;
+        }
+
+        function submitQuiz() {
+            let answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < questions.length) {
+                const confirmSubmit = confirm(`Anda baru menjawab ${answeredCount} dari ${questions.length} soal. Yakin ingin mengumpulkan?`);
+                if (!confirmSubmit) return;
+            }
+
+            isSubmitted = true;
+            document.getElementById('submit-btn').classList.add('hidden');
+            
+            let correctCount = 0;
+            questions.forEach((q, index) => {
+                if (userAnswers[index + 1] === q.correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = (correctCount / questions.length) * 100;
+            
+            let status = score >= 70 ? "TUNTAS" : "BELUM TUNTAS";
+            let statusColor = score >= 70 ? "text-green-600" : "text-red-600";
+            
+            let category = "Maqbul";
+            let icon = "📚";
+            let message = "Nilai Anda di bawah KKM. Silakan pelajari kembali materi Bab 2 dan coba lagi.";
+            
+            if (score >= 90) {
+                category = "Mumtaz";
+                icon = "🏆";
+                message = "Mumtaz! Penguasaan materi jenis-jenis hobi dan manfaatnya sangat luar biasa. Pertahankan!";
+            } else if (score >= 70) {
+                category = "Jayyid";
+                icon = "🌟";
+                message = "Jayyid! Anda telah memenuhi KKM. Terus tingkatkan pemahaman kosakata dan teks bahasa Arab Anda.";
+            }
+
+            document.getElementById('final-score').textContent = score;
+            
+            const statusEl = document.getElementById('status-tuntas');
+            statusEl.textContent = status;
+            statusEl.className = `text-xl font-bold ${statusColor}`;
+            
+            document.getElementById('kategori-nilai').textContent = category;
+            document.getElementById('result-icon').textContent = icon;
+            document.getElementById('result-message').textContent = message;
+
+            renderQuestions();
+            
+            document.getElementById('result-container').classList.remove('hidden');
+            document.getElementById('result-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function retryQuiz() {
+            userAnswers = {};
+            isSubmitted = false;
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('submit-btn').classList.remove('hidden');
+            document.getElementById('progress-text').textContent = "0/10 Terjawab";
+            document.getElementById('progress-bar').style.width = "0%";
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        renderQuestions();
+    </script>
+</body>
+</html>

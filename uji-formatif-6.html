@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Formatif Bab 6 | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2; font-family: 'Amiri', serif; }
+        .option-label { transition: all 0.2s; cursor: pointer; }
+        .option-label:hover { background-color: #f0f9ff; }
+        input[type="radio"]:checked + .option-label { background-color: #e0f2fe; border-color: #D4AF37; color: #0f172a; font-weight: 600; }
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .q-indicator { transition: all 0.2s; }
+        .q-indicator.answered { background-color: #D4AF37; color: #0f172a; }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition text-sm md:text-base">
+                <span>← BERANDA</span>
+            </a>
+            <div class="text-gold font-arabic text-xl font-bold">الِاخْتِبَارُ التَّكْوِينِيُّ</div>
+            <a href="6.html" class="text-sm md:text-base hover:text-gold transition">MATERI BAB 6 →</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        
+        <!-- Header Evaluasi -->
+        <div class="text-center mb-10 fade-in">
+            <h1 class="text-3xl md:text-4xl font-arabic font-bold text-navy-900 mb-2">الِاخْتِبَارُ التَّكْوِينِيُّ لِلْبَابِ السَّادِسِ</h1>
+            <h2 class="text-xl font-semibold text-slate-600">Evaluasi Formatif Bab 6: Percakapan dan Diskusi tentang Hobi</h2>
+            <p class="text-sm text-slate-500 mt-2">Jawablah 10 soal pilihan ganda berikut dengan teliti. KKM: 70</p>
+            
+            <!-- Petunjuk -->
+            <div class="mt-6 max-w-2xl mx-auto bg-white p-5 rounded-xl shadow-sm border border-slate-100 text-left">
+                <h4 class="font-bold text-navy-900 mb-3 text-sm">📋 Petunjuk Pengerjaan:</h4>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                    <li>✓ Setiap soal memiliki 4 pilihan jawaban (A, B, C, D).</li>
+                    <li>✓ Setiap jawaban benar bernilai <strong>10 poin</strong>, skor maksimal <strong>100</strong>.</li>
+                    <li>✓ Anda dapat mengubah jawaban sebelum mengumpulkan.</li>
+                    <li>✓ Setelah dikumpulkan, jawaban tidak dapat diubah.</li>
+                    <li>✓ KKM: 70. Kategori: Mumtaz (90-100), Jayyid (70-89), Maqbul (&lt;70).</li>
+                </ul>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="mt-6 max-w-md mx-auto bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <div class="flex justify-between text-sm font-semibold mb-2">
+                    <span class="text-navy-900">Progres Pengerjaan</span>
+                    <span id="progress-text" class="text-gold">0/10 Terjawab</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-gold h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <form id="quiz-form" class="space-y-6 fade-in">
+            <div id="questions-container"></div>
+
+            <!-- Indikator Soal -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-navy-900 mb-3 text-sm">🔢 Indikator Soal</h4>
+                <div id="q-indicators" class="grid grid-cols-10 gap-2"></div>
+            </div>
+
+            <!-- Tugas Praktik Berbicara -->
+            <div class="bg-gradient-to-br from-navy-900 to-navy-800 p-6 rounded-2xl text-white">
+                <h4 class="font-bold text-gold mb-3 flex items-center gap-2">
+                    <span class="text-xl">🎤</span> Tugas Praktik Berbicara (Dinilai Manual oleh Guru)
+                </h4>
+                <p class="text-sm text-slate-300 mb-4">Selain soal pilihan ganda di atas, Anda juga akan dinilai melalui praktik percakapan berpasangan. Rubrik penilaian:</p>
+                <div class="bg-white/10 p-4 rounded-xl text-xs space-y-2">
+                    <p>• <strong>Ketepatan Kosakata (20%)</strong>: Penggunaan ungkapan yang sesuai</p>
+                    <p>• <strong>Struktur Kalimat (20%)</strong>: Ketepatan nahwu dan sharaf</p>
+                    <p>• <strong>Pelafalan (20%)</strong>: Kejelasan makhraj dan harakat</p>
+                    <p>• <strong>Kelancaran (20%)</strong>: Kecepatan dan kesinambungan bicara</p>
+                    <p>• <strong>Kemampuan Menanggapi (20%)</strong>: Respons terhadap lawan bicara</p>
+                </div>
+                <p class="text-xs text-slate-400 mt-3 italic">⚠️ Nilai praktik berbicara TIDAK dihitung otomatis oleh sistem. Guru akan menilai secara manual berdasarkan rubrik di atas.</p>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-8 text-center">
+                <button type="button" onclick="submitQuiz()" id="submit-btn" class="bg-navy-900 text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-gold hover:text-navy-900 transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                    📤 KUMPULKAN JAWABAN
+                </button>
+            </div>
+        </form>
+
+        <!-- Result Container -->
+        <div id="result-container" class="hidden mt-10 fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gold text-center max-w-2xl mx-auto">
+                <div id="result-icon" class="text-6xl mb-4">🏆</div>
+                <h3 class="text-2xl font-bold text-navy-900 mb-2">Hasil Evaluasi Pilihan Ganda</h3>
+                
+                <div class="my-6">
+                    <div class="text-5xl font-bold text-gold mb-2" id="final-score">0</div>
+                    <div class="text-sm text-slate-500 uppercase tracking-widest">Nilai PG (Maksimal 100)</div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Benar</div>
+                        <div id="correct-count" class="text-xl font-bold text-green-600">0</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Salah</div>
+                        <div id="wrong-count" class="text-xl font-bold text-red-600">0</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Status</div>
+                        <div id="status-tuntas" class="text-lg font-bold text-navy-900">-</div>
+                    </div>
+                    <div class="bg-softblue-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-500">Kategori</div>
+                        <div id="kategori-nilai" class="text-lg font-bold text-navy-900">-</div>
+                    </div>
+                </div>
+
+                <div class="bg-softblue-50 p-4 rounded-xl mb-6">
+                    <div class="text-sm text-slate-600">Persentase Keberhasilan</div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 mt-2">
+                        <div id="success-bar" class="bg-gold h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div id="success-text" class="text-sm font-bold text-navy-900 mt-2">0%</div>
+                </div>
+
+                <!-- Catatan Praktik -->
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg mb-6 text-left">
+                    <p class="text-sm text-yellow-800">
+                        <strong>📝 Catatan:</strong> Nilai di atas hanya untuk soal pilihan ganda. Nilai praktik berbicara akan diberikan oleh guru secara terpisah berdasarkan rubrik yang telah ditentukan.
+                    </p>
+                </div>
+
+                <p id="result-message" class="text-slate-600 mb-8 italic"></p>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="retryQuiz()" class="px-6 py-3 rounded-lg border-2 border-navy-900 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition">
+                        🔄 Ulangi Evaluasi
+                    </button>
+                    <a href="6.html" class="px-6 py-3 rounded-lg bg-softblue-100 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition text-center">
+                        📖 Kembali ke Materi
+                    </a>
+                    <a href="7.html" class="px-6 py-3 rounded-lg bg-gold text-navy-900 font-bold hover:bg-navy-800 hover:text-white transition text-center">
+                        ➔ Lanjut Bab 7
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-navy-900 text-white py-8 mt-16 text-center text-sm text-slate-400">
+        <p>© 2026 Zahra Hasivah | S1 Pendidikan Bahasa Arab, IAIN Curup</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const questions = [
+            // 2 soal pemahaman ungkapan percakapan (1-2)
+            {
+                q: "Ungkapan 'أَحْتَرِمُ رَأْيَكَ، وَلَكِنَّنِي أَخْتَلِفُ مَعَكَ' digunakan dalam situasi ...",
+                options: [
+                    "Menyetujui pendapat teman dengan antusias",
+                    "Menolak pendapat teman secara sopan dengan tetap menghargainya",
+                    "Menanyakan hobi teman baru",
+                    "Memperkenalkan diri kepada orang baru"
+                ],
+                correct: 1,
+                explanation: "Ungkapan tersebut berarti 'Saya menghargai pendapatmu, tetapi saya berbeda pendapat denganmu'. Ini adalah cara sopan untuk menolak pendapat orang lain tanpa menyinggung perasaannya."
+            },
+            {
+                q: "Makna ungkapan 'لِنُنَاقِشْ هَذَا الْمَوْضُوعَ مَعًا' yang paling tepat adalah ...",
+                options: [
+                    "Mari kita tinggalkan topik ini",
+                    "Saya tidak setuju dengan topik ini",
+                    "Mari kita diskusikan topik ini bersama-sama",
+                    "Topik ini sudah selesai dibahas"
+                ],
+                correct: 2,
+                explanation: "لِنُنَاقِشْ berasal dari kata نَاقَشَ (berdiskusi), هَذَا الْمَوْضُوعَ (topik ini), مَعًا (bersama-sama). Jadi artinya 'Mari kita diskusikan topik ini bersama-sama'."
+            },
+            // 2 soal pemahaman isi dialog (3-4)
+            {
+                q: "Perhatikan dialog berikut:\nعُمَرُ: لِمَاذَا تُفَضِّلُ الرِّيَاضَةَ؟\nخَالِدٌ: لِأَنَّهَا تُقَوِّي الْجِسْمَ وَتُحَسِّنُ الصِّحَّةَ.\n\nMengapa Khalid lebih menyukai olahraga?",
+                options: [
+                    "Karena olahraga mengembangkan akal",
+                    "Karena olahraga menguatkan tubuh dan meningkatkan kesehatan",
+                    "Karena olahraga menambah pengetahuan",
+                    "Karena olahraga mengembangkan kreativitas"
+                ],
+                correct: 1,
+                explanation: "Dalam dialog, Khalid menjawab: لِأَنَّهَا تُقَوِّي الْجِسْمَ وَتُحَسِّنُ الصِّحَّةَ (karena olahraga menguatkan tubuh dan meningkatkan kesehatan). Ini adalah alasan langsung yang diberikan Khalid."
+            },
+            {
+                q: "Perhatikan dialog berikut:\nفَاطِمَةُ: فِي رَأْيِي، الطَّبْخُ هِوَايَةٌ عَمَلِيَّةٌ وَمُفِيدَةٌ لِلْعَائِلَةِ.\n\nApa yang dimaksud Fatimah dengan hobi memasak?",
+                options: [
+                    "Hobi yang mahal dan sulit",
+                    "Hobi yang praktis dan bermanfaat bagi keluarga",
+                    "Hobi yang hanya untuk perempuan",
+                    "Hobi yang tidak berguna"
+                ],
+                correct: 1,
+                explanation: "Fatimah mengatakan: الطَّبْخُ هِوَايَةٌ عَمَلِيَّةٌ وَمُفِيدَةٌ لِلْعَائِلَةِ yang berarti 'memasak adalah hobi yang praktis dan bermanfaat bagi keluarga'. Kata عَمَلِيَّةٌ = praktis, مُفِيدَةٌ = bermanfaat, لِلْعَائِلَةِ = bagi keluarga."
+            },
+            // 2 soal melengkapi percakapan (5-6)
+            {
+                q: "Perhatikan percakapan berikut:\nأَحْمَدُ: مَا رَأْيُكَ فِي هَذِهِ الْهِوَايَةِ؟\nخَالِدٌ: _______\n\nUngkapan yang paling tepat untuk melengkapi percakapan tersebut adalah ...",
+                options: [
+                    "أَنَا أُوَافِقُكَ الرَّأْيَ.",
+                    "فِي رَأْيِي، الْقِرَاءَةُ هِوَايَةٌ مُفِيدَةٌ.",
+                    "شُكْرًا عَلَى رَأْيِكَ.",
+                    "لِنُنَاقِشْ هَذَا الْمَوْضُوعَ مَعًا."
+                ],
+                correct: 1,
+                explanation: "Pertanyaan 'Apa pendapatmu tentang hobi ini?' menuntut jawaban yang berisi pendapat. 'فِي رَأْيِي، الْقِرَاءَةُ هِوَايَةٌ مُفِيدَةٌ' (Menurut pendapat saya, membaca adalah hobi yang bermanfaat) adalah ungkapan yang tepat untuk menyampaikan pendapat."
+            },
+            {
+                q: "Perhatikan percakapan berikut:\nزَيْنَبُ: فِكْرَةٌ جَمِيلَةٌ!\nفَاطِمَةُ: _______\n\nRespons yang paling tepat dari Fatimah adalah ...",
+                options: [
+                    "أَنَا أَخْتَلِفُ مَعَكِ.",
+                    "شُكْرًا عَلَى تَعْلِيقِكِ.",
+                    "لَا أظُنُّ ذَلِكِ.",
+                    "عِنْدِي رَأْيٌ آخَرُ."
+                ],
+                correct: 1,
+                explanation: "Zainab memberikan pujutan 'Gagasan yang bagus!', sehingga respons yang tepat adalah mengucapkan terima kasih: 'شُكْرًا عَلَى تَعْلِيقِكِ' (Terima kasih atas tanggapanmu). Pilihan lain adalah ungkapan ketidaksetujuan yang tidak sesuai konteks."
+            },
+            // 2 soal menyampaikan dan menanggapi pendapat (7-8)
+            {
+                q: "Ungkapan yang tepat untuk menyampaikan pendapat pribadi tentang hobi membaca adalah ...",
+                options: [
+                    "أَنَا أُوَافِقُكَ الرَّأْيَ.",
+                    "أَحْتَرِمُ رَأْيَكَ.",
+                    "فِي رَأْيِي، الْقِرَاءَةُ هِوَايَةٌ مُفِيدَةٌ.",
+                    "شُكْرًا عَلَى رَأْيِكَ."
+                ],
+                correct: 2,
+                explanation: "'فِي رَأْيِي، الْقِرَاءَةُ هِوَايَةٌ مُفِيدَةٌ' (Menurut pendapat saya, membaca adalah hobi yang bermanfaat) adalah ungkapan yang tepat untuk menyampaikan pendapat pribadi. Ungkapan lain adalah untuk menanggapi pendapat orang lain."
+            },
+            {
+                q: "Jika temanmu mengatakan 'الرِّيَاضَةُ أَهَمُّ مِنَ الْقِرَاءَةِ' (Olahraga lebih penting daripada membaca), dan kamu tidak setuju, ungkapan yang paling sopan untuk menanggapi adalah ...",
+                options: [
+                    "كَلَامُكَ خَطَأٌ!",
+                    "لَا أَفْهَمُ كَلَامَكَ.",
+                    "أَحْتَرِمُ رَأْيَكَ، وَلَكِنَّنِي أَخْتَلِفُ مَعَكَ. أَرَى أَنَّ الْقِرَاءَةَ أَهَمُّ.",
+                    "أَنَا أُوَافِقُكَ الرَّأْيَ."
+                ],
+                correct: 2,
+                explanation: "'أَحْتَرِمُ رَأْيَكَ، وَلَكِنَّنِي أَخْتَلِفُ مَعَكَ. أَرَى أَنَّ الْقِرَاءَةَ أَهَمُّ' (Saya menghargai pendapatmu, tetapi saya berbeda pendapat. Saya melihat bahwa membaca lebih penting) adalah cara sopan untuk menolak pendapat dengan tetap menghargai dan memberikan alasan."
+            },
+            // 1 soal pemahaman menyimak (9)
+            {
+                q: "Perhatikan dialog berikut:\nسَعْدٌ: مَرْحَبًا يَا نُورٌ، مَا هِوَايَتُكِ؟\nنُورٌ: مَرْحَبًا يَا سَعْدُ، هِوَايَتِي الْقِرَاءَةُ.\n\nBerdasarkan dialog tersebut, hobi Nur adalah ...",
+                options: [
+                    "Melukis",
+                    "Memasak",
+                    "Membaca",
+                    "Olahraga"
+                ],
+                correct: 2,
+                explanation: "Dalam dialog, Nur menjawab: 'هِوَايَتِي الْقِرَاءَةُ' yang berarti 'Hobiku adalah membaca'. الْقِرَاءَةُ artinya membaca."
+            },
+            // 1 soal penerapan dalam diskusi (10)
+            {
+                q: "Dalam diskusi kelompok tentang 'hobi terbaik untuk remaja', sebagai moderator yang baik, ungkapan yang paling tepat untuk membuka diskusi adalah ...",
+                options: [
+                    "فِي رَأْيِي، الرِّيَاضَةُ أَفْضَلُ هِوَايَةٍ.",
+                    "أَنَا أُوَافِقُكَ الرَّأْيَ.",
+                    "أَهْلًا بِالْأَصْدِقَاءِ، لِنُنَاقِشْ هَذَا الْمَوْضُوعَ مَعًا.",
+                    "أَحْتَرِمُ رَأْيَكَ، وَلَكِنَّنِي أَخْتَلِفُ مَعَكَ."
+                ],
+                correct: 2,
+                explanation: "'أَهْلًا بِالْأَصْدِقَاءِ، لِنُنَاقِشْ هَذَا الْمَوْضُوعَ مَعًا' (Selamat datang teman-teman, mari kita diskusikan topik ini bersama-sama) adalah ungkapan yang tepat untuk membuka diskusi sebagai moderator. Ungkapan lain adalah untuk menyampaikan pendapat atau menanggapi."
+            }
+        ];
+
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const qNum = index + 1;
+                let optionsHtml = '';
+                
+                q.options.forEach((opt, optIndex) => {
+                    const isChecked = userAnswers[qNum] === optIndex ? 'checked' : '';
+                    const isDisabled = isSubmitted ? 'disabled' : '';
+                    
+                    let labelClass = "option-label block p-4 rounded-lg border-2 border-slate-200 mb-3 flex items-start gap-3";
+                    if (isSubmitted) {
+                        if (optIndex === q.correct) labelClass += " correct-answer";
+                        else if (userAnswers[qNum] === optIndex) labelClass += " wrong-answer";
+                    }
+
+                    optionsHtml += `
+                        <div class="relative">
+                            <input type="radio" name="q${qNum}" id="q${qNum}_opt${optIndex}" value="${optIndex}" class="hidden" ${isChecked} ${isDisabled} onchange="updateProgress()">
+                            <label for="q${qNum}_opt${optIndex}" class="${labelClass}">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold ${isChecked && !isSubmitted ? 'bg-gold border-gold text-navy-900' : 'text-slate-400'}">
+                                    ${String.fromCharCode(65 + optIndex)}
+                                </span>
+                                <span class="arabic-text text-lg flex-1 pt-0.5 whitespace-pre-line">${opt}</span>
+                            </label>
+                        </div>
+                    `;
+                });
+
+                const explanationHtml = isSubmitted ? `
+                    <div class="mt-3 p-4 bg-softblue-50 rounded-lg border-l-4 border-gold text-sm text-slate-700">
+                        <strong class="text-navy-900">Pembahasan:</strong> ${q.explanation}
+                    </div>
+                ` : '';
+
+                container.innerHTML += `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100" id="q-${qNum}">
+                        <div class="flex items-start gap-4 mb-4">
+                            <span class="flex-shrink-0 w-9 h-9 bg-navy-900 text-white rounded-full flex items-center justify-center font-bold text-sm">${qNum}</span>
+                            <h4 class="arabic-text text-xl font-bold text-navy-900 flex-1 leading-loose whitespace-pre-line">${q.q}</h4>
+                        </div>
+                        <div class="ml-13">
+                            ${optionsHtml}
+                            ${explanationHtml}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderIndicators() {
+            const container = document.getElementById('q-indicators');
+            container.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                container.innerHTML += `
+                    <button onclick="scrollToQuestion(${i})" class="q-indicator w-full aspect-square rounded-lg bg-slate-100 text-slate-600 font-bold text-sm hover:bg-softblue-100 transition" id="ind-${i}">
+                        ${i}
+                    </button>
+                `;
+            }
+        }
+
+        function scrollToQuestion(qNum) {
+            const el = document.getElementById(`q-${qNum}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.classList.add('ring-2', 'ring-gold');
+                setTimeout(() => el.classList.remove('ring-2', 'ring-gold'), 2000);
+            }
+        }
+
+        function updateProgress() {
+            if (isSubmitted) return;
+            
+            let answered = 0;
+            for (let i = 1; i <= questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    userAnswers[i] = parseInt(selected.value);
+                    answered++;
+                    const indicator = document.getElementById(`ind-${i}`);
+                    if (indicator) indicator.classList.add('answered');
+                } else {
+                    const indicator = document.getElementById(`ind-${i}`);
+                    if (indicator) indicator.classList.remove('answered');
+                }
+            }
+            
+            const progressText = document.getElementById('progress-text');
+            const progressBar = document.getElementById('progress-bar');
+            
+            progressText.textContent = `${answered}/${questions.length} Terjawab`;
+            progressBar.style.width = `${(answered / questions.length) * 100}%`;
+        }
+
+        function submitQuiz() {
+            let answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < questions.length) {
+                const confirmSubmit = confirm(`Anda baru menjawab ${answeredCount} dari ${questions.length} soal. Yakin ingin mengumpulkan?`);
+                if (!confirmSubmit) return;
+            } else {
+                const confirmSubmit = confirm('Anda telah menjawab semua soal. Kumpulkan jawaban?');
+                if (!confirmSubmit) return;
+            }
+
+            isSubmitted = true;
+            document.getElementById('submit-btn').classList.add('hidden');
+            
+            let correctCount = 0;
+            questions.forEach((q, index) => {
+                if (userAnswers[index + 1] === q.correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = (correctCount / questions.length) * 100;
+            const wrongCount = questions.length - correctCount;
+            const percentage = score;
+            
+            let status = score >= 70 ? "TUNTAS" : "BELUM TUNTAS";
+            let statusColor = score >= 70 ? "text-green-600" : "text-red-600";
+            
+            let category = "Maqbul";
+            let icon = "📚";
+            let message = "Nilai Anda di bawah KKM. Silakan pelajari kembali ungkapan percakapan dan diskusi pada Bab 6, lalu coba lagi.";
+            
+            if (score >= 90) {
+                category = "Mumtaz";
+                icon = "🏆";
+                message = "Mumtaz! Kemampuan Anda dalam memahami percakapan dan diskusi bahasa Arab sangat luar biasa. Pertahankan!";
+            } else if (score >= 70) {
+                category = "Jayyid";
+                icon = "🌟";
+                message = "Jayyid! Anda telah memenuhi KKM. Terus latih kemampuan percakapan dan diskusi Anda.";
+            }
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('wrong-count').textContent = wrongCount;
+            document.getElementById('success-bar').style.width = `${percentage}%`;
+            document.getElementById('success-text').textContent = `${percentage}%`;
+            
+            const statusEl = document.getElementById('status-tuntas');
+            statusEl.textContent = status;
+            statusEl.className = `text-lg font-bold ${statusColor}`;
+            
+            document.getElementById('kategori-nilai').textContent = category;
+            document.getElementById('result-icon').textContent = icon;
+            document.getElementById('result-message').textContent = message;
+
+            renderQuestions();
+            
+            document.getElementById('result-container').classList.remove('hidden');
+            document.getElementById('result-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function retryQuiz() {
+            userAnswers = {};
+            isSubmitted = false;
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('submit-btn').classList.remove('hidden');
+            document.getElementById('progress-text').textContent = "0/10 Terjawab";
+            document.getElementById('progress-bar').style.width = "0%";
+            renderQuestions();
+            renderIndicators();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial render
+        renderQuestions();
+        renderIndicators();
+    </script>
+</body>
+</html>

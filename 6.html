@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 6: الْحِوَارُ وَالْمُنَاقَشَةُ | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2.2; font-family: 'Amiri', serif; }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .vocab-table th, .vocab-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        .vocab-table th { background-color: #f0f9ff; color: #0f172a; font-weight: 600; }
+        .vocab-table tr:hover { background-color: #f8fafc; }
+        .expression-card { transition: all 0.3s ease; }
+        .expression-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .bubble-a { background-color: #f0f9ff; border-right: 4px solid #D4AF37; border-radius: 18px 18px 4px 18px; }
+        .bubble-b { background-color: #fef3c7; border-left: 4px solid #0f172a; border-radius: 18px 18px 18px 4px; }
+        .bubble-c { background-color: #f0fdf4; border-right: 4px solid #16a34a; border-radius: 18px 18px 4px 18px; }
+        .audio-btn { transition: all 0.2s; }
+        .audio-btn:hover { transform: scale(1.05); }
+        .audio-btn:active { transform: scale(0.95); }
+        .audio-playing { animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+        }
+        .match-item { cursor: pointer; transition: all 0.2s; }
+        .match-item:hover { transform: translateY(-2px); }
+        .match-item.selected { background-color: #e0f2fe; border-color: #D4AF37; }
+        .match-item.correct { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .match-item.wrong { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition">
+                <span class="text-2xl font-arabic text-gold">هـ</span>
+                <span class="font-semibold tracking-wide hidden sm:inline">KEMBALI KE BERANDA</span>
+            </a>
+            <a href="uji-formatif-6.html" class="bg-gold text-navy-900 px-4 py-2 rounded-lg font-bold text-sm hover:bg-white transition shadow-md">
+                LATIHAN SOAL ➔
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header Bab -->
+    <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <span class="bg-gold/20 text-gold px-4 py-1 rounded-full text-sm font-semibold tracking-wider uppercase border border-gold/30">Bab 6</span>
+            <h1 class="text-3xl md:text-5xl font-arabic font-bold mt-6 mb-4 text-gold arabic-text">الْحِوَارُ وَالْمُنَاقَشَةُ حَوْلَ الْهِوَايَاتِ</h1>
+            <h2 class="text-2xl md:text-3xl font-bold mb-6">Percakapan dan Diskusi tentang Hobi</h2>
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-slate-300 mt-8">
+                <span>✍️ Zahra Hasivah</span>
+                <span>•</span>
+                <span>S1 Pendidikan Bahasa Arab, IAIN Curup</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- 1. Pengantar -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">1</span>
+                Pengantar Pembelajaran
+            </h3>
+            <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold mb-4">
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    🎉 <strong>Selamat!</strong> Anda telah menyelesaikan Ujian Tengah Semester (UTS) pada Bab 5. Kini, pembelajaran dilanjutkan dengan materi yang lebih komunikatif dan interaktif.
+                </p>
+            </div>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                Pada Bab 1–4, Anda telah mempelajari pengertian hobi, jenis-jenisnya, kosakata, struktur kalimat, serta cara mengungkapkan hobi pribadi. Kini, pada Bab 6, kita akan melangkah ke tahap <strong>komunikasi dua arah</strong>: <strong>percakapan (الْحِوَارُ)</strong> dan <strong>diskusi (الْمُنَاقَشَةُ)</strong> tentang hobi.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+                Bab ini akan membimbing Anda untuk tidak hanya berbicara tentang hobi sendiri, tetapi juga <strong>menanyakan hobi orang lain, menyampaikan pendapat, menanggapi pendapat, serta berdiskusi</strong> secara sopan dan terstruktur dalam bahasa Arab.
+            </p>
+        </section>
+
+        <!-- 2. Tujuan Pembelajaran -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">2</span>
+                Tujuan dan Kompetensi Pembelajaran
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-softblue-50 p-6 rounded-xl border-l-4 border-gold">
+                    <h4 class="font-bold text-navy-900 mb-3">🎯 Tujuan Pembelajaran</h4>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-slate-600">
+                        <li>Memahami ungkapan percakapan dan diskusi tentang hobi.</li>
+                        <li>Menyampaikan pendapat dengan sopan dalam bahasa Arab.</li>
+                        <li>Menyetujui atau menolak pendapat orang lain secara santun.</li>
+                        <li>Melakukan percakapan dan diskusi kelompok tentang hobi.</li>
+                    </ul>
+                </div>
+                <div class="bg-softblue-50 p-6 rounded-xl border-l-4 border-navy-900">
+                    <h4 class="font-bold text-navy-900 mb-3">🏆 Kompetensi yang Diharapkan</h4>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-slate-600">
+                        <li>Siswa mampu melakukan percakapan 8 pergantian tentang hobi.</li>
+                        <li>Siswa mampu berpartisipasi aktif dalam diskusi kelompok berbahasa Arab.</li>
+                        <li>Siswa mampu menanggapi pendapat teman dengan ungkapan yang tepat.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Pengertian -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">3</span>
+                Pengertian Percakapan dan Diskusi
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-gold">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center">
+                            <span class="text-2xl">💬</span>
+                        </div>
+                        <h4 class="font-bold text-navy-900">الْحِوَارُ (Percakapan)</h4>
+                    </div>
+                    <p class="arabic-text text-lg text-navy-900 mb-3 bg-softblue-50 p-3 rounded">تَبَادُلُ الْكَلَامِ بَيْنَ شَخْصَيْنِ أَوْ أَكْثَرَ حَوْلَ مَوْضُوعٍ مُعَيَّنٍ.</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">Pertukaran pembicaraan antara dua orang atau lebih tentang topik tertentu. Sifatnya lebih santai dan langsung.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-navy-900">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-navy-900/10 rounded-full flex items-center justify-center">
+                            <span class="text-2xl">🗣️</span>
+                        </div>
+                        <h4 class="font-bold text-navy-900">الْمُنَاقَشَةُ (Diskusi)</h4>
+                    </div>
+                    <p class="arabic-text text-lg text-navy-900 mb-3 bg-softblue-50 p-3 rounded">تَبَادُلُ الْآرَاءِ وَالْأَفْكَارِ بَيْنَ عِدَّةِ أَشْخَاصٍ لِحَلِّ مَشْكِلَةٍ أَوْ الْوُصُولِ إِلَى نَتِيجَةٍ.</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">Pertukaran pendapat dan gagasan antara beberapa orang untuk menyelesaikan masalah atau mencapai kesimpulan. Sifatnya lebih terstruktur.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Kosakata Pendukung -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">4</span>
+                Kosakata Pendukung Percakapan dan Diskusi
+            </h3>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full vocab-table text-sm">
+                        <thead>
+                            <tr>
+                                <th class="arabic-text text-right">الْكَلِمَةُ</th>
+                                <th>Transliterasi</th>
+                                <th>Arti Bahasa Indonesia</th>
+                            </tr>
+                        </thead>
+                        <tbody class="arabic-text">
+                            <tr><td class="text-right font-bold text-navy-900">حِوَارٌ</td><td>Ḥiwār</td><td>Percakapan</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">مُنَاقَشَةٌ</td><td>Munāqasyah</td><td>Diskusi</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">رَأْيٌ</td><td>Ra'y</td><td>Pendapat</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">فِكْرَةٌ</td><td>Fikrah</td><td>Gagasan/Ide</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">مُوَافَقَةٌ</td><td>Muwāfaqah</td><td>Persetujuan</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">اخْتِلَافٌ</td><td>Ikhtilāf</td><td>Perbedaan pendapat</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">احْتِرَامٌ</td><td>Iḥtirām</td><td>Penghormatan</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">تَعْلِيقٌ</td><td>Ta'līq</td><td>Tanggapan/Komentar</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">نِقَاشٌ</td><td>Niqāsy</td><td>Pembahasan</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">نَتِيجَةٌ</td><td>Natījah</td><td>Kesimpulan/Hasil</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">يُحَاوِرُ</td><td>Yuḥāwiru</td><td>Bercakap-cakap</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">يُنَاقِشُ</td><td>Yunāqisyu</td><td>Berdiskusi</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">يُوَافِقُ</td><td>Yu wāfiqu</td><td>Menyetujui</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">يَخْتَلِفُ</td><td>Yakhtalifu</td><td>Berbeda pendapat</td></tr>
+                            <tr><td class="text-right font-bold text-navy-900">يُعَلِّقُ</td><td>Yu'alliqu</td><td>Menanggapi</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Ungkapan Tanya-Jawab -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">5</span>
+                Ungkapan Menanyakan dan Menjawab tentang Hobi
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="expression-card bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-gold mb-2">👦 Untuk Laki-laki</p>
+                    <p class="arabic-text text-xl font-bold text-navy-900 mb-2">مَا هِوَايَتُكَ؟</p>
+                    <p class="text-sm text-slate-600">Apa hobimu? (laki-laki)</p>
+                </div>
+                <div class="expression-card bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-gold mb-2">👧 Untuk Perempuan</p>
+                    <p class="arabic-text text-xl font-bold text-navy-900 mb-2">مَا هِوَايَتُكِ؟</p>
+                    <p class="text-sm text-slate-600">Apa hobimu? (perempuan)</p>
+                </div>
+                <div class="expression-card bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-gold mb-2">💬 Pertanyaan Lanjutan</p>
+                    <p class="arabic-text text-xl font-bold text-navy-900 mb-2">لِمَاذَا تُفَضِّلُ هَذِهِ الْهِوَايَةَ؟</p>
+                    <p class="text-sm text-slate-600">Mengapa kamu lebih menyukai hobi ini?</p>
+                </div>
+                <div class="expression-card bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-gold mb-2">💬 Pertanyaan Lain</p>
+                    <p class="arabic-text text-xl font-bold text-navy-900 mb-2">هَلْ لَكَ هِوَايَةٌ أُخْرَى؟</p>
+                    <p class="text-sm text-slate-600">Apakah kamu punya hobi lain?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Ungkapan Pendapat -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">6</span>
+                Ungkapan Menyampaikan Pendapat (إِبْدَاءُ الرَّأْيِ)
+            </h3>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                <div class="space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4 p-4 bg-softblue-50 rounded-xl">
+                        <p class="arabic-text text-xl font-bold text-navy-900 flex-1">مَا رَأْيُكَ فِي هَذِهِ الْهِوَايَةِ؟</p>
+                        <p class="text-slate-600 md:w-1/2">Apa pendapatmu tentang hobi ini?</p>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center gap-4 p-4 bg-softblue-50 rounded-xl">
+                        <p class="arabic-text text-xl font-bold text-navy-900 flex-1">فِي رَأْيِي، الْقِرَاءَةُ هِوَايَةٌ مُفِيدَةٌ.</p>
+                        <p class="text-slate-600 md:w-1/2">Menurut pendapat saya, membaca merupakan hobi yang bermanfaat.</p>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center gap-4 p-4 bg-softblue-50 rounded-xl">
+                        <p class="arabic-text text-xl font-bold text-navy-900 flex-1">أَعْتَقِدُ أَنَّ الرِّيَاضَةَ أَفْضَلُ مِنَ اللَّعِبِ بِالْهَاتِفِ.</p>
+                        <p class="text-slate-600 md:w-1/2">Saya yakin bahwa olahraga lebih baik daripada bermain ponsel.</p>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center gap-4 p-4 bg-softblue-50 rounded-xl">
+                        <p class="arabic-text text-xl font-bold text-navy-900 flex-1">أَرَى أَنَّ الْهِوَايَةَ مُهِمَّةٌ لِلشَّبَابِ.</p>
+                        <p class="text-slate-600 md:w-1/2">Saya melihat bahwa hobi itu penting bagi remaja.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Persetujuan & Ketidaksetujuan -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">7</span>
+                Ungkapan Persetujuan dan Ketidaksetujuan
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-green-500">
+                    <h4 class="font-bold text-navy-900 mb-4 flex items-center gap-2">
+                        <span class="text-xl">✅</span> Persetujuan (مُوَافَقَةٌ)
+                    </h4>
+                    <div class="space-y-3">
+                        <div class="bg-green-50 p-3 rounded-lg

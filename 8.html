@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 8: قِرَاءَةُ النُّصُوصِ وَتَحْلِيلُهَا | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2.4; font-family: 'Amiri', serif; }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .vocab-table th, .vocab-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        .vocab-table th { background-color: #f0f9ff; color: #0f172a; font-weight: 600; }
+        .vocab-table tr:hover { background-color: #f8fafc; }
+        .content-card { transition: all 0.3s ease; }
+        .content-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .text-passage { background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%); }
+        .match-item { cursor: pointer; transition: all 0.2s; user-select: none; }
+        .match-item:hover { transform: translateY(-2px); }
+        .match-item.selected { background-color: #e0f2fe; border-color: #D4AF37; }
+        .match-item.correct { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .match-item.wrong { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+        .feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .highlight-mubtada { background-color: #fef3c7; padding: 2px 6px; border-radius: 4px; color: #92400e; font-weight: 600; }
+        .highlight-keyword { background-color: #fef3c7; padding: 2px 6px; border-radius: 4px; color: #92400e; font-weight: 600; }
+        .audio-btn { transition: all 0.2s; }
+        .audio-btn:hover { transform: scale(1.05); }
+        .audio-playing { animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+        }
+        .translation-hidden { display: none; }
+        .sortable-item { cursor: grab; transition: all 0.2s; }
+        .sortable-item:active { cursor: grabbing; }
+        .sortable-item.dragging { opacity: 0.5; }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition">
+                <span class="text-2xl font-arabic text-gold">هـ</span>
+                <span class="font-semibold tracking-wide hidden sm:inline">KEMBALI KE BERANDA</span>
+            </a>
+            <a href="uji-formatif-8.html" class="bg-gold text-navy-900 px-4 py-2 rounded-lg font-bold text-sm hover:bg-white transition shadow-md">
+                LATIHAN SOAL ➔
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header Bab -->
+    <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <span class="bg-gold/20 text-gold px-4 py-1 rounded-full text-sm font-semibold tracking-wider uppercase border border-gold/30">Bab 8</span>
+            <h1 class="text-3xl md:text-5xl font-arabic font-bold mt-6 mb-4 text-gold arabic-text">قِرَاءَةُ النُّصُوصِ عَنِ الْهِوَايَاتِ وَتَحْلِيلُهَا</h1>
+            <h2 class="text-2xl md:text-3xl font-bold mb-6">Membaca dan Menganalisis Teks tentang Hobi</h2>
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-slate-300 mt-8">
+                <span>✍️ Zahra Hasivah</span>
+                <span>•</span>
+                <span>S1 Pendidikan Bahasa Arab, IAIN Curup</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- 1. Pengantar -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">1</span>
+                Pengantar Pembelajaran
+            </h3>
+            <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold mb-4">
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    📚 <strong>Selamat datang di Bab 8!</strong> Setelah mempelajari percakapan, diskusi, dan peran hobi dalam kehidupan remaja pada bab-bab sebelumnya, kini saatnya Anda mengasah kemampuan <strong>membaca dan menganalisis teks</strong> berbahasa Arab secara mendalam.
+                </p>
+            </div>
+            <p class="text-slate-600 leading-relaxed mb-4">
+                Pada Bab 1–7, Anda telah mengumpulkan bekal kosakata, struktur kalimat, ungkapan, serta pemahaman kontekstual tentang hobi. Di Bab 8, semua bekal itu akan Anda terapkan untuk <strong>membaca teks-teks autentik</strong>, memahami isinya secara utuh, dan menganalisisnya dengan teknik-teknik yang sistematis.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+                Bab ini akan membimbing Anda menemukan <strong>gagasan utama</strong>, <strong>informasi khusus</strong>, <strong>makna kosakata dari konteks</strong>, <strong>hubungan sebab-akibat</strong>, hingga <strong>menarik kesimpulan</strong> dari teks berbahasa Arab. Keterampilan ini sangat penting untuk pembelajaran bahasa Arab tingkat lanjut.
+            </p>
+        </section>
+
+        <!-- 2. Tujuan Pembelajaran -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">2</span>
+                Tujuan dan Kompetensi Pembelajaran
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-softblue-50 p-6 rounded-xl border-l-4 border-gold">
+                    <h4 class="font-bold text-navy-900 mb-3">🎯 Tujuan Pembelajaran</h4>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-slate-600">
+                        <li>Memahami teknik membaca teks bahasa Arab secara efektif.</li>
+                        <li>Menemukan gagasan utama dan informasi khusus dalam teks.</li>
+                        <li>Memahami makna kosakata berdasarkan konteks.</li>
+                        <li>Menganalisis hubungan sebab-akibat dalam teks.</li>
+                        <li>Menarik kesimpulan dari isi bacaan.</li>
+                    </ul>
+                </div>
+                <div class="bg-softblue-50 p-6 rounded-xl border-l-4 border-navy-900">
+                    <h4 class="font-bold text-navy-900 mb-3">🏆 Kompetensi yang Diharapkan</h4>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-slate-600">
+                        <li>Siswa mampu menganalisis 3 teks bacaan berharakat secara sistematis.</li>
+                        <li>Siswa mampu menentukan gagasan utama, informasi penting, dan kesimpulan dari teks.</li>
+                        <li>Siswa mampu memahami makna kosakata baru dari konteks kalimat.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Pengertian Keterampilan Membaca -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">3</span>
+                Pengertian Keterampilan Membaca (مَهَارَةُ الْقِرَاءَةِ)
+            </h3>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold">
+                        <p class="arabic-text text-xl text-navy-900 mb-3 font-bold">مَهَارَةُ الْقِرَاءَةِ</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Kemampuan memahami, menafsirkan, dan menganalisis teks tertulis untuk memperoleh informasi, gagasan, dan makna yang terkandung di dalamnya.
+                        </p>
+                    </div>
+                    <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-navy-900">
+                        <p class="arabic-text text-xl text-navy-900 mb-3 font-bold">التَّحْلِيلُ</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Proses menguraikan teks menjadi bagian-bagian untuk memahami struktur, hubungan antar gagasan, dan makna tersirat yang ingin disampaikan penulis.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 bg-navy-900 text-white p-5 rounded-xl">
+                    <p class="text-sm leading-relaxed">
+                        <strong class="text-gold">💡 Pentingnya Membedakan:</strong> Membaca (الْقِرَاءَةُ) adalah proses memahami teks, sedangkan menganalisis (التَّحْلِيلُ) adalah proses menguraikan dan memahami secara mendalam. Keduanya saling melengkapi untuk mencapai pemahaman yang utuh.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Langkah-langkah Membaca -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">4</span>
+                Langkah-langkah Membaca dan Memahami Teks
+            </h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="content-card bg-white p-5 rounded-2xl shadow-sm border-t-4 border-gold">
+                    <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-2xl font-bold text-gold">1</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 mb-2">Membaca Sekilas</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Baca judul, paragraf pertama, dan paragraf terakhir untuk memahami gambaran umum teks.</p>
+                </div>
+                <div class="content-card bg-white p-5 rounded-2xl shadow-sm border-t-4 border-navy-900">
+                    <div class="w-12 h-12 bg-navy-900/10 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-2xl font-bold text-navy-900">2</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 mb-2">Membaca Teliti</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Baca seluruh teks dengan hati-hati, perhatikan harakat dan struktur kalimat.</p>
+                </div>
+                <div class="content-card bg-white p-5 rounded-2xl shadow-sm border-t-4 border-gold">
+                    <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-2xl font-bold text-gold">3</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 mb-2">Identifikasi Kosakata</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Tandai kata-kata yang belum dipahami, tebak maknanya dari konteks kalimat.</p>
+                </div>
+                <div class="content-card bg-white p-5 rounded-2xl shadow-sm border-t-4 border-navy-900">
+                    <div class="w-12 h-12 bg-navy-900/10 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-2xl font-bold text-navy-900">4</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 mb-2">Temukan Gagasan Utama</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Identifikasi gagasan utama setiap paragraf dan gagasan utama keseluruhan teks.</p>
+                </div>
+                <div class="content-card bg-white p-5 rounded-2xl shadow-sm border-t-4 border-gold">
+                    <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-2xl font-bold text-gold">5</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 mb-2">Analisis Hubungan</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Pahami hubungan sebab-akibat, perbandingan, dan urutan informasi dalam teks.</p>
+                </div>
+                <div class="content-card bg-white p-5 rounded-2xl shadow-sm border-t-4 border-navy-900">
+                    <div class="w-12 h-12 bg-navy-900/10 rounded-full flex items-center justify-center mb-3">
+                        <span class="text-2xl font-bold text-navy-900">6</span>
+                    </div>
+                    <h4 class="font-bold text-navy-900 mb-2">Tarik Kesimpulan</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Simpulkan pesan utama, tujuan penulis, dan informasi tersirat dari keseluruhan teks.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Kosakata Pendukung -->
+        <section class="fade-in">
+            <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy-900 text-sm font-bold">5</span>
+                Kosakata Pendukung Keterampilan Membaca
+            </h3>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full vocab-table text-sm">
+                        <thead>
+                            <tr>
+                                <th class="arabic-text text-right">الْكَلِمَةُ</th>
+                                <th>Transliterasi</th>
+                                <th>Arti</th>
+                                <th>Contoh Penggunaan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="arabic-text">
+                            <tr>
+                                <td class="text-right font-bold text-navy-900">الْقِرَاءَةُ</td>
+                                <td>Al-Qirā'ah</td>
+                                <td>Membaca</td>
+                                <td class="text-left text-xs">الْقِرَاءَةُ مِفْتَاحُ الْمَعْرِفَةِ.</td>
+                            </tr>
+                            <tr>
+                                <td class="text-right font-bold text-navy-900">النَّصُّ</td>
+                                <td>An-Naṣṣ</td>
+                                <td>Teks</td>
+                                <td class="text-left text-xs">قَرَأْتُ نَصًّا عَنْ الْهِوَايَةِ.</td>
+                            </tr>
+                            <tr>
+                                <td class="text-right font-bold text-navy-900">الْفِقْرَةُ</td>
+                               

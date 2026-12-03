@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAS Bab 10 | E-Modul Bahasa Arab - الْهِوَايَةُ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: { 800: '#1e293b', 900: '#0f172a' }, gold: { DEFAULT: '#D4AF37', light: '#fbbf24' }, softblue: { 50: '#f0f9ff', 100: '#e0f2fe' } },
+                    fontFamily: { sans: ['Poppins', 'sans-serif'], arabic: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text { direction: rtl; text-align: right; line-height: 2.2; font-family: 'Amiri', serif; }
+        .fade-in { animation: fadeIn 0.6s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .option-label { transition: all 0.2s; cursor: pointer; }
+        .option-label:hover:not(.locked) { background-color: #f0f9ff; }
+        input[type="radio"]:checked + .option-label { background-color: #e0f2fe; border-color: #D4AF37; color: #0f172a; font-weight: 600; }
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #14532d !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d !important; }
+        .locked { cursor: not-allowed; opacity: 0.9; }
+        .q-indicator { transition: all 0.2s; }
+        .q-indicator.answered { background-color: #D4AF37; color: #0f172a; }
+        .q-indicator.current { border: 2px solid #D4AF37; }
+        .section-hidden { display: none; }
+        .timer-warning { animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        textarea.arabic-input { direction: rtl; text-align: right; font-family: 'Amiri', serif; font-size: 1.1rem; line-height: 2; }
+        .badge-bab { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 0.65rem; font-weight: 700; }
+        .closing-decoration {
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-700 font-sans antialiased">
+
+    <!-- Navigasi Atas -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg no-print">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 hover:text-gold transition">
+                <span class="text-2xl font-arabic text-gold">هـ</span>
+                <span class="font-semibold tracking-wide hidden sm:inline">KEMBALI KE BERANDA</span>
+            </a>
+            <div class="text-gold font-arabic text-lg md:text-xl font-bold">اخْتِبَارُ النِّهَايَةِ</div>
+            <button onclick="showTeacherPanel()" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition">
+                👨‍🏫 Panel Guru
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header UAS -->
+    <header class="bg-gradient-to-br from-navy-900 to-navy-800 text-white py-12 px-4 border-b-4 border-gold">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <div class="inline-block px-4 py-1 rounded-full bg-gold/20 text-gold text-xs font-semibold tracking-wider uppercase border border-gold/30 mb-4">
+                UJIAN AKHIR SEMESTER • GANJIL 2026
+            </div>
+            <h1 class="text-3xl md:text-5xl font-arabic font-bold mt-2 mb-3 text-gold arabic-text">اخْتِبَارُ نِهَايَةِ الْفَصْلِ الدِّرَاسِيِّ</h1>
+            <h2 class="text-xl md:text-2xl font-bold mb-4">UJIAN AKHIR SEMESTER (UAS) — BAB 10</h2>
+            <p class="text-slate-300 text-sm md:text-base">E-Modul Bahasa Arab • Tema: الْهِوَايَةُ (Hobi) • Madrasah Aliyah</p>
+            <div class="flex flex-wrap justify-center gap-4 text-xs text-slate-400 mt-6">
+                <span>✍️ Zahra Hasivah</span>
+                <span>•</span>
+                <span>S1 Pendidikan Bahasa Arab, IAIN Curup</span>
+                <span>•</span>
+                <span>Cakupan: 8 Bab Materi</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-10">
+
+        <!-- HALAMAN 1: IDENTITAS & PETUNJUK -->
+        <section id="intro-page" class="fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+                    <span class="w-10 h-10 bg-gold rounded-full flex items-center justify-center text-navy-900 font-bold">📋</span>
+                    Identitas Siswa & Petunjuk Ujian
+                </h3>
+
+                <!-- Form Identitas -->
+                <div class="bg-softblue-50 p-6 rounded-xl border-l-4 border-gold mb-6">
+                    <h4 class="font-bold text-navy-900 mb-4">👤 Data Siswa</h4>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="text-xs font-semibold text-navy-900 block mb-1">Nama Lengkap</label>
+                            <input type="text" id="student-name" placeholder="Masukkan nama lengkap" class="w-full px-3 py-2 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-navy-900 block mb-1">Kelas</label>
+                            <input type="text" id="student-class" placeholder="Contoh: X IPA 1" class="w-full px-3 py-2 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-navy-900 block mb-1">Nomor Absen</label>
+                            <input type="number" id="student-number" placeholder="Contoh: 15" class="w-full px-3 py-2 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent outline-none text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Struktur Ujian -->
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold">
+                        <h4 class="font-bold text-navy-900 mb-3">📝 Struktur Ujian</h4>
+                        <ul class="text-sm text-slate-600 space-y-2">
+                            <li>✓ <strong>Bagian I:</strong> 30 Soal Pilihan Ganda (5 opsi A–E)</li>
+                            <li>✓ <strong>Bagian II:</strong> 5 Soal Esai</li>
+                            <li>✓ <strong>Bobot PG:</strong> 60% (30 × 2 = 60 poin)</li>
+                            <li>✓ <strong>Bobot Esai:</strong> 40% (6+8+6+8+12 = 40 poin)</li>
+                            <li>✓ <strong>KKM:</strong> 70</li>
+                        </ul>
+                    </div>
+                    <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-navy-900">
+                        <h4 class="font-bold text-navy-900 mb-3">⚙️ Ketentuan</h4>
+                        <ul class="text-sm text-slate-600 space-y-2">
+                            <li>• Kerjakan dengan teliti dan jujur.</li>
+                            <li>• Jawaban PG dapat diubah sebelum dikumpulkan.</li>
+                            <li>• Setelah dikumpulkan, jawaban PG tidak dapat diubah.</li>
+                            <li>• Esai dinilai oleh guru secara manual.</li>
+                            <li>• <strong>Waktu: 120 menit</strong> (timer otomatis).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cakupan Materi -->
+                <div class="bg-navy-900 text-white p-5 rounded-xl mb-6">
+                    <h4 class="font-bold text-gold mb-3">📚 Cakupan Materi (8 Bab Pembelajaran)</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                        <div class="bg-white/10 p-2 rounded">
+                            <p class="font-bold text-gold">Bab 1</p>
+                            <p class="text-slate-300">Pengertian & Pentingnya Hobi</p>
+                        </div>
+                        <div class="bg-white/10 p-2 rounded">
+                            <p class="font-bold text-gold">Bab 2</p>
+                            <p class="text-slate-300">Jenis & Manfaat Hobi</p>
+                        </div>
+                        <div class="bg-white/10 p-2 rounded">
+                            <p class="font-bold text-gold">Bab 3</p>
+                            <p class="text-slate-300">Kosakata & Struktur</p>
+                        </div>
+                        <div class="bg-white/10 p-2 rounded">
+                            <p class="font-bold text-gold">Bab 4</p>
+                            <p class="text-slate-300">Mengungkapkan Hobi</p>
+                        </div>
+                        <div class="bg-white/10 p-2 rounded">
+                            <p class="font-bold text-gold">Bab 6</p>
+                            <p class="text-slate-300">Percakapan & Diskusi</p>
+                        </div>
+                        <div class="bg-white/10 p-2 rounded">
+                            <p class="font-bold text-gold">Bab 7</p>
+                            <p class="text-slate-300">Hobi bagi Remaja</p>
+                        </div>
+                        <div class="bg-white/10 p-2 rounded">
+                            <p class="font-bold text-gold">Bab 8</p>
+                            <p class="text-slate-300">Membaca & Analisis</p>
+                        </div>
+                        <div class="bg-white/10 p-2 rounded">
+                            <p class="font-bold text-gold">Bab 9</p>
+                            <p class="text-slate-300">Menulis Karangan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori Nilai -->
+                <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold">
+                    <h4 class="font-bold text-navy-900 mb-3">🎯 Kategori Nilai</h4>
+                    <div class="grid grid-cols-3 gap-3 text-sm">
+                        <div class="bg-white p-3 rounded-lg text-center border border-gold">
+                            <p class="text-2xl font-bold text-gold">🏆</p>
+                            <p class="font-bold text-navy-900">Mumtaz</p>
+                            <p class="text-xs text-slate-500">90 – 100</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg text-center border border-navy-900">
+                            <p class="text-2xl font-bold text-navy-900">🌟</p>
+                            <p class="font-bold text-navy-900">Jayyid</p>
+                            <p class="text-xs text-slate-500">70 – 89</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg text-center border border-red-300">
+                            <p class="text-2xl font-bold text-red-500">📚</p>
+                            <p class="font-bold text-navy-900">Maqbul</p>
+                            <p class="text-xs text-slate-500">di bawah 70</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button onclick="startExam()" class="bg-gold text-navy-900 px-10 py-4 rounded-xl font-bold text-lg hover:bg-navy-900 hover:text-white transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+                        🚀 MULAI UJIAN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: UJIAN (PG + ESAI) -->
+        <section id="exam-page" class="section-hidden fade-in">
+            <!-- Timer & Progress Bar -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-6 sticky top-20 z-40 no-print">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-semibold text-navy-900">⏱️ Sisa Waktu:</span>
+                        <span id="timer-display" class="text-lg font-bold text-gold font-mono">120:00</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-semibold text-navy-900">Progres:</span>
+                        <span id="progress-text" class="text-sm font-bold text-gold">0/35 Terjawab</span>
+                    </div>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2">
+                    <div id="progress-bar" class="bg-gold h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Kontainer Soal -->
+            <div id="question-container"></div>
+
+            <!-- Navigasi Soal -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100 mt-6 no-print">
+                <h4 class="font-bold text-navy-900 mb-3 text-sm">🔢 Navigasi Cepat Soal</h4>
+                <div class="mb-3">
+                    <p class="text-xs text-slate-500 mb-2"><strong>Bagian I: Pilihan Ganda (30 soal)</strong></p>
+                    <div id="pg-indicators" class="grid grid-cols-10 gap-2"></div>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 mb-2"><strong>Bagian II: Esai (5 soal)</strong></p>
+                    <div id="essay-indicators" class="grid grid-cols-5 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Tombol Navigasi -->
+            <div class="flex flex-wrap justify-between gap-3 mt-6 no-print">
+                <button onclick="prevQuestion()" id="prev-btn" class="px-6 py-3 rounded-lg border-2 border-navy-900 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition text-sm disabled:opacity-50" disabled>
+                    ← Soal Sebelumnya
+                </button>
+                <button onclick="nextQuestion()" id="next-btn" class="px-6 py-3 rounded-lg border-2 border-navy-900 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition text-sm">
+                    Soal Selanjutnya →
+                </button>
+                <button onclick="submitExam()" id="submit-exam-btn" class="px-6 py-3 rounded-lg bg-gold text-navy-900 font-bold hover:bg-navy-900 hover:text-white transition text-sm shadow-lg">
+                    📤 KUMPULKAN UJIAN
+                </button>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: HASIL UJIAN -->
+        <section id="result-page" class="section-hidden fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gold mb-6">
+                <div class="text-center mb-6">
+                    <div id="result-icon" class="text-6xl mb-3">🏆</div>
+                    <h3 class="text-2xl font-bold text-navy-900">HASIL UJIAN AKHIR SEMESTER</h3>
+                    <p class="text-sm text-slate-500 mt-1">E-Modul Bahasa Arab • 8 Bab Materi</p>
+                    <div id="student-info-display" class="mt-3 text-sm text-slate-600"></div>
+                </div>
+
+                <!-- Rekap PG -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-softblue-50 p-4 rounded-xl text-center">
+                        <p class="text-xs text-slate-500 uppercase">Benar PG</p>
+                        <p id="correct-count" class="text-2xl font-bold text-green-600">0</p>
+                        <p class="text-xs text-slate-400">dari 30 soal</p>
+                    </div>
+                    <div class="bg-softblue-50 p-4 rounded-xl text-center">
+                        <p class="text-xs text-slate-500 uppercase">Salah PG</p>
+                        <p id="wrong-count" class="text-2xl font-bold text-red-600">0</p>
+                        <p class="text-xs text-slate-400">dari 30 soal</p>
+                    </div>
+                    <div class="bg-softblue-50 p-4 rounded-xl text-center">
+                        <p class="text-xs text-slate-500 uppercase">Nilai PG</p>
+                        <p id="pg-score" class="text-2xl font-bold text-navy-900">0</p>
+                        <p class="text-xs text-slate-400">maksimal 60</p>
+                    </div>
+                    <div class="bg-softblue-50 p-4 rounded-xl text-center">
+                        <p class="text-xs text-slate-500 uppercase">Nilai Esai</p>
+                        <p id="essay-score" class="text-2xl font-bold text-navy-900">—</p>
+                        <p class="text-xs text-slate-400">maksimal 40</p>
+                    </div>
+                </div>
+
+                <!-- Status Penilaian Esai -->
+                <div id="essay-status" class="bg-yellow-50 border-l-4 border-yellow-400 p-5 rounded-xl mb-6">
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">⏳</span>
+                        <div>
+                            <h4 class="font-bold text-navy-900 mb-1">Menunggu Penilaian Esai oleh Guru</h4>
+                            <p class="text-sm text-slate-600">Nilai pilihan ganda telah dihitung otomatis. Nilai esai akan dimasukkan oleh guru melalui Panel Guru (kata sandi: <code class="bg-yellow-100 px-2 py-0.5 rounded">guru2026</code>).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Nilai Esai oleh Guru -->
+                <div class="bg-softblue-50 p-5 rounded-xl border-l-4 border-gold mb-6">
+                    <h4 class="font-bold text-navy-900 mb-3">✏️ Penilaian Esai oleh Guru</h4>
+                    <p class="text-sm text-slate-600 mb-3">Guru memasukkan total nilai esai (0–40) berdasarkan rubrik penilaian.</p>
+                    <div class="flex flex-col md:flex-row gap-3 items-center">
+                        <label for="teacher-essay-score" class="text-sm font-semibold text-navy-900">Total Nilai Esai:</label>
+                        <input type="number" id="teacher-essay-score" min="0" max="40" step="0.5" placeholder="0 - 40" class="px-4 py-2 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent outline-none w-full md:w-40">
+                        <button onclick="calculateFinal()" class="bg-navy-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gold hover:text-navy-900 transition text-sm">
+                            Hitung Nilai Akhir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hasil Akhir -->
+                <div id="final-result" class="hidden bg-navy-900 text-white p-6 rounded-xl text-center">
+                    <p class="text-sm text-slate-400 uppercase tracking-widest mb-2">Nilai Akhir</p>
+                    <p id="final-score" class="text-6xl font-bold text-gold mb-3">0</p>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="bg-white/10 p-3 rounded-lg">
+                            <p class="text-xs text-slate-400">Status</p>
+                            <p id="final-status" class="text-lg font-bold">—</p>
+                        </div>
+                        <div class="bg-white/10 p-3 rounded-lg">
+                            <p class="text-xs text-slate-400">Kategori</p>
+                            <p id="final-category" class="text-lg font-bold">—</p>
+                        </div>
+                    </div>
+                    <p id="final-message" class="text-sm text-slate-300 italic"></p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mt-6 no-print">
+                    <button onclick="window.print()" class="px-5 py-2.5 rounded-lg border-2 border-navy-900 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition text-sm">
+                        🖨️ Cetak / Simpan PDF
+                    </button>
+                    <button onclick="reviewAnswers()" class="px-5 py-2.5 rounded-lg border-2 border-gold text-gold font-semibold hover:bg-gold hover:text-navy-900 transition text-sm">
+                        🔍 Lihat Pembahasan PG
+                    </button>
+                    <button onclick="showClosing()" class="px-5 py-2.5 rounded-lg bg-gold text-navy-900 font-bold hover:bg-navy-900 hover:text-white transition text-sm">
+                        🎓 Halaman Penutup
+                    </button>
+                    <a href="9.html" class="px-5 py-2.5 rounded-lg border-2 border-navy-900 text-navy-900 font-semibold hover:bg-navy-900 hover:text-white transition text-sm">
+                        ← Kembali ke Bab 9
+                    </a>
+                </div>
+            </div>
+
+            <!-- Review Jawaban PG -->
+            <div id="review-section" class="hidden space-y-4"></div>
+
+            <!-- Jawaban Esai Siswa -->
+            <div id="essay-review-section" class="hidden mt-6">
+                <div class="bg-navy-900 text-white p-5 rounded-2xl mb-4">
+                    <h3 class="text-xl font-bold text-gold">📝 Jawaban Esai Siswa</h3>
+                    <p class="text-sm text-slate-300 mt-1">Jawaban esai berikut dapat digunakan guru sebagai bahan penilaian manual.</p>
+                </div>
+                <div id="essay-answers-container" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4: PENUTUP E-MODUL -->
+        <section id="closing-page" class="section-hidden fade-in">
+            <div class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 text-white p-8 md:p-12 rounded-2xl shadow-2xl overflow-hidden border-2 border-gold">
+                <!-- Dekorasi -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div>
+                <div class="closing-decoration absolute inset-0 pointer-events-none"></div>
+                
+                <div class="relative z-10 max-w-3xl mx-auto text-center">
+                    <!-- Ikon -->
+                    <div class="inline-block mb-6">
+                        <div class="w-24 h-24 bg-gold/20 rounded-full flex items-center justify-center border-2 border-gold mx-auto">
+                            <span class="text-5xl">🎓</span>
+                        </div>
+                    </div>
+
+                    <!-- Ucapan Arab -->
+                    <div class="space-y-6 mb-8">
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-gold/30">
+                            <p class="arabic-text text-2xl md:text-3xl font-bold text-gold mb-3 leading-loose">تَهَانِينَا عَلَى إِتْمَامِ جَمِيعِ دُرُوسِ هَذَا الْمُقَرَّرِ التَّعْلِيمِيِّ!</p>
+                            <p class="text-sm text-slate-300 italic">Selamat atas keberhasilanmu menyelesaikan seluruh materi pembelajaran dalam e-modul ini!</p>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-gold/30">
+                            <p class="arabic-text text-xl md:text-2xl font-bold text-gold mb-3 leading-loose">شُكْرًا لَكُمْ عَلَى اجْتِهَادِكُمْ وَمُشَارَكَتِكُمْ فِي تَعَلُّمِ اللُّغَةِ الْعَرَبِيَّةِ.</p>
+                            <p class="text-sm text-slate-300 italic">Terima kasih atas kesungguhan dan partisipasi kalian dalam mempelajari bahasa Arab.</p>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-gold/30">
+                            <p class="arabic-text text-xl md:text-2xl font-bold text-gold mb-3 leading-loose">وَاصِلُوا التَّعَلُّمَ وَمَارِسُوا اللُّغَةَ الْعَرَبِيَّةَ فِي حَيَاتِكُمُ الْيَوْمِيَّةِ.</p>
+                            <p class="text-sm text-slate-300 italic">Teruslah belajar dan praktikkan bahasa Arab dalam kehidupan sehari-hari.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Kompetensi -->
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20 mb-6 text-left">
+                        <h4 class="font-bold text-gold mb-4 text-center text-lg">📚 Ringkasan Kompetensi yang Telah Dipelajari</h4>
+                        <div class="grid md:grid-cols-2 gap-3 text-sm text-slate-200">
+                            <div class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span>Memahami pengertian dan pentingnya hobi</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span>Mengidentifikasi jenis dan manfaat hobi</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span>Menguasai kosakata dan struktur kalimat</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span>Mengungkapkan hobi dalam bahasa Arab</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span>Melakukan percakapan dan diskusi</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span>Memahami peran hobi bagi remaja</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span>Membaca dan menganalisis teks</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-gold font-bold">✓</span>
+                                <span>Menulis karangan berharakat tentang hobi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Refleksi -->
+                    <div class="bg-gold/10 p-6 rounded-xl border border-gold/30 mb-6">
+                        <h4 class="font-bold text-gold mb-3">💭 Refleksi Pembelajaran</h4>
+                        <p class="text-sm text-slate-200 leading-relaxed italic">
+                            "Perjalanan belajar bahasa Arab Anda dalam e-modul ini telah membawa Anda dari mengenal pengertian hobi, hingga mampu menulis karangan berharakat tentang hobi favorit. Setiap bab adalah batu bata yang membangun kemampuan Anda. Teruslah berlatih, jangan takut membuat kesalahan, dan jadikan bahasa Arab bagian dari kehidupan sehari-hari."
+                        </p>
+                    </div>
+
+                    <!-- Pesan Motivasi -->
+                    <div class="bg-gradient-to-r from-gold/20 to-gold/10 p-6 rounded-xl border border-gold/40 mb-6">
+                        <p class="arabic-text text-xl text-gold mb-2 font-bold">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</p>
+                        <p class="text-xs text-slate-300 italic">"Menuntut ilmu adalah kewajiban bagi setiap Muslim."</p>
+                    </div>
+
+                    <!-- Identitas Penulis -->
+                    <div class="border-t border-white/20 pt-6 mt-6">
+                        <p class="text-xs text-slate-400 uppercase tracking-widest mb-2">E-Modul Disusun Oleh</p>
+                        <p class="text-lg font-bold text-gold">Zahra Hasivah</p>
+                        <p class="text-sm text-slate-300">S1 Pendidikan Bahasa Arab • IAIN Curup • 2026</p>
+                    </div>
+
+                    <!-- Tombol -->
+                    <div class="flex flex-wrap justify-center gap-3 mt-8 no-print">
+                        <a href="index.html" class="px-6 py-3 rounded-lg bg-gold text-navy-900 font-bold hover:bg-white transition text-sm">
+                            🏠 Kembali ke Beranda
+                        </a>
+                        <a href="index.html#daftar-bab" class="px-6 py-3 rounded-lg border-2 border-gold text-gold font-semibold hover:bg-gold hover:text-navy-900 transition text-sm">
+                            📖 Pelajari Kembali Materi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL PANEL GURU -->
+    <div id="teacher-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="bg-navy-900 text-white p-5 rounded-t-2xl flex justify-between items-center sticky top-0">
+                <h3 class="font-bold text-gold">👨‍🏫 Panel Guru — Pedoman & Rubrik Penilaian</h3>
+                <button onclick="closeTeacherPanel()" class="text-white hover:text-gold text-2xl">×</button>
+            </div>
+
+            <div id="teacher-content" class="p-6">
+                <!-- Form Login Guru -->
+                <div id="teacher-login">
+                    <p class="text-slate-600 mb-4">Masukkan kata sandi guru untuk mengakses pedoman jawaban dan rubrik penilaian.</p>
+                    <div class="flex gap-2">
+                        <input type="password" id="teacher-password" placeholder="Kata sandi guru" class="flex-1 px-4 py-2 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent outline-none">
+                        <button onclick="verifyTeacher()" class="bg-navy-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gold hover:text-navy-900 transition">Masuk</button>
+                    </div>
+                    <p id="login-error" class="hidden text-red-500 text-sm mt-2">Kata sandi salah. Silakan coba lagi.</p>
+                    <div class="mt-4 bg-yellow-50 border-l-4 border-yellow-400 p-3 rounded">
+                        <p class="text-xs text-yellow-800">
+                            <strong>⚠️ Catatan Keamanan:</strong> Panel guru ini adalah fitur demonstrasi pada website HTML statis. Kata sandi dan kunci jawaban dalam JavaScript <strong>dapat diakses</strong> oleh siswa yang memahami cara melihat source code. Untuk sistem ujian yang aman, gunakan platform LMS dengan autentikasi server-side.
+                        </p>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3 italic">💡 Hint: kata sandi default adalah <strong>guru2026</strong></p>
+                </div>
+
+                <!-- Konten Panel Guru -->
+                <div id="teacher-panel-content" class="hidden">
+                    <div class="bg-softblue-50 p-4 rounded-lg mb-4 border-l-4 border-gold">
+                        <p class="text-sm text-slate-700"><strong>🔐 Akses Berhasil!</strong> Di bawah ini terdapat kunci jawaban PG, pedoman esai, dan rubrik penilaian untuk guru.</p>
+                    </div>
+
+                    <!-- Kunci Jawaban PG -->
+                    <div class="mb-6">
+                        <h4 class="font-bold text-navy-900 mb-3">🔑 Kunci Jawaban Pilihan Ganda (masing-masing 2 poin)</h4>
+                        <div id="teacher-key-grid" class="grid grid-cols-5 md:grid-cols-10 gap-2 text-center text-sm"></div>
+                    </div>
+
+                    <!-- Pedoman Esai -->
+                    <div class="mb-6">
+                        <h4 class="font-bold text-navy-900 mb-3">📝 Pedoman Jawaban & Rubrik Esai</h4>
+                        <div class="space-y-4 text-sm">
+                            <div class="bg-softblue-50 p-4 rounded-lg border-l-4 border-gold">
+                                <p class="font-bold text-navy-900 mb-2">Esai 31: Menyusun Jumlah Ismiyah & Fi'liyah (6 poin)</p>
+                                <p class="text-slate-700 mb-2"><strong>Ruang Lingkup:</strong> Siswa menyusun 1 kalimat jumlah ismiyah dan 1 kalimat jumlah fi'liyah tentang hobi, serta menentukan unsurnya (mubtada'-khabar / fi'il-fa'il-maf'ul bih).</p>
+                                <p class="text-xs text-slate-600"><strong>Rubrik:</strong> 6 = 2 kalimat berharakat + analisis tepat • 4-5 = 2 kalimat, analisis kurang lengkap • 2-3 = 1 kalimat benar • 0-1 = tidak menjawab</p>
+                            </div>
+                            <div class="bg-softblue-50 p-4 rounded-lg border-l-4 border-navy-900">
+                                <p class="font-bold text-navy-900 mb-2">Esai 32: Melengkapi Percakapan (8 poin)</p>
+                                <p class="text-slate-700 mb-2"><strong>Ruang Lingkup:</strong> Siswa melengkapi percakapan berharakat antara 2 siswa tentang hobi, memuat pertanyaan, jawaban, pendapat, dan alasan.</p>
+                                <p class="text-xs text-slate-600"><strong>Rubrik:</strong> 7-8 = percakapan lengkap berharakat, 4+ pergantian, menggunakan ungkapan yang tepat • 5-6 = cukup baik • 3-4 = sederhana • 0-2 = tidak sesuai</p>
+                            </div>
+                            <div class="bg-softblue-50 p-4 rounded-lg border-l-4 border-gold">
+                                <p class="font-bold text-navy-900 mb-2">Esai 33: Peran Hobi bagi Remaja (6 poin)</p>
+                                <p class="text-slate-700 mb-2"><strong>Ruang Lingkup:</strong> Siswa menjelaskan minimal 3 peran hobi dalam kehidupan remaja menggunakan bahasa Arab sederhana berharakat.</p>
+                                <p class="text-xs text-slate-600"><strong>Rubrik:</strong> 6 = 3+ peran dengan penjelasan tepat berharakat • 4-5 = 2 peran • 2-3 = 1 peran • 0-1 = tidak relevan</p>
+                            </div>
+                            <div class="bg-softblue-50 p-4 rounded-lg border-l-4 border-navy-900">
+                                <p class="font-bold text-navy-900 mb-2">Esai 34: Analisis Teks Bacaan (8 poin)</p>
+                                <p class="text-slate-700 mb-2"><strong>Ruang Lingkup:</strong> Siswa menentukan gagasan utama, informasi penting, dan kesimpulan dari teks yang diberikan.</p>
+                                <p class="text-xs text-slate-600"><strong>Rubrik:</strong> 7-8 = analisis lengkap 3 aspek dengan bukti dari teks • 5-6 = 2 aspek • 3-4 = 1 aspek • 0-2 = tidak menjawab</p>
+                            </div>
+                            <div class="bg-softblue-50 p-4 rounded-lg border-l-4 border-gold">
+                                <p class="font-bold text-navy-900 mb-2">Esai 35: Menulis Karangan (12 poin)</p>
+                                <p class="text-slate-700 mb-2"><strong>Ruang Lingkup:</strong> Siswa menulis karangan 10-12 kalimat berharakat tentang hobi favorit dengan struktur pembukaan-isi-penutup.</p>
+                                <p class="text-xs text-slate-600"><strong>Rubrik:</strong></p>
+                                <ul class="text-xs text-slate-600 list-disc list-inside mt-1">
+                                    <li>Kesesuaian isi dengan tema: 3 poin</li>
+                                    <li>Ketepatan kosakata: 2 poin</li>
+                                    <li>Ketepatan struktur bahasa Arab: 3 poin</li>
+                                    <li>Organisasi & keterpaduan: 3 poin</li>
+                                    <li>Ejaan & tanda baca: 1 poin</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pembahasan PG -->
+                    <div>
+                        <h4 class="font-bold text-navy-900 mb-3">💡 Pembahasan Singkat Soal PG</h4>
+                        <div id="teacher-explanations" class="space-y-2 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-white py-8 mt-12 text-center text-sm text-slate-400 no-print">
+        <p>© 2026 Zahra Hasivah | S1 Pendidikan Bahasa Arab, IAIN Curup</p>
+        <p class="text-xs mt-1">zahrahasivah@gmail.com</p>
+    </footer>
+
+    <script>
+        // ============ DATA SOAL PILIHAN GANDA (30 SOAL) ============
+        const pgQuestions = [
+            // ===== BAB 1: Soal 1-2 (Pengertian & Pentingnya Hobi) =====
+            {
+                bab: 1,
+                q: "Seorang siswa Madrasah Aliyah menghabiskan seluruh waktu luangnya untuk tidur dan bermain gawai tanpa tujuan. Ia merasa hidupnya hampa dan sulit fokus belajar. Berdasarkan materi Bab 1, kesimpulan paling tepat adalah ...",
+                options: [
+                    "Siswa tersebut sudah memiliki hobi karena tidur adalah kebutuhan",
+                    "Siswa tersebut belum memiliki hobi positif yang dapat mengembangkan diri dan mengisi waktu luang secara bermakna",
+                    "Hobi tidak penting bagi kehidupan pelajar",
+                    "Bermain gawai adalah hobi terbaik untuk remaja modern",
+                    "Tidur yang cukup adalah hobi yang paling bermanfaat"
+                ],
+                correct: 1,
+                explanation: "Hobi positif adalah aktivitas yang dilakukan di waktu luang secara bermakna untuk mengembangkan diri. Tidur dan bermain gawai tanpa tujuan tidak memenuhi kriteria hobi positif sesuai Bab 1."
+            },
+            {
+                bab: 1,
+                q: "Perhatikan pernyataan berikut:\n• Hobi membantu mengelola stres setelah belajar.\n• Hobi mengembangkan kreativitas.\n• Hobi mengisi waktu luang dengan kegiatan positif.\n\nKesimpulan paling tepat adalah ...",
+                options: [
+                    "Hobi hanya bermanfaat bagi siswa berbakat seni",
+                    "Hobi merupakan beban tambahan yang mengganggu belajar",
+                    "Hobi memiliki peran multidimensi dalam mendukung kesejahteraan fisik, mental, dan pengembangan diri",
+                    "Hobi hanya penting saat liburan",
+                    "Hobi harus dilakukan setiap hari tanpa henti"
+                ],
+                correct: 2,
+                explanation: "Ketiga pernyataan menunjukkan manfaat multidimensi hobi: kesehatan mental, pengembangan kreativitas, dan pemanfaatan waktu luang positif. Ini sesuai dengan materi Bab 1."
+            },
+
+            // ===== BAB 2: Soal 3-4 (Jenis & Manfaat Hobi) =====
+            {
+                bab: 2,
+                q: "Salma senang menanam bunga mawar di halaman rumah. Setiap akhir pekan ia merawat tanaman dengan penuh kesabaran. Jenis hobi Salma termasuk kategori ...",
+                options: [
+                    "هِوَايَاتٌ رِيَاضِيَّةٌ",
+                    "هِوَايَاتٌ فَنِّيَّةٌ",
+                    "هِوَايَةُ الْبَسْتَنَةِ",
+                    "هِوَايَاتٌ تِكْنُولُوجِيَّةٌ",
+                    "هِوَايَاتٌ مُوسِيقِيَّةٌ"
+                ],
+                correct: 2,
+                explanation: "Menanam dan merawat bunga di halaman rumah termasuk هِوَايَةُ الْبَسْتَنَةِ (hobi berkebun) sesuai materi Bab 2."
+            },
+            {
+                bab: 2,
+                q: "Salah satu manfaat hobi memasak (هِوَايَةُ الطَّبْخِ) yang disebutkan dalam Bab 2 adalah ...",
+                options: [
+                    "Mengajarkan kesabaran dan ketelitian",
+                    "Meningkatkan kemampuan berlari",
+                    "Mengasah kemampuan bernyanyi",
+                    "Mengembangkan keterampilan berenang",
+                    "Meningkatkan kemampuan menggambar"
+                ],
+                correct: 0,
+                explanation: "Sesuai Bab 2, hobi memasak mengajarkan kesabaran dan ketelitian (يُعلِّمُنا الصَّبرَ والدِّقَّةَ)."
+            },
+
+            // ===== BAB 3: Soal 5-8 (Kosakata & Struktur) =====
+            {
+                bab: 3,
+                q: "مَا مَعْنَى الْكَلِمَةِ الْعَرَبِيَّةِ 'مُصَوِّرٌ'؟",
+                options: [
+                    "Penulis",
+                    "Pembaca",
+                    "Fotografer",
+                    "Pelukis",
+                    "Pemain"
+                ],
+                correct: 2,
+                explanation: "مُصَوِّرٌ (Mushawwir) adalah isim fa'il yang berarti 'Fotografer' atau orang yang memotret."
+            },
+            {
+                bab: 3,
+                q: "Perhatikan kalimat: 'الرِّيَاضَةُ مُفِيدَةٌ لِلْجِسْمِ.' Analisis struktur yang paling tepat adalah ...",
+                options: [
+                    "Jumlah fi'liyah dengan fi'il 'الرِّيَاضَةُ'",
+                    "Jumlah ismiyah dengan mubtada' 'الرِّيَاضَةُ' dan khabar 'مُفِيدَةٌ'",
+                    "Jumlah ismiyah dengan mubtada' 'مُفِيدَةٌ' dan khabar 'الرِّيَاضَةُ'",
+                    "Kalimat perintah (أَمْر)",
+                    "Kalimat tanya (اسْتِفْهَام)"
+                ],
+                correct: 1,
+                explanation: "Kalimat tersebut adalah jumlah ismiyah. الرِّيَاضَةُ adalah mubtada' (subyek), sedangkan مُفِيدَةٌ adalah khabar (predikat)."
+            },
+            {
+                bab: 3,
+                q: "Perhatikan kalimat: 'تَرْسُمُ فَاطِمَةُ لَوْحَةً جَمِيلَةً.' Unsur مَفْعُولٌ بِهِ dalam kalimat tersebut adalah ...",
+                options: [
+                    "تَرْسُمُ",
+                    "فَاطِمَةُ",
+                    "لَوْحَةً",
+                    "جَمِيلَةً",
+                    "Tidak ada maf'ul bih"
+                ],
+                correct: 2,
+                explanation: "Dalam kalimat fi'liyah ini: تَرْسُمُ (fi'il), فَاطِمَةُ (fa'il), لَوْحَةً (maf'ul bih/objek), جَمِيلَةً (sifat untuk objek)."
+            },
+            {
+                bab: 3,
+                q: "Kata tanya yang digunakan untuk menanyakan TEMPAT dalam bahasa Arab adalah ...",
+                options: [
+                    "مَتَى",
+                    "كَيْفَ",
+                    "لِمَاذَا",
+                    "أَيْنَ",
+                    "مَاذَا"
+                ],
+                correct: 3,
+                explanation: "أَيْنَ (Ayna) artinya 'Di mana', digunakan untuk menanyakan tempat."
+            },
+
+            // ===== BAB 4: Soal 9-12 (Mengungkapkan Hobi) =====
+            {
+                bab: 4,
+                q: "Ungkapan yang paling tepat untuk menanyakan hobi seorang siswi (perempuan) adalah ...",
+                options: [
+                    "مَا هِوَايَتُكَ؟",
+                    "مَا هِوَايَتُكِ؟",
+                    "مَا هِوَايَتُكُمْ؟",
+                    "مَا هِوَايَتُهُنَّ؟",
+                    "مَا هِوَايَتُهُمْ؟"
+                ],
+                correct: 1,
+                explanation: "Untuk menanyakan hobi seorang perempuan, kita menggunakan مَا هِوَايَتُكِ dengan huruf kasrah (كِ) yang menunjukkan kata ganti 'kamu perempuan'."
+            },
+            {
+                bab: 4,
+                q: "Perhatikan kalimat: 'أُحِبُّ الْقِرَاءَةَ لِأَنَّهَا تَزِيدُ مَعْرِفَتِي.' Kata لِأَنَّهَا dalam kalimat tersebut berfungsi untuk ...",
+                options: [
+                    "Menanyakan waktu",
+                    "Menyatakan tempat",
+                    "Menjelaskan alasan",
+                    "Membandingkan dua hal",
+                    "Menyatakan frekuensi"
+                ],
+                correct: 2,
+                explanation: "لِأَنَّهَا artinya 'karena dia (membaca)', digunakan untuk menjelaskan alasan mengapa seseorang menyukai hobi tersebut."
+            },
+            {
+                bab: 4,
+                q: "Ungkapan yang tepat untuk menyatakan 'Saya lebih suka berenang daripada berlari' adalah ...",
+                options: [
+                    "أُحِبُّ السِّبَاحَةَ وَالْجَرْيَ",
+                    "أُفَضِّلُ السِّبَاحَةَ عَلَى الْجَرْيِ",
+                    "أُمَارِسُ السِّبَاحَةَ وَالْجَرْيَ",
+                    "أَسْتَمْتِعُ بِالْجَرْيِ دُونَ السِّبَاحَةِ",
+                    "لَا أُحِبُّ السِّبَاحَةَ"
+                ],
+                correct: 1,
+                explanation: "أُفَضِّلُ ... عَلَى ... artinya 'Saya lebih suka ... daripada ...'. Jadi أُفَضِّلُ السِّبَاحَةَ عَلَى الْجَرْيِ bermakna 'Saya lebih suka berenang daripada berlari'."
+            },
+            {
+                bab: 4,
+                q: "Perhatikan monolog berikut:\n'السَّلَامُ عَلَيْكُمْ، اسْمِي سَعِيدٌ. هِوَايَتِي الْمُفَضَّلَةُ هِيَ الْقِرَاءَةُ، أُمَارِسُهَا كُلَّ يَوْمٍ لِمُدَّةِ سَاعَةٍ فِي الْمَكْتَبَةِ.'\n\nBerdasarkan monolog tersebut, informasi yang BENAR adalah ...",
+                options: [
+                    "Sa'id melakukan hobi membaca setiap hari selama 2 jam di rumah",
+                    "Sa'id melakukan hobi membaca setiap hari selama 1 jam di perpustakaan",
+                    "Sa'id melakukan hobi membaca setiap minggu selama 1 jam di perpustakaan",
+                    "Sa'id melakukan hobi membaca setiap hari selama 1 jam di rumah",
+                    "Sa'id melakukan hobi membaca setiap bulan di perpustakaan"
+                ],
+                correct: 1,
+                explanation: "Dalam monolog disebutkan: أُمَارِسُهَا كُلَّ يَوْمٍ (setiap hari) لِمُدَّةِ سَاعَةٍ (selama 1 jam) فِي الْمَكْتَبَةِ (di perpustakaan)."
+            },
+
+            // ===== BAB 6: Soal 13-16 (Percakapan & Diskusi) =====
+            {
+                bab: 6,
+                q: "Ungkapan 'أَحْتَرِمُ رَأْيَكَ، وَلَكِنَّنِي أَخْتَلِفُ مَعَكَ' digunakan dalam situasi ...",
+                options: [
+                    "Menyetujui pendapat teman dengan antusias",
+                    "Menolak pendapat teman secara sopan dengan tetap menghargainya",
+                    "Menanyakan hobi teman baru",
+                    "Memperkenalkan diri kepada orang baru",
+                    "Meminta bantuan kepada guru"
+                ],
+                correct: 1,
+                explanation: "Ungkapan tersebut berarti 'Saya menghargai pendapatmu, tetapi saya berbeda pendapat denganmu'. Ini adalah cara sopan untuk menolak pendapat orang lain."
+            },
+            {
+                bab: 6,
+                q: "Makna ungkapan 'لِنُنَاقِشْ هَذَا الْمَوْضُوعَ مَعًا' yang paling tepat adalah ...",
+                options: [
+                    "Mari kita tinggalkan topik ini",
+                    "Saya tidak setuju dengan topik ini",
+                    "Mari kita diskusikan topik ini bersama-sama",
+                    "Topik ini sudah selesai dibahas",
+                    "Saya ingin berbicara sendiri"
+                ],
+                correct: 2,
+                explanation: "لِنُنَاقِشْ berasal dari kata نَاقَشَ (berdiskusi), هَذَا الْمَوْضُوعَ (topik ini), مَعًا (bersama-sama). Jadi artinya 'Mari kita diskusikan topik ini bersama-sama'."
+            },
+            {
+                bab: 6,
+                q: "Perhatikan dialog berikut:\nعُمَرُ: لِمَاذَا تُفَضِّلُ الرِّيَاضَةَ؟\nخَالِدٌ: لِأَنَّهَا تُقَوِّي الْجِسْمَ وَتُحَسِّنُ الصِّحَّةَ.\n\nMengapa Khalid lebih menyukai olahraga?",
+                options: [
+                    "Karena olahraga mengembangkan akal",
+                    "Karena olahraga menguatkan tubuh dan meningkatkan kesehatan",
+                    "Karena olahraga menambah pengetahuan",
+                    "Karena olahraga mengembangkan kreativitas",
+                    "Karena olahraga menghilangkan rasa bosan"
+                ],
+                correct: 1,
+                explanation: "Dalam dialog, Khalid menjawab: لِأَنَّهَا تُقَوِّي الْجِسْمَ وَتُحَسِّنُ الصِّحَّةَ (karena olahraga menguatkan tubuh dan meningkatkan kesehatan)."
+            },
+            {
+                bab: 6,
+                q: "Sebagai moderator diskusi yang baik, ungkapan yang paling tepat untuk membuka diskusi tentang 'hobi terbaik untuk remaja' adalah ...",
+                options: [
+                    "فِي رَأْيِي، الرِّيَاضَةُ أَفْضَلُ هِوَايَةٍ.",
+                    "أَنَا أُوَافِقُكَ الرَّأْيَ.",
+                    "أَهْلًا بِالْأَصْدِقَاءِ، لِنُنَاقِشْ هَذَا الْمَوْضُوعَ مَعًا.",
+                    "أَحْتَرِمُ رَأْيَكَ، وَلَكِنَّنِي أَخْتَلِفُ مَعَكَ.",
+                    "شُكْرًا عَلَى رَأْيِكَ."
+                ],
+                correct: 2,
+                explanation: "'أَهْلًا بِالْأَصْدِقَاءِ، لِنُنَاقِشْ هَذَا الْمَوْضُوعَ مَعًا' (Selamat datang teman-teman, mari kita diskusikan topik ini bersama-sama) adalah ungkapan yang tepat untuk membuka diskusi sebagai moderator."
+            },
+
+            // ===== BAB 7: Soal 17-20 (Hobi dalam Kehidupan Remaja) =====
+            {
+                bab: 7,
+                q: "Kata 'الْمَوْهِبَةُ' dalam bahasa Indonesia berarti ...",
+                options: [
+                    "Kreativitas",
+                    "Bakat",
+                    "Keberhasilan",
+                    "Cita-cita",
+                    "Keterampilan"
+                ],
+                correct: 1,
+                explanation: "الْمَوْهِبَةُ artinya 'bakat' atau 'anugerah kemampuan alami'. Kreativitas = الْإِبْدَاعُ, keberhasilan = النَّجَاحُ, cita-cita = الطُّمُوحُ."
+            },
+            {
+                bab: 7,
+                q: "Perhatikan pernyataan berikut:\n• Hobi membantu remaja menemukan bakat tersembunyi.\n• Hobi melatih keterampilan melalui praktik rutin.\n• Hobi memberikan rasa pencapaian saat berhasil.\n\nKesimpulan paling tepat adalah ...",
+                options: [
+                    "Hobi hanya bermanfaat bagi remaja yang berbakat seni",
+                    "Hobi mengganggu kegiatan belajar remaja",
+                    "Hobi berperan penting dalam pengembangan bakat, keterampilan, dan kepercayaan diri remaja",
+                    "Hobi hanya penting untuk mengisi waktu libur",
+                    "Hobi harus dilakukan setiap hari tanpa henti"
+                ],
+                correct: 2,
+                explanation: "Ketiga pernyataan menunjukkan peran hobi yang multidimensi: menemukan bakat, melatih keterampilan, dan membangun kepercayaan diri melalui rasa pencapaian."
+            },
+            {
+                bab: 7,
+                q: "Prinsip utama dalam mengatur waktu antara belajar dan hobi adalah ...",
+                options: [
+                    "Mengorbankan waktu belajar sepenuhnya untuk hobi",
+                    "Meninggalkan hobi demi fokus belajar",
+                    "Menetapkan prioritas: belajar dulu, baru hobi di waktu yang telah ditentukan",
+                    "Melakukan hobi dan belajar secara bersamaan tanpa jadwal",
+                    "Menunda semua kewajiban hingga hobi selesai"
+                ],
+                correct: 2,
+                explanation: "Sesuai materi Bab 7, prinsip utama pengaturan waktu adalah menetapkan prioritas (الْأَوْلَوِيَّاتُ): belajar adalah tanggung jawab utama, dan hobi dilakukan setelah kewajiban belajar selesai."
+            },
+            {
+                bab: 7,
+                q: "Pemanfaatan teknologi yang POSITIF untuk mengembangkan hobi adalah ...",
+                options: [
+                    "Bermain media sosial sepanjang hari tanpa tujuan",
+                    "Mengikuti kursus online untuk belajar keterampilan baru sesuai minat",
+                    "Menonton konten negatif yang tidak bermanfaat",
+                    "Menggunakan gawai hingga larut malam sehingga mengganggu tidur",
+                    "Menghabiskan waktu untuk bermain game tanpa batas"
+                ],
+                correct: 1,
+                explanation: "Pemanfaatan positif teknologi termasuk mengikuti kursus online, belajar dari tutorial, atau berbagi karya di platform kreatif."
+            },
+
+            // ===== BAB 8: Soal 21-25 (Membaca & Analisis Teks) =====
+            {
+                bab: 8,
+                q: "Bacalah teks berikut:\n'فِي إِحْدَى الْمُدُنِ الصَّغِيرَةِ، عَاشَ شَابٌّ اسْمُهُ خَالِدٌ مَعَ أُسْرَتِهِ الْبَسِيطَةِ. كَانَ خَالِدٌ مُنْذُ طُفُولَتِهِ يُحِبُّ الرَّسْمَ، فَكَانَ يَرْسُمُ عَلَى جُدُرِ الْبَيْتِ بِفَحْمِ الْقَصَبِ.'\n\nGagasan utama paragraf tersebut adalah ...",
+                options: [
+                    "Khalid adalah pemuda kaya yang memiliki banyak peralatan seni",
+                    "Khalid berasal dari kota besar dengan fasilitas lengkap",
+                    "Khalid memiliki bakat menggambar sejak kecil meski dengan peralatan sederhana",
+                    "Khalid tidak menyukai menggambar sejak kecil",
+                    "Khalid belajar menggambar dari guru profesional"
+                ],
+                correct: 2,
+                explanation: "Teks menyebutkan Khalid suka menggambar sejak kecil (مُنْذُ طُفُولَتِهِ يُحِبُّ الرَّسْمَ) dan menggambar dengan alat sederhana (بِفَحْمِ الْقَصَبِ = dengan arang). Ini menunjukkan bakat alami meski dengan peralatan sederhana."
+            },
+            {
+                bab: 8,
+                q: "Berdasarkan teks tentang Khalid di atas, informasi khusus yang dapat ditemukan adalah ...",
+                options: [
+                    "Khalid menggambar di sekolah setiap hari",
+                    "Khalid menggambar di dinding rumah dengan arang (فَحْمُ الْقَصَبِ)",
+                    "Khalid belajar menggambar dari universitas",
+                    "Khalid memiliki galeri seni sejak kecil",
+                    "Khalid tidak memiliki keluarga"
+                ],
+                correct: 1,
+                explanation: "Informasi khusus dalam teks: يَرْسُمُ عَلَى جُدُرِ الْبَيْتِ بِفَحْمِ الْقَصَبِ (menggambar di dinding rumah dengan arang). Ini adalah detail spesifik yang dapat ditemukan dalam teks."
+            },
+            {
+                bab: 8,
+                q: "Dalam kalimat 'كَانَ يَرْسُمُ عَلَى جُدُرِ الْبَيْتِ بِفَحْمِ الْقَصَبِ', makna فَحْمُ الْقَصَبِ berdasarkan konteks adalah ...",
+                options: [
+                    "Cat minyak mahal",
+                    "Arang dari batang alang-alang (alat menggambar sederhana)",
+                    "Pensil warna modern",
+                    "Kuas lukis profesional",
+                    "Kanvas berkualitas tinggi"
+                ],
+                correct: 1,
+                explanation: "Dari konteks 'menggambar di dinding rumah' dan keluarga sederhana, kita tahu bahwa فَحْمُ الْقَصَبِ adalah alat sederhana (arang), bukan peralatan mahal."
+            },
+            {
+                bab: 8,
+                q: "Hubungan sebab-akibat yang tepat berdasarkan kisah Khalid adalah ...",
+                options: [
+                    "Sebab: Khalid malas berlatih → Akibat: menjadi seniman terkenal",
+                    "Sebab: bakat alami + dukungan ibu + latihan konsisten → Akibat: menjadi seniman terkenal",
+                    "Sebab: Khalid tidak suka menggambar → Akibat: memenangkan penghargaan",
+                    "Sebab: Khalid berhenti menggambar → Akibat: mendapat beasiswa",
+                    "Sebab: Khalid berasal dari keluarga kaya → Akibat: menjadi seniman"
+                ],
+                correct: 1,
+                explanation: "Hubungan sebab-akibat yang tepat: bakat alami + dukungan ibu (membelikan warna di usia 10 tahun) + latihan konsisten → menjadi seniman terkenal dengan galeri pribadi."
+            },
+            {
+                bab: 8,
+                q: "Kesimpulan paling tepat dari kisah Khalid 'مِنَ الْهِوَايَةِ إِلَى النَّجَاحِ' adalah ...",
+                options: [
+                    "Hobi hanya hiburan masa kecil yang tidak berguna",
+                    "Kesuksesan hanya ditentukan oleh kekayaan keluarga",
+                    "Hobi yang ditekuni dengan konsisten dan kesungguhan dapat berkembang menjadi profesi dan jalan menuju kesuksesan",
+                    "Bakat alami tidak perlu dikembangkan dengan latihan",
+                    "Seniman terkenal tidak perlu belajar di universitas"
+                ],
+                correct: 2,
+                explanation: "Kisah Khalid membuktikan bahwa hobi yang ditekuni dengan konsisten (latihan setiap hari), dukungan keluarga, dan kesungguhan dapat berkembang menjadi profesi dan jalan menuju kesuksesan."
+            },
+
+            // ===== BAB 9: Soal 26-30 (Menulis Karangan) =====
+            {
+                bab: 9,
+                q: "Kata 'الْمُسَوَّدَةُ' dalam konteks menulis karangan berarti ...",
+                options: [
+                    "Karangan akhir",
+                    "Draf tulisan",
+                    "Judul karangan",
+                    "Penutup karangan",
+                    "Pembukaan karangan"
+                ],
+                correct: 1,
+                explanation: "الْمُسَوَّدَةُ artinya 'draf tulisan' atau 'konsep awal' yang belum final. Ini adalah istilah penting dalam proses menulis."
+            },
+            {
+                bab: 9,
+                q: "Struktur karangan yang benar dalam bahasa Arab adalah ...",
+                options: [
+                    "Isi - Pembukaan - Penutup",
+                    "Pembukaan - Isi - Penutup",
+                    "Penutup - Isi - Pembukaan",
+                    "Isi - Penutup - Pembukaan",
+                    "Pembukaan - Penutup - Isi"
+                ],
+                correct: 1,
+                explanation: "Struktur karangan yang benar adalah: الْمُقَدِّمَةُ (pembukaan) → الْمُحْتَوَى (isi) → الْخَاتِمَةُ (penutup)."
+            },
+            {
+                bab: 9,
+                q: "Kata penghubung yang tepat untuk menunjukkan SEBAB dalam kalimat 'أُحِبُّ الْقِرَاءَةَ ... تُزِيدُ مَعْرِفَتِي' adalah ...",
+                options: [
+                    "وَ",
+                    "لَكِنْ",
+                    "لِأَنَّهَا",
+                    "أَوْ",
+                    "ثُمَّ"
+                ],
+                correct: 2,
+                explanation: "لِأَنَّهَا (karena dia/perempuan) digunakan untuk menunjukkan sebab. Kalimat lengkapnya: 'Saya suka membaca karena ia menambah pengetahuanku'."
+            },
+            {
+                bab: 9,
+                q: "Kalimat yang BENAR secara nahwu adalah ...",
+                options: [
+                    "أُحِبُّ الْقِرَاءَةَ لِأَنَّهَا تُزِيدُ الْمَعْرِفَةُ.",
+                    "أُحِبُّ الْقِرَاءَةَ لِأَنَّهَا تُزِيدُ الْمَعْرِفَةَ.",
+                    "أُحِبُّ الْقِرَاءَةَ لِأَنَّهَا تُزِيدُ الْمَعْرِفَةِ.",
+                    "أُحِبُّ الْقِرَاءَةَ لِأَنَّهَا تُزِيدُ الْمَعْرِفًا.",
+                    "أُحِبُّ الْقِرَاءَةَ لِأَنَّهَا تُزِيدُ الْمَعْرِفَتَانِ."
+                ],
+                correct: 1,
+                explanation: "الْمَعْرِفَةَ harus manshub (fathah) karena menjadi maf'ul bih (objek) dari kata kerja تُزِيدُ. Ingat kaidah: objek dari kata kerja selalu manshub."
+            },
+            {
+                bab: 9,
+                q: "Paragraf yang PADU memiliki ciri ...",
+                options: [
+                    "Setiap kalimat membahas topik yang berbeda",
+                    "Tidak menggunakan kata penghubung",
+                    "Semua kalimat围绕 satu gagasan utama dengan kata penghubung yang tepat",
+                    "Hanya terdiri dari satu kalimat panjang",
+                    "Tidak memiliki gagasan utama yang jelas"
+                ],
+                correct: 2,
+                explanation: "Paragraf yang padu (mutarābiṭ) memiliki satu gagasan utama yang dikembangkan oleh kalimat-kalimat pendukung, dihubungkan dengan kata penghubung yang tepat."
+            }
+        ];
+
+        // ============ DATA SOAL ESAI (5 SOAL) ============
+        const essayQuestions = [
+            {
+                q: "Susunlah masing-masing SATU contoh kalimat berharakat lengkap:\n\na) Jumlah ismiyah (الْجُمْلَةُ الِاسْمِيَّةُ) tentang hobi, kemudian tentukan mana yang merupakan mubtada' dan mana yang khabar!\n\nb) Jumlah fi'liyah (الْجُمْلَةُ الْفِعْلِيَّةُ) tentang hobi, kemudian tentukan mana yang merupakan fi'il, fa'il, dan maf'ul bih!\n\n(Boleh ditulis dalam bahasa Arab berharakat, atau campuran Arab-Indonesia dengan penjelasan struktur)",
+                placeholder: "اكتب الإجابة هنا... (Tuliskan jawaban Anda di sini...)"
+            },
+            {
+                q: "Lengkapilah percakapan berikut antara dua siswa (laki-laki dan perempuan) tentang hobi dengan minimal 6 pergantian percakapan berharakat lengkap. Percakapan harus memuat:\n\n• Pertanyaan tentang hobi (مَا هِوَايَتُكَ/كِ؟)\n• Jawaban tentang hobi favorit\n• Pertanyaan tentang alasan menyukai hobi (لِمَاذَا...؟)\n• Ungkapan pendapat (فِي رَأْيِي...)\n• Ungkapan persetujuan atau ketidaksetujuan sopan\n• Penutup percakapan\n\nTuliskan berharakat lengkap beserta terjemahannya!",
+                placeholder: "اكتب الحوار هنا... (Tuliskan percakapan di sini...)"
+            },
+            {
+                q: "Jelaskan peran hobi dalam kehidupan remaja menggunakan bahasa Arab sederhana berharakat! Sertakan minimal 3 peran hobi yang berbeda, misalnya:\n\n• Peran dalam pengembangan bakat\n• Peran dalam membangun kepercayaan diri\n• Peran dalam memperluas hubungan sosial\n\nSetiap peran dijelaskan dalam 1-2 kalimat bahasa Arab berharakat.",
+                placeholder: "اكتب الإجابة هنا... (Tuliskan jawaban Anda di sini...)"
+            },
+            {
+                q: "Baca teks berikut dengan saksama:\n\n'يَمُرُّ الشَّبَابُ بِمَرْحَلَةٍ حَيَاةِيَّةٍ مُهِمَّةٍ تَتَطَلَّبُ مِنْهُمُ الِاسْتِكْشَافَ وَالتَّعَلُّمَ وَبِنَاءَ الشَّخْصِيَّةِ. فِي هَذِهِ الْمَرْحَلَةِ، تَلْعَبُ الْهِوَايَاتُ دَوْرًا كَبِيرًا فِي تَطْوِيرِ الْقُدُرَاتِ وَتَحْسِينِ الْحَيَاةِ الْيَوْمِيَّةِ. إِنَّ اخْتِيَارَ الْهِوَايَةِ الْمُنَاسِبَةِ يُعَدُّ خُطْوَةً أَسَاسِيَّةً لِنَجَاحِ الشَّابِّ فِي مُسْتَقْبَلِهِ.'\n\nLakukan analisis terhadap teks tersebut dengan menentukan:\n1. Gagasan utama teks\n2. Informasi penting (siapa, apa, mengapa)\n3. Kesimpulan yang dapat ditarik dari teks",
+                placeholder: "اكتب التحليل هنا... (Tuliskan analisis Anda di sini...)"
+            },
+            {
+                q: "Tulislah karangan bahasa Arab berharakat lengkap tentang hobi favoritmu dengan ketentuan:\n\n• Panjang: 10-12 kalimat\n• Struktur: pembukaan (1-2 kalimat), isi (6-8 kalimat), penutup (1-2 kalimat)\n• Isi harus mencakup:\n  - Nama hobi favorit\n  - Sejak kapan melakukan hobi\n  - Waktu dan tempat melakukan hobi\n  - Alasan menyukai hobi\n  - Manfaat yang dirasakan\n  - Harapan di masa depan\n• Gunakan minimal 5 kata penghubung (وَ، ثُمَّ، لِأَنَّ، لِذَلِكَ، لَكِنْ، أَيْضًا، dll)\n• Gunakan jumlah ismiyah dan fi'liyah secara tepat",
+                placeholder: "اكتب موضوعك هنا... (Tuliskan karanganmu di sini...)"
+            }
+        ];
+
+        // ============ STATE MANAGEMENT ============
+        let userAnswers = {};
+        let essayAnswers = {};
+        let isSubmitted = false;
+        let currentQuestion = 0;
+        let timerInterval = null;
+        let timeRemaining = 120 * 60; // 120 menit dalam detik
+        const STORAGE_KEY = 'uas_bab10_emodul_data'; // Key berbeda dari UTS
+
+        // ============ LOCAL STORAGE ============
+        function saveToStorage() {
+            const data = {
+                studentName: document.getElementById('student-name').value,
+                studentClass: document.getElementById('student-class').value,
+                studentNumber: document.getElementById('student-number').value,
+                userAnswers: userAnswers,
+                essayAnswers: essayAnswers,
+                currentQuestion: currentQuestion,
+                timeRemaining: timeRemaining,
+                isSubmitted: isSubmitted,
+                timestamp: Date.now()
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function loadFromStorage() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) return false;
+            
+            try {
+                const data = JSON.parse(saved);
+                // Cek apakah data masih valid (maksimal 24 jam)
+                if (Date.now() - data.timestamp > 24 * 60 * 60 * 1000) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    return false;
+                }
+                
+                document.getElementById('student-name').value = data.studentName || '';
+                document.getElementById('student-class').value = data.studentClass || '';
+                document.getElementById('student-number').value = data.studentNumber || '';
+                userAnswers = data.userAnswers || {};
+                essayAnswers = data.essayAnswers || {};
+                currentQuestion = data.currentQuestion || 0;
+                timeRemaining = data.timeRemaining || 120 * 60;
+                isSubmitted = data.isSubmitted || false;
+                
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function clearStorage() {
+            localStorage.removeItem(STORAGE_KEY);
+        }
+
+        // ============ TIMER ============
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                saveToStorage();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert('⏰ Waktu ujian telah habis! Ujian akan dikumpulkan secara otomatis.');
+                    submitExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            const timerEl = document.getElementById('timer-display');
+            timerEl.textContent = display;
+            
+            // Warning saat waktu kurang dari 10 menit
+            if (timeRemaining <= 600) {
+                timerEl.classList.add('timer-warning', 'text-red-500');
+                timerEl.classList.remove('text-gold');
+            } else {
+                timerEl.classList.remove('timer-warning', 'text-red-500');
+                timerEl.classList.add('text-gold');
+            }
+        }
+
+        // ============ NAVIGASI HALAMAN ============
+        function startExam() {
+            const name = document.getElementById('student-name').value.trim();
+            const cls = document.getElementById('student-class').value.trim();
+            const num = document.getElementById('student-number').value.trim();
+            
+            if (!name || !cls || !num) {
+                alert('⚠️ Mohon lengkapi data identitas siswa (Nama, Kelas, dan Nomor Absen) sebelum memulai ujian.');
+                return;
+            }
+            
+            document.getElementById('intro-page').classList.add('section-hidden');
+            document.getElementById('exam-page').classList.remove('section-hidden');
+            renderCurrentQuestion();
+            renderIndicators();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resumeExam() {
+            document.getElementById('intro-page').classList.add('section-hidden');
+            document.getElementById('exam-page').classList.remove('section-hidden');
+            renderCurrentQuestion();
+            renderIndicators();
+            startTimer();
+            updateProgressBar();
+        }
+
+        // ============ RENDER SOAL ============
+        function renderCurrentQuestion() {
+            const container = document.getElementById('question-container');
+            const totalQuestions = pgQuestions.length + essayQuestions.length;
+            
+            if (currentQuestion < pgQuestions.length) {
+                // Soal PG
+                const q = pgQuestions[currentQuestion];
+                const qNum = currentQuestion + 1;
+                let optionsHtml = '';
+                
+                q.options.forEach((opt, optIndex) => {
+                    const isChecked = userAnswers[qNum] === optIndex ? 'checked' : '';
+                    const isDisabled = isSubmitted ? 'disabled' : '';
+                    
+                    optionsHtml += `
+                        <div class="relative">
+                            <input type="radio" name="q${qNum}" id="q${qNum}_opt${optIndex}" value="${optIndex}" class="hidden" ${isChecked} ${isDisabled} onchange="updatePGAnswer(${qNum}, ${optIndex})">
+                            <label for="q${qNum}_opt${optIndex}" class="option-label block p-4 rounded-lg border-2 border-slate-200 mb-2 flex items-start gap-3">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-slate-400">${String.fromCharCode(65 + optIndex)}</span>
+                                <span class="arabic-text text-base flex-1 pt-0.5 whitespace-pre-line">${opt}</span>
+                            </label>
+                        </div>
+                    `;
+                });
+
+                const babBadge = `<span class="badge-bab bg-gold/20 text-gold border border-gold/30">Bab ${q.bab}</span>`;
+
+                container.innerHTML = `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex items-start gap-3 mb-4">
+                            <span class="flex-shrink-0 w-10 h-10 bg-navy-900 text-white rounded-full flex items-center justify-center font-bold text-sm">${qNum}</span>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-xs text-gold font-semibold">SOAL ${qNum} DARI ${totalQuestions} • PILIHAN GANDA (2 POIN)</span>
+                                    ${babBadge}
+                                </div>
+                                <p class="arabic-text text-base text-navy-900 leading-loose whitespace-pre-line">${q.q}</p>
+                            </div>
+                        </div>
+                        <div class="ml-13">${optionsHtml}</div>
+                    </div>
+                `;
+            } else {
+                // Soal Esai
+                const essayIndex = currentQuestion - pgQuestions.length;
+                const q = essayQuestions[essayIndex];
+                const qNum = pgQuestions.length + essayIndex + 1;
+                const answer = essayAnswers[qNum] || '';
+                
+                // Bobot per soal esai
+                const bobot = [6, 8, 6, 8, 12][essayIndex];
+
+                container.innerHTML = `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex items-start gap-3 mb-4">
+                            <span class="flex-shrink-0 w-10 h-10 bg-gold text-navy-900 rounded-full flex items-center justify-center font-bold text-sm">${qNum}</span>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-xs text-gold font-semibold">SOAL ${qNum} DARI ${totalQuestions} • ESAI (${bobot} POIN)</span>
+                                </div>
+                                <p class="arabic-text text-base text-navy-900 leading-loose whitespace-pre-line">${q.q}</p>
+                            </div>
+                        </div>
+                        <div class="ml-13">
+                            <label class="text-xs font-semibold text-navy-900 block mb-2">💡 Jawaban Anda (dapat ditulis dalam Bahasa Arab berharakat atau Bahasa Indonesia):</label>
+                            <textarea id="essay-${qNum}" rows="10" class="arabic-input w-full p-4 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent outline-none text-sm" placeholder="${q.placeholder}" oninput="updateEssayAnswer(${qNum}, this.value)">${answer}</textarea>
+                            <p class="text-xs text-slate-400 mt-2 italic">💾 Jawaban Anda tersimpan otomatis.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            updateNavigationButtons();
+            updateIndicators();
+        }
+
+        function renderIndicators() {
+            const pgContainer = document.getElementById('pg-indicators');
+            const essayContainer = document.getElementById('essay-indicators');
+            pgContainer.innerHTML = '';
+            essayContainer.innerHTML = '';
+            
+            for (let i = 0; i < pgQuestions.length; i++) {
+                pgContainer.innerHTML += `
+                    <button onclick="goToQuestion(${i})" class="q-indicator w-full aspect-square rounded-lg bg-slate-100 text-slate-600 font-bold text-sm hover:bg-softblue-100 transition" id="ind-${i}">
+                        ${i + 1}
+                    </button>
+                `;
+            }
+            
+            for (let i = 0; i < essayQuestions.length; i++) {
+                const qNum = pgQuestions.length + i + 1;
+                essayContainer.innerHTML += `
+                    <button onclick="goToQuestion(${pgQuestions.length + i})" class="q-indicator w-full aspect-square rounded-lg bg-slate-100 text-slate-600 font-bold text-sm hover:bg-softblue-100 transition" id="ind-${pgQuestions.length + i}">
+                        ${qNum}
+                    </button>
+                `;
+            }
+        }
+
+        function updateIndicators() {
+            // Reset all
+            document.querySelectorAll('.q-indicator').forEach(el => {
+                el.classList.remove('answered', 'current');
+            });
+            
+            // Mark answered
+            for (let i = 1; i <= pgQuestions.length; i++) {
+                if (userAnswers[i] !== undefined) {
+                    const ind = document.getElementById(`ind-${i - 1}`);
+                    if (ind) ind.classList.add('answered');
+                }
+            }
+            for (let i = pgQuestions.length + 1; i <= pgQuestions.length + essayQuestions.length; i++) {
+                if (essayAnswers[i] && essayAnswers[i].trim().length > 0) {
+                    const ind = document.getElementById(`ind-${i - 1}`);
+                    if (ind) ind.classList.add('answered');
+                }
+            }
+            
+            // Mark current
+            const currentInd = document.getElementById(`ind-${currentQuestion}`);
+            if (currentInd) currentInd.classList.add('current');
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const totalQuestions = pgQuestions.length + essayQuestions.length;
+            
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === totalQuestions - 1) {
+                nextBtn.textContent = 'Selesai ✓';
+            } else {
+                nextBtn.textContent = 'Soal Selanjutnya →';
+            }
+        }
+
+        // ============ NAVIGASI SOAL ============
+        function goToQuestion(index) {
+            currentQuestion = index;
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            saveToStorage();
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderCurrentQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                saveToStorage();
+            }
+        }
+
+        function nextQuestion() {
+            const totalQuestions = pgQuestions.length + essayQuestions.length;
+            if (currentQuestion < totalQuestions - 1) {
+                currentQuestion++;
+                renderCurrentQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                saveToStorage();
+            }
+        }
+
+        // ============ UPDATE JAWABAN ============
+        function updatePGAnswer(qNum, optIndex) {
+            userAnswers[qNum] = optIndex;
+            updateProgressBar();
+            updateIndicators();
+            saveToStorage();
+        }
+
+        function updateEssayAnswer(qNum, value) {
+            essayAnswers[qNum] = value;
+            updateProgressBar();
+            updateIndicators();
+            saveToStorage();
+        }
+
+        function updateProgressBar() {
+            const totalQuestions = pgQuestions.length + essayQuestions.length;
+            let answered = 0;
+            
+            for (let i = 1; i <= pgQuestions.length; i++) {
+                if (userAnswers[i] !== undefined) answered++;
+            }
+            for (let i = pgQuestions.length + 1; i <= totalQuestions; i++) {
+                if (essayAnswers[i] && essayAnswers[i].trim().length > 0) answered++;
+            }
+            
+            document.getElementById('progress-text').textContent = `${answered}/${totalQuestions} Terjawab`;
+            document.getElementById('progress-bar').style.width = `${(answered / totalQuestions) * 100}%`;
+        }
+
+        // ============ SUBMIT UJIAN ============
+        function submitExam(autoSubmit = false) {
+            const totalQuestions = pgQuestions.length + essayQuestions.length;
+            let answeredPG = 0;
+            let answeredEssay = 0;
+            
+            for (let i = 1; i <= pgQuestions.length; i++) {
+                if (userAnswers[i] !== undefined) answeredPG++;
+            }
+            for (let i = pgQuestions.length + 1; i <= totalQuestions; i++) {
+                if (essayAnswers[i] && essayAnswers[i].trim().length > 0) answeredEssay++;
+            }
+            
+            const unansweredPG = pgQuestions.length - answeredPG;
+            const unansweredEssay = essayQuestions.length - answeredEssay;
+            
+            if (!autoSubmit && (unansweredPG > 0 || unansweredEssay > 0)) {
+                const msg = `⚠️ Perhatian:\n\n• Pilihan Ganda: ${answeredPG}/${pgQuestions.length} terjawab (${unansweredPG} belum dijawab)\n• Esai: ${answeredEssay}/${essayQuestions.length} terjawab (${unansweredEssay} belum dijawab)\n\nYakin ingin mengumpulkan ujian?`;
+                if (!confirm(msg)) return;
+            } else if (!autoSubmit) {
+                if (!confirm('Anda telah menjawab semua soal. Kumpulkan ujian sekarang?')) return;
+            }
+
+            isSubmitted = true;
+            clearInterval(timerInterval);
+            
+            // Hitung nilai PG
+            let correctCount = 0;
+            pgQuestions.forEach((q, index) => {
+                if (userAnswers[index + 1] === q.correct) correctCount++;
+            });
+            
+            const wrongCount = pgQuestions.length - correctCount;
+            const pgScore = correctCount * 2; // Masing-masing 2 poin
+            
+            // Tampilkan hasil
+            document.getElementById('exam-page').classList.add('section-hidden');
+            document.getElementById('result-page').classList.remove('hidden');
+            
+            // Info siswa
+            const studentName = document.getElementById('student-name').value;
+            const studentClass = document.getElementById('student-class').value;
+            const studentNumber = document.getElementById('student-number').value;
+            document.getElementById('student-info-display').innerHTML = `
+                <p><strong>${studentName}</strong> • Kelas: ${studentClass} • No. Absen: ${studentNumber}</p>
+            `;
+            
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('wrong-count').textContent = wrongCount;
+            document.getElementById('pg-score').textContent = pgScore;
+            
+            // Tampilkan jawaban esai untuk guru
+            renderEssayAnswers();
+            
+            saveToStorage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderEssayAnswers() {
+            const container = document.getElementById('essay-answers-container');
+            container.innerHTML = '';
+            document.getElementById('essay-review-section').classList.remove('hidden');
+            
+            essayQuestions.forEach((q, index) => {
+                const qNum = pgQuestions.length + index + 1;
+                const answer = essayAnswers[qNum] || '<em class="text-slate-400">(Tidak dijawab)</em>';
+                const bobot = [6, 8, 6, 8, 12][index];
+                
+                container.innerHTML += `
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                        <div class="flex items-start gap-3 mb-3">
+                            <span class="flex-shrink-0 w-8 h-8 bg-gold text-navy-900 rounded-full flex items-center justify-center font-bold text-sm">${qNum}</span>
+                            <div class="flex-1">
+                                <p class="text-xs text-gold font-semibold mb-1">Esai ${index + 1} • Bobot: ${bobot} poin</p>
+                                <p class="arabic-text text-sm text-navy-900 leading-loose whitespace-pre-line">${q.q}</p>
+                            </div>
+                        </div>
+                        <div class="ml-11 bg-softblue-50 p-4 rounded-lg border-l-4 border-gold">
+                            <p class="text-xs font-semibold text-navy-900 mb-2">📝 Jawaban Siswa:</p>
+                            <div class="arabic-text text-sm text-slate-700 whitespace-pre-line">${answer}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ============ HITUNG NILAI AKHIR ============
+        function calculateFinal() {
+            const essayInput = document.getElementById('teacher-essay-score');
+            const essayScore = parseFloat(essayInput.value);
+            
+            if (isNaN(essayScore) || essayScore < 0 || essayScore > 40) {
+                alert('⚠️ Silakan masukkan nilai esai yang valid (0 - 40).');
+                return;
+            }
+            
+            let correctCount = 0;
+            pgQuestions.forEach((q, index) => {
+                if (userAnswers[index + 1] === q.correct) correctCount++;
+            });
+            const pgScore = correctCount * 2;
+            const finalScore = pgScore + essayScore;
+            
+            document.getElementById('essay-score').textContent = essayScore.toFixed(1);
+            document.getElementById('final-score').textContent = finalScore.toFixed(1);
+            
+            let status = finalScore >= 70 ? "TUNTAS" : "BELUM TUNTAS";
+            let statusColor = finalScore >= 70 ? "text-green-400" : "text-red-400";
+            let category = "Maqbul";
+            let icon = "📚";
+            let message = "Nilai Anda di bawah KKM. Silakan pelajari kembali materi e-modul dan konsultasikan dengan guru.";
+            
+            if (finalScore >= 90) {
+                category = "Mumtaz";
+                icon = "🏆";
+                message = "Mumtaz! Penguasaan Anda terhadap seluruh materi hobi dalam bahasa Arab sangat luar biasa. Pertahankan prestasi ini!";
+            } else if (finalScore >= 70) {
+                category = "Jayyid";
+                icon = "🌟";
+                message = "Jayyid! Anda telah memenuhi KKM. Terus tingkatkan kemampuan bahasa Arab Anda.";
+            }
+            
+            const statusEl = document.getElementById('final-status');
+            statusEl.textContent = status;
+            statusEl.className = `text-lg font-bold ${statusColor}`;
+            
+            document.getElementById('final-category').textContent = category;
+            document.getElementById('result-icon').textContent = icon;
+            document.getElementById('final-message').textContent = message;
+            document.getElementById('final-result').classList.remove('hidden');
+            
+            // Update status esai
+            document.getElementById('essay-status').innerHTML = `
+                <div class="flex items-start gap-3">
+                    <span class="text-2xl">✅</span>
+                    <div>
+                        <h4 class="font-bold text-navy-900 mb-1">Penilaian Esai Selesai</h4>
+                        <p class="text-sm text-slate-600">Nilai esai: <strong>${essayScore.toFixed(1)}/40</strong> • Nilai PG: <strong>${pgScore}/60</strong> • Nilai Akhir: <strong>${finalScore.toFixed(1)}/100</strong></p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('essay-status').classList.remove('bg-yellow-50', 'border-yellow-400');
+            document.getElementById('essay-status').classList.add('bg-green-50', 'border-green-400');
+            
+            saveToStorage();
+        }
+
+        // ============ REVIEW JAWABAN PG ============
+        function reviewAnswers() {
+            const reviewSection = document.getElementById('review-section');
+            reviewSection.classList.remove('hidden');
+            reviewSection.innerHTML = '';
+            
+            const title = document.createElement('div');
+            title.className = 'bg-navy-900 text-white p-5 rounded-2xl mb-4';
+            title.innerHTML = '<h3 class="text-xl font-bold text-gold">🔍 PEMBAHASAN SOAL PILIHAN GANDA</h3><p class="text-sm text-slate-300 mt-1">Jawaban benar ditandai hijau, jawaban Anda yang salah ditandai merah.</p>';
+            reviewSection.appendChild(title);
+            
+            pgQuestions.forEach((q, index) => {
+                const qNum = index + 1;
+                const userAnswer = userAnswers[qNum];
+                const isCorrect = userAnswer === q.correct;
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, optIndex) => {
+                    let labelClass = "block p-3 rounded-lg border-2 border-slate-200 mb-2 text-sm";
+                    if (optIndex === q.correct) labelClass += " correct-answer";
+                    else if (userAnswer === optIndex) labelClass += " wrong-answer";
+                    
+                    optionsHtml += `
+                        <div class="${labelClass}">
+                            <span class="font-bold">${String.fromCharCode(65 + optIndex)}.</span>
+                            <span class="arabic-text whitespace-pre-line">${opt}</span>
+                        </div>
+                    `;
+                });
+                
+                const statusBadge = isCorrect
+                    ? '<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">✓ BENAR (+2)</span>'
+                    : '<span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold">✗ SALAH (0)</span>';
+                
+                const babBadge = `<span class="badge-bab bg-gold/20 text-gold border border-gold/30">Bab ${q.bab}</span>`;
+                
+                reviewSection.innerHTML += `
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                        <div class="flex items-start gap-3 mb-3">
+                            <span class="flex-shrink-0 w-8 h-8 bg-navy-900 text-white rounded-full flex items-center justify-center font-bold text-sm">${qNum}</span>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    ${statusBadge}
+                                    ${babBadge}
+                                </div>
+                                <p class="arabic-text text-sm text-navy-900 leading-loose whitespace-pre-line">${q.q}</p>
+                            </div>
+                        </div>
+                        <div class="ml-11">${optionsHtml}</div>
+                        <div class="mt-3 p-3 bg-softblue-50 rounded-lg border-l-4 border-gold text-sm">
+                            <strong class="text-navy-900">Pembahasan:</strong> ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            reviewSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ============ HALAMAN PENUTUP ============
+        function showClosing() {
+            document.getElementById('result-page').classList.add('section-hidden');
+            document.getElementById('closing-page').classList.remove('section-hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============ PANEL GURU ============
+        function showTeacherPanel() {
+            document.getElementById('teacher-modal').classList.remove('hidden');
+        }
+
+        function closeTeacherPanel() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+            document.getElementById('teacher-login').classList.remove('hidden');
+            document.getElementById('teacher-panel-content').classList.add('hidden');
+            document.getElementById('teacher-password').value = '';
+            document.getElementById('login-error').classList.add('hidden');
+        }
+
+        function verifyTeacher() {
+            const password = document.getElementById('teacher-password').value;
+            if (password === 'guru2026') {
+                document.getElementById('teacher-login').classList.add('hidden');
+                document.getElementById('teacher-panel-content').classList.remove('hidden');
+                renderTeacherContent();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function renderTeacherContent() {
+            // Kunci Jawaban Grid
+            const keyGrid = document.getElementById('teacher-key-grid');
+            keyGrid.innerHTML = '';
+            pgQuestions.forEach((q, index) => {
+                const qNum = index + 1;
+                const correctLetter = String.fromCharCode(65 + q.correct);
+                keyGrid.innerHTML += `
+                    <div class="bg-navy-900 text-white p-2 rounded">
+                        <div class="text-xs text-slate-400">${qNum}</div>
+                        <div class="font-bold text-gold">${correctLetter}</div>
+                    </div>
+                `;
+            });
+            
+            // Pembahasan
+            const explanations = document.getElementById('teacher-explanations');
+            explanations.innerHTML = '';
+            pgQuestions.forEach((q, index) => {
+                const qNum = index + 1;
+                const correctLetter = String.fromCharCode(65 + q.correct);
+                explanations.innerHTML += `
+                    <div class="bg-softblue-50 p-3 rounded-lg">
+                        <p class="font-bold text-navy-900">Soal ${qNum} <span class="badge-bab bg-gold/20 text-gold border border-gold/30">Bab ${q.bab}</span> — Jawaban: <span class="text-gold font-bold">${correctLetter}</span></p>
+                        <p class="text-xs text-slate-600 mt-1">${q.explanation}</p>
+                    </div>
+                `;
+            });
+        }
+
+        // ============ INISIALISASI ============
+        document.addEventListener('DOMContentLoaded', function() {
+            // Coba load data dari localStorage
+            const hasData = loadFromStorage();
+            
+            if (hasData && !isSubmitted) {
+                const confirm = window.confirm('📋 Data ujian sebelumnya ditemukan. Apakah Anda ingin melanjutkan ujian?');
+                if (confirm) {
+                    resumeExam();
+                } else {
+                    clearStorage();
+                }
+            } else if (hasData && isSubmitted) {
+                const confirm = window.confirm('📋 Anda telah menyelesaikan ujian sebelumnya. Tampilkan hasil?');
+                if (confirm) {
+                    document.getElementById('intro-page').classList.add('section-hidden');
+                    document.getElementById('result-page').classList.remove('hidden');
+                    
+                    // Hitung ulang nilai PG
+                    let correctCount = 0;
+                    pgQuestions.forEach((q, index) => {
+                        if (userAnswers[index + 1] === q.correct) correctCount++;
+                    });
+                    const pgScore = correctCount * 2;
+                    
+                    const studentName = document.getElementById('student-name').value;
+                    const studentClass = document.getElementById('student-class').value;
+                    const studentNumber = document.getElementById('student-number').value;
+                    document.getElementById('student-info-display').innerHTML = `
+                        <p><strong>${studentName}</strong> • Kelas: ${studentClass} • No. Absen: ${studentNumber}</p>
+                    `;
+                    
+                    document.getElementById('correct-count').textContent = correctCount;
+                    document.getElementById('wrong-count').textContent = pgQuestions.length - correctCount;
+                    document.getElementById('pg-score').textContent = pgScore;
+                    
+                    renderEssayAnswers();
+                } else {
+                    clearStorage();
+                }
+            }
+            
+            // Enter key untuk password
+            const pwdInput = document.getElementById('teacher-password');
+            if (pwdInput) {
+                pwdInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') verifyTeacher();
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
